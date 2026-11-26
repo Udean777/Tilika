@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDEs
+.vscode/
+.idea/
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Android builds
+*.apk
+*.aab
