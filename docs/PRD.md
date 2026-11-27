@@ -1,7 +1,7 @@
 # Product Requirements Document (PRD)
 **Nama Proyek:** Aplikasi Android Augmented Reality Pengenalan Komponen Laptop (MDLC)  
 **Peneliti:** Sajudin Ma'ruf (NPM: 2314372028)  
-**Basis Dokumen:** [proposal-ta-sajudin-3.pdf](../proposal-ta-sajudin-3.pdf), [Sempro-Sajudin-Maruf-2.pptx](../Sempro-Sajudin-Maruf-2.pptx)
+**Basis Dokumen:** [proposal-ta-sajudin-3.pdf](proposal/proposal-ta-sajudin-3.pdf), [Sempro-Sajudin-Maruf-2.pptx](proposal/Sempro-Sajudin-Maruf-2.pptx)
 
 ---
 

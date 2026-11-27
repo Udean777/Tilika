@@ -33,18 +33,20 @@ Tilika/
 │   │       │   ├── ComponentRepository.cs   # Load & query JSON secara efisien (cached)
 │   │       │   └── LaptopCatalogSO.cs       # Daftar model laptop (id, nama, thumbnail, prefab)
 │   │       ├── AR/
-│   │       │   ├── PlanePlacementController.cs  # ARRaycastManager + ARPlaneManager
+│   │       │   ├── PlanePlacementController.cs  # ARRaycastManager + ARPlaneManager + fallback placement
 │   │       │   ├── MitraScanController.cs       # ARTrackedImageManager untuk unit mitra
-│   │       │   └── ObjectTransformGesture.cs    # Rotasi 1 jari & pinch-to-zoom 2 jari
+│   │       │   └── ObjectTransformGesture.cs    # Rotasi 360° (yaw+pitch) 1 jari & pinch-to-zoom 2 jari
 │   │       ├── Interaction/
 │   │       │   ├── InteractableComponent.cs     # Dipasang pada tiap Part_* + highlight visual
-│   │       │   ├── ComponentRaycaster.cs        # Tap detection (Physics.Raycast) + fire event
+│   │       │   ├── ComponentRaycaster.cs        # Tap detection (New Input System + Physics.Raycast)
 │   │       │   └── ExplodedViewController.cs    # Animasi halus buka/tutup komponen laptop
-│   │       └── UI/
-│   │           ├── MainMenuController.cs
-│   │           ├── LaptopCatalogUI.cs
-│   │           ├── ARHudController.cs
-│   │           └── ComponentInfoModal.cs        # Modal nama, fungsi, perawatan, kerusakan, rujukan
+│   │       ├── UI/
+│   │       │   ├── MainMenuController.cs
+│   │       │   ├── LaptopCatalogUI.cs
+│   │       │   ├── ARHudController.cs
+│   │       │   └── ComponentInfoModal.cs        # Modal nama, fungsi, perawatan, kerusakan, rujukan
+│   │       └── Editor/
+│   │           └── TilikaProjectBuilder.cs      # Automasi setup prefab, katalog, & 3 scene utama
 │   └── XR/                     # Konfigurasi XR Plug-in Management (ARCore)
 └── Packages/
     └── manifest.json

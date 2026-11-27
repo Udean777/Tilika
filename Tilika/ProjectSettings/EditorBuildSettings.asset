@@ -6,8 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 4755b35b590504809a7525fd2109c2e2
+    path: Assets/_Project/Scenes/01_MainMenu.unity
+    guid: 7f7e7f268aa45461a9fa866c2261df89
+  - enabled: 1
+    path: Assets/_Project/Scenes/02_AR_Markerless.unity
+    guid: f5cfbf9ad1eb740a3a03f4b7e9a6e6fc
+  - enabled: 1
+    path: Assets/_Project/Scenes/03_AR_ScanMitra.unity
+    guid: 3477e2ce4b4ec4440a0569ef78665ef2
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 6ee72d15cf39dd748a13eac57397b9af, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: 0465d33c6aee55f44b0237db8b0e0259, type: 2}

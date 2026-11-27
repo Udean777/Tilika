@@ -1,0 +1,229 @@
+{
+  "components": [
+    {
+      "id": "Processor",
+      "name": "Prosesor (CPU / SoC)",
+      "category": "Pemrosesan Utama",
+      "function": "Pusat pemrosesan data dan eksekusi instruksi sistem operasi maupun aplikasi. Pada laptop modern seperti MacBook Air M4, CPU terintegrasi dalam satu chip System-on-Chip (SoC) bersama GPU dan Neural Engine untuk efisiensi daya tinggi.",
+      "maintenance": [
+        "Jaga suhu kerja laptop agar tidak overheat dengan memastikan sirkulasi udara di sekitar bodi tetap lancar.",
+        "Hindari meletakkan laptop di atas permukaan empuk seperti kasur atau bantal saat beban kerja berat.",
+        "Untuk laptop dengan kipas aktif, bersihkan saluran udara dan ganti thermal paste secara berkala setiap 1–2 tahun.",
+        "Perbarui sistem operasi secara rutin agar manajemen daya dan penjadwalan prosesor tetap optimal."
+      ],
+      "damageSymptoms": [
+        "Laptop tiba-tiba restart atau mati sendiri saat menjalankan aplikasi berat.",
+        "Performa menurun drastis (thermal throttling) disertai panas berlebih pada area atas keyboard.",
+        "Mesin menyala sesaat lalu langsung mati kembali atau gagal masuk ke sistem operasi."
+      ],
+      "references": [
+        {
+          "title": "Mengenal Fungsi dan Cara Kerja Prosesor (CPU) pada Komputer",
+          "type": "Artikel",
+          "url": "https://www.intel.co.id/content/www/id/id/products/docs/processors/what-is-a-processor.html"
+        },
+        {
+          "title": "Cara Kerja Prosesor & Arsitektur Chip Laptop Modern (YouTube)",
+          "type": "Video",
+          "url": "https://www.youtube.com/results?search_query=cara+kerja+prosesor+laptop+edukasi"
+        }
+      ]
+    },
+    {
+      "id": "RAM",
+      "name": "Memori (RAM / Unified Memory)",
+      "category": "Memori Sementara",
+      "function": "Menyimpan data dan instruksi aplikasi yang sedang aktif secara sementara agar dapat diakses sangat cepat oleh prosesor. Pada arsitektur Apple Silicon (MacBook Air M4), RAM berupa Unified Memory (LPDDR5X) yang terintegrasi dekat dengan SoC dan dibagi bersama CPU serta GPU.",
+      "maintenance": [
+        "Tutup aplikasi atau tab browser yang tidak digunakan agar kapasitas memori tidak terus-menerus penuh.",
+        "Restart laptop secara berkala untuk membersihkan cache memori sementara yang menumpuk.",
+        "Pada laptop dengan slot SO-DIMM lepas-pasang, hindari menyentuh pin emas RAM secara langsung untuk mencegah listrik statis (ESD)."
+      ],
+      "damageSymptoms": [
+        "Aplikasi sering keluar sendiri (force close) atau sistem mengalami freeze/hang mendadak.",
+        "Muncul layar error sistem (Blue Screen / Kernel Panic) saat membuka banyak program.",
+        "Laptop menyala tetapi layar tetap gelap tanpa tampilan booting."
+      ],
+      "references": [
+        {
+          "title": "Apa Itu RAM dan Mengapa Penting untuk Performa Laptop",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/memory/what-is-ram"
+        },
+        {
+          "title": "Penjelasan Fungsi RAM & Unified Memory Laptop (YouTube)",
+          "type": "Video",
+          "url": "https://www.youtube.com/results?search_query=penjelasan+fungsi+ram+dan+unified+memory+laptop"
+        }
+      ]
+    },
+    {
+      "id": "Storage",
+      "name": "Penyimpanan (SSD / NAND Flash)",
+      "category": "Penyimpanan Permanen",
+      "function": "Menyimpan sistem operasi, aplikasi, serta seluruh berkas pengguna secara permanen meski daya dimatikan. Laptop modern menggunakan SSD NVMe atau chip NAND Flash tersolder (seperti 512GB SSD pada MacBook Air M4) yang berkecepatan baca-tulis jauh lebih tinggi dibanding HDD mekanis.",
+      "maintenance": [
+        "Sisakan minimal 15–20% ruang kosong pada SSD agar fitur wear-leveling dan performa tetap stabil.",
+        "Lakukan pencadangan (backup) data penting secara berkala ke penyimpanan eksternal atau cloud.",
+        "Hindari mematikan laptop secara paksa berulang kali agar struktur sistem berkas tidak korup."
+      ],
+      "damageSymptoms": [
+        "Proses booting sistem operasi atau pembukaan file menjadi sangat lambat dan sering macet.",
+        "Berkas sering rusak (corrupt), hilang mendadak, atau gagal menyimpan perubahan.",
+        "Sistem tidak dapat mendeteksi media penyimpanan (boot device not found)."
+      ],
+      "references": [
+        {
+          "title": "Mengenal SSD (Solid State Drive) dan Cara Merawatnya",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/ssd/what-is-ssd"
+        },
+        {
+          "title": "Perbedaan HDD, SSD SATA, dan SSD NVMe/NAND Laptop (YouTube)",
+          "type": "Video",
+          "url": "https://www.youtube.com/results?search_query=perbedaan+hdd+ssd+nvme+laptop"
+        }
+      ]
+    },
+    {
+      "id": "Battery",
+      "name": "Baterai Laptop (Li-Po / Li-Ion)",
+      "category": "Catu Daya",
+      "function": "Menyimpan dan menyuplai energi listrik portabel agar laptop dapat beroperasi tanpa terhubung ke stopkontak. Umumnya terdiri dari beberapa sel Lithium-Polymer pipih yang dilengkapi papan manajemen daya (BMS) untuk keamanan arus dan tegangan.",
+      "maintenance": [
+        "Gunakan adaptor charger asli atau bersertifikasi sesuai spesifikasi daya (Watt/Volt) laptop.",
+        "Aktifkan fitur Optimized Battery Charging dan hindari membiarkan baterai sering habis total hingga 0%.",
+        "Jauhkan laptop dari paparan panas tinggi (seperti di dalam mobil terjemur) yang mempercepat degradasi sel."
+      ],
+      "damageSymptoms": [
+        "Daya tahan baterai turun drastis sehingga laptop cepat mati saat charger dicabut.",
+        "Persentase baterai melonjak atau turun tidak wajar, atau status pengisian tidak bertambah.",
+        "Bodi bagian bawah atau trackpad terasa terangkat/menggelembung akibat sel baterai membengkak."
+      ],
+      "references": [
+        {
+          "title": "Tips Merawat Kesehatan Baterai Lithium-Ion pada Laptop",
+          "type": "Artikel",
+          "url": "https://www.apple.com/id/batteries/maximizing-performance/"
+        },
+        {
+          "title": "Cara Merawat Baterai Laptop Agar Awet dan Tidak Kembung (YouTube)",
+          "type": "Video",
+          "url": "https://www.youtube.com/results?search_query=cara+merawat+baterai+laptop+agar+awet"
+        }
+      ]
+    },
+    {
+      "id": "Mainboard",
+      "name": "Mainboard / Logic Board",
+      "category": "Papan Sirkuit Utama",
+      "function": "Papan sirkuit utama (PCB) yang menghubungkan dan mendistribusikan daya serta jalur komunikasi data antar seluruh komponen laptop, mulai dari prosesor, memori, penyimpanan, baterai, layar, hingga port I/O.",
+      "maintenance": [
+        "Jauhkan cairan minuman dari area sekitar laptop untuk mencegah korsleting dan korosi pada jalur PCB.",
+        "Gunakan pelindung tegangan (surge protector) saat mengisi daya di sumber listrik yang tidak stabil.",
+        "Bawa laptop menggunakan tas berlapis busa agar terhindar dari benturan keras yang dapat meretakkan solderan."
+      ],
+      "damageSymptoms": [
+        "Laptop mati total dan indikator pengisian daya tidak menyala meski adaptor berfungsi normal.",
+        "Beberapa port, konektor, atau perangkat internal (Wi-Fi/audio) tidak terdeteksi secara bersamaan.",
+        "Tercium bau komponen terbakar atau panas ekstrem di satu titik bodi saat daya dicolokkan."
+      ],
+      "references": [
+        {
+          "title": "Mengenal Fungsi Motherboard / Logic Board pada Laptop",
+          "type": "Artikel",
+          "url": "https://id.wikipedia.org/wiki/Papan_induk"
+        },
+        {
+          "title": "Pengenalan Komponen dan Jalur pada Mainboard Laptop (YouTube)",
+          "type": "Video",
+          "url": "https://www.youtube.com/results?search_query=pengenalan+mainboard+motherboard+laptop"
+        }
+      ]
+    },
+    {
+      "id": "Cooling",
+      "name": "Sistem Pendingin (Thermal Cooling)",
+      "category": "Manajemen Termal",
+      "function": "Menyerap dan membuang panas yang dihasilkan oleh prosesor serta komponen daya agar suhu kerja tetap aman. Laptop umumnya memakai kipas + heatpipe tembaga, sedangkan laptop tipis fanless seperti MacBook Air M4 memakai penyebar panas pasif (pelat logam, bantalan tembaga, lembaran grafit, dan bodi aluminium).",
+      "maintenance": [
+        "Gunakan laptop di permukaan datar dan keras (seperti meja) agar pelepasan panas ke udara optimal.",
+        "Untuk laptop berkipas, bersihkan debu pada kisi ventilasi dan bilah kipas secara berkala.",
+        "Gunakan cooling pad atau stand peninggi bila sering menjalankan beban kerja berat dalam durasi lama."
+      ],
+      "damageSymptoms": [
+        "Suhu bodi laptop terasa sangat panas bahkan saat hanya menjalankan tugas ringan.",
+        "Pada laptop berkipas, terdengar suara bising, berderit, atau tidak ada embusan udara dari ventilasi.",
+        "Performa laptop sering melambat tiba-tiba (throttling) atau mati mendadak untuk proteksi panas."
+      ],
+      "references": [
+        {
+          "title": "Cara Kerja Sistem Pendingin Laptop (Aktif vs Pasif Fanless)",
+          "type": "Artikel",
+          "url": "https://en.wikipedia.org/wiki/Computer_cooling"
+        },
+        {
+          "title": "Mengenal Sistem Pendingin Laptop & Cara Mencegah Overheat (YouTube)",
+          "type": "Video",
+          "url": "https://www.youtube.com/results?search_query=sistem+pendingin+laptop+heatpipe+fanless"
+        }
+      ]
+    },
+    {
+      "id": "LCD",
+      "name": "Layar (LCD / Liquid Retina Panel)",
+      "category": "Perangkat Keluaran Visual",
+      "function": "Menampilkan antarmuka grafis, teks, gambar, dan video dari sistem operasi kepada pengguna. Panel layar laptop modern seperti Liquid Retina IPS memiliki resolusi tinggi, lampu latar LED, serta modul kamera webcam di bagian bezel atas.",
+      "maintenance": [
+        "Bersihkan layar menggunakan kain mikrofiber lembut yang sedikit dibasahi air bersih (hindari alkohol keras).",
+        "Buka dan tutup layar dari bagian tengah atas agar tekanan pada engsel kiri dan kanan seimbang.",
+        "Pastikan tidak ada benda kecil (seperti pulpen atau koin) di atas keyboard sebelum menutup layar."
+      ],
+      "damageSymptoms": [
+        "Muncul garis vertikal/horizontal berwarna, bercak hitam (dead pixel/bleeding), atau layar berkedip.",
+        "Tampilan layar sangat redup atau gelap total meskipun laptop menyala (indikasi gangguan backlight/kabel fleksibel).",
+        "Engsel terasa longgar, berbunyi, atau sudut layar berubah warna saat digerakkan."
+      ],
+      "references": [
+        {
+          "title": "Cara Membersihkan dan Merawat Layar Laptop dengan Aman",
+          "type": "Artikel",
+          "url": "https://support.apple.com/id-id/103258"
+        },
+        {
+          "title": "Mengenal Jenis Panel Layar Laptop (IPS, OLED, Retina) (YouTube)",
+          "type": "Video",
+          "url": "https://www.youtube.com/results?search_query=mengenal+jenis+panel+layar+laptop+ips+oled"
+        }
+      ]
+    },
+    {
+      "id": "KeyboardIO",
+      "name": "Keyboard, Touchpad & Port I/O",
+      "category": "Perangkat Masukan & Konektivitas",
+      "function": "Menjadi antarmuka interaksi fisik pengguna (pengetikan tombol, navigasi kursor trackpad, sensor Touch ID, serta speaker) dan jalur konektivitas perangkat eksternal melalui port seperti MagSafe 3, Thunderbolt 4/USB-C, dan jack audio 3.5 mm.",
+      "maintenance": [
+        "Bersihkan debu di sela-sela tombol keyboard dan lubang port secara berkala menggunakan kuas lembut atau blower udara.",
+        "Pasang dan cabut kabel USB-C, charger, atau headset secara lurus tanpa menggoyang konektor agar pin tidak longgar.",
+        "Jaga tangan tetap bersih dan kering saat mengetik atau menggunakan trackpad."
+      ],
+      "damageSymptoms": [
+        "Beberapa tombol keyboard tidak merespons, keras ditekan, atau mengetik karakter sendiri berulang kali.",
+        "Kursor touchpad bergerak liar, tidak sensitif terhadap sentuhan, atau tidak bisa diklik.",
+        "Port USB-C/charger terasa longgar sehingga perangkat eksternal atau pengisian daya sering terputus-putus."
+      ],
+      "references": [
+        {
+          "title": "Mengenal Port Thunderbolt / USB-C dan Konektivitas Laptop",
+          "type": "Artikel",
+          "url": "https://support.apple.com/id-id/109523"
+        },
+        {
+          "title": "Tips Merawat Keyboard, Touchpad, dan Port Laptop (YouTube)",
+          "type": "Video",
+          "url": "https://www.youtube.com/results?search_query=cara+merawat+keyboard+touchpad+port+laptop"
+        }
+      ]
+    }
+  ]
+}
