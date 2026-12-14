@@ -2,9 +2,9 @@
 <resources>
     <style name="UnityThemeSelector" parent="BaseUnityTheme">
         <item name="android:windowBackground">@color/tilika_splash_bg</item>
-        <item name="android:statusBarColor">@color/tilika_splash_bg</item>
+        <item name="android:statusBarColor">#FF000000</item>
         <item name="android:navigationBarColor">@color/tilika_splash_bg</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowFullscreen">false</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>

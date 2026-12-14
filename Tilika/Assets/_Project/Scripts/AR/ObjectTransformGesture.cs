@@ -20,13 +20,10 @@ namespace Tilika.AR
         [SerializeField] private float _dragStartThresholdPixels = 6f;
         [SerializeField] private float _moveSmoothSpeed = 14f;
         [SerializeField] private float _pinchScaleSensitivity = 0.0025f;
-        [SerializeField] private float _minScale = 0.5f;
-        [SerializeField] private float _maxScale = 2.5f;
 
         private static readonly List<RaycastResult> UiRaycastHits = new List<RaycastResult>();
 
         private Transform _targetTransform;
-        private Vector3 _initialScale = Vector3.one;
         private Vector3 _localPivotOffset = new Vector3(0f, 0.08f, 0f);
 
         private int _activeFingerId = -1;
@@ -63,7 +60,6 @@ namespace Tilika.AR
         public void SetTarget(Transform target)
         {
             _targetTransform = target;
-            _initialScale = target != null ? target.localScale : Vector3.one;
             _localPivotOffset = ComputeLocalBoundsCenter(target);
             if (target == null)
             {
@@ -360,9 +356,13 @@ namespace Tilika.AR
 
         private void ApplyScaleDelta(float scaleDelta)
         {
-            float currentFactor = _targetTransform.localScale.x / Mathf.Max(0.0001f, _initialScale.x);
-            float nextFactor = Mathf.Clamp(currentFactor + scaleDelta, _minScale, _maxScale);
-            _targetTransform.localScale = _initialScale * nextFactor;
+            // Scale proportionally so repeated pinches can move in either direction.
+            Vector3 nextScale = _targetTransform.localScale * Mathf.Exp(scaleDelta);
+            if (float.IsFinite(nextScale.x) && float.IsFinite(nextScale.y) && float.IsFinite(nextScale.z) &&
+                nextScale.x != 0f && nextScale.y != 0f && nextScale.z != 0f)
+            {
+                _targetTransform.localScale = nextScale;
+            }
         }
 
         private void ResetTouchState()

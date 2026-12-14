@@ -2,6 +2,7 @@ using Tilika.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 namespace Tilika.UI
 {
@@ -68,6 +69,25 @@ namespace Tilika.UI
         private void Start()
         {
             UpdateThemeVisuals();
+            ShowHome();
+        }
+
+        private void Update()
+        {
+            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+            {
+                NavigateBack();
+            }
+        }
+
+        private void NavigateBack()
+        {
+            if (_homePanel != null && _homePanel.activeSelf)
+            {
+                AppSceneManager.QuitApplication();
+                return;
+            }
+
             ShowHome();
         }
 
