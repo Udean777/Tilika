@@ -1,43 +1,79 @@
+using System.Collections;
+using System.Threading;
 using UnityEngine;
 
 namespace Tilika.UI
 {
     /// <summary>
     /// Keeps Android Status Bar and Navigation Bar permanently visible (non-fullscreen native app feel)
-    /// and synchronizes their background color and icon contrast with Light/Dark theme or AR HUD mode.
+    /// with a black status bar and a navigation bar styled for the active theme or AR HUD.
     /// </summary>
     public class AndroidSystemBarsController : MonoBehaviour
     {
         [Tooltip("When true (e.g., on AR camera scenes), keeps dark HUD system bars with light icons.")]
         [SerializeField] private bool _forceDarkHudStyle;
 
-        private void Awake()
-        {
-            ApplySystemBars();
-        }
+        private Coroutine _refresh;
+#if UNITY_ANDROID && !UNITY_EDITOR
+        private int _nativeRequest;
+#endif
 
         private void OnEnable()
         {
             NeoThemeManager.OnThemeChanged += HandleThemeChanged;
-            ApplySystemBars();
+            RefreshSystemBars();
         }
 
         private void OnDisable()
         {
             NeoThemeManager.OnThemeChanged -= HandleThemeChanged;
+            if (_refresh != null)
+            {
+                StopCoroutine(_refresh);
+                _refresh = null;
+            }
+#if UNITY_ANDROID && !UNITY_EDITOR
+            Interlocked.Increment(ref _nativeRequest);
+#endif
         }
 
         private void OnApplicationFocus(bool hasFocus)
         {
-            if (hasFocus)
+            if (hasFocus && isActiveAndEnabled)
             {
-                ApplySystemBars();
+                RefreshSystemBars();
             }
         }
 
-        private void HandleThemeChanged(bool _)
+        private void OnApplicationPause(bool paused)
         {
+            if (!paused && isActiveAndEnabled)
+            {
+                RefreshSystemBars();
+            }
+        }
+
+        private void HandleThemeChanged(bool _) => RefreshSystemBars();
+
+        private void RefreshSystemBars()
+        {
+            if (_refresh != null)
+            {
+                StopCoroutine(_refresh);
+            }
+
             ApplySystemBars();
+            _refresh = StartCoroutine(RefreshAfterWindowUpdate());
+        }
+
+        private IEnumerator RefreshAfterWindowUpdate()
+        {
+            // Unity can update its window flags after scene activation or camera resume.
+            yield return new WaitForEndOfFrame();
+            ApplySystemBars();
+            yield return new WaitForSecondsRealtime(0.15f);
+            ApplySystemBars();
+            _refresh = null;
         }
 
         /// <summary>
@@ -54,7 +90,10 @@ namespace Tilika.UI
         /// </summary>
         public void ApplySystemBars()
         {
-            Screen.fullScreen = false;
+            if (Screen.fullScreen)
+            {
+                Screen.fullScreen = false;
+            }
 
 #if UNITY_ANDROID && !UNITY_EDITOR
             ApplyAndroidSystemBarsNative();
@@ -66,11 +105,12 @@ namespace Tilika.UI
         {
             try
             {
-                bool useDarkBar = _forceDarkHudStyle || NeoThemeManager.IsDarkMode;
-                Color barColor = _forceDarkHudStyle
+                bool useDarkNavigationBar = _forceDarkHudStyle || NeoThemeManager.IsDarkMode;
+                Color navigationBarColor = _forceDarkHudStyle
                     ? NeoThemeManager.HudSurface
                     : NeoThemeManager.GetColor(NeoColorRole.CanvasBg);
-                int argb = ColorToAndroidArgb(barColor);
+                int navigationArgb = ColorToAndroidArgb(navigationBarColor);
+                int request = Interlocked.Increment(ref _nativeRequest);
 
                 using (AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
                 using (AndroidJavaObject activity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity"))
@@ -81,9 +121,22 @@ namespace Tilika.UI
                     {
                         try
                         {
-                            using (AndroidJavaObject window = activity.Call<AndroidJavaObject>("getWindow"))
-                            using (AndroidJavaObject decorView = window.Call<AndroidJavaObject>("getDecorView"))
+                            if (request != Volatile.Read(ref _nativeRequest))
                             {
+                                return;
+                            }
+
+                            // The posting call can dispose its JNI wrappers before this callback runs.
+                            using (var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                            using (var currentActivity = player.GetStatic<AndroidJavaObject>("currentActivity"))
+                            using (var window = currentActivity?.Call<AndroidJavaObject>("getWindow"))
+                            using (var decorView = window?.Call<AndroidJavaObject>("getDecorView"))
+                            {
+                                if (window == null || decorView == null)
+                                {
+                                    return;
+                                }
+
                                 const int FlagFullscreen = 0x00000400;
                                 const int FlagForceNotFullscreen = 0x00000800;
                                 const int FlagTranslucentStatus = 0x04000000;
@@ -92,10 +145,11 @@ namespace Tilika.UI
 
                                 window.Call("clearFlags", FlagFullscreen | FlagTranslucentStatus | FlagTranslucentNavigation);
                                 window.Call("addFlags", FlagForceNotFullscreen | FlagDrawsSystemBarBackgrounds);
-                                window.Call("setStatusBarColor", argb);
-                                window.Call("setNavigationBarColor", argb);
-
                                 int sdkInt = GetAndroidSdkInt();
+                                if (sdkInt >= 29)
+                                {
+                                    window.Call("setStatusBarContrastEnforced", false);
+                                }
                                 if (sdkInt >= 30)
                                 {
                                     using (AndroidJavaObject insetsController = window.Call<AndroidJavaObject>("getInsetsController"))
@@ -107,11 +161,11 @@ namespace Tilika.UI
                                                          | insetsType.CallStatic<int>("navigationBars");
                                             insetsController.Call("show", barsMask);
 
-                                            // APPEARANCE_LIGHT_STATUS_BARS (8) | APPEARANCE_LIGHT_NAVIGATION_BARS (16)
+                                            // Light-bar appearance requests dark icons. Clear it for the status bar.
                                             const int LightStatusBars = 8;
                                             const int LightNavBars = 16;
                                             int appearanceMask = LightStatusBars | LightNavBars;
-                                            int appearanceValue = useDarkBar ? 0 : appearanceMask;
+                                            int appearanceValue = useDarkNavigationBar ? 0 : LightNavBars;
                                             insetsController.Call("setSystemBarsAppearance", appearanceValue, appearanceMask);
                                         }
                                     }
@@ -119,17 +173,13 @@ namespace Tilika.UI
                                 else
                                 {
                                     // API 24-29 fallback: clear immersive/fullscreen flags and set light bar icons
-                                    int flags = 0;
-                                    if (!useDarkBar)
-                                    {
-                                        flags |= 0x00002000; // SYSTEM_UI_FLAG_LIGHT_STATUS_BAR (API 23+)
-                                        if (sdkInt >= 26)
-                                        {
-                                            flags |= 0x00000010; // SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR (API 26+)
-                                        }
-                                    }
+                                    const int LightNavigationBar = 0x00000010;
+                                    int flags = !useDarkNavigationBar && sdkInt >= 26 ? LightNavigationBar : 0;
                                     decorView.Call("setSystemUiVisibility", flags);
                                 }
+
+                                window.Call("setStatusBarColor", unchecked((int)0xFF000000));
+                                window.Call("setNavigationBarColor", navigationArgb);
                             }
                         }
                         catch (System.Exception innerEx)

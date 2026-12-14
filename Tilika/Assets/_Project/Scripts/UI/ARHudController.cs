@@ -5,6 +5,7 @@ using Tilika.Interaction;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 namespace Tilika.UI
 {
@@ -57,8 +58,8 @@ namespace Tilika.UI
             if (_explodedViewButton != null) _explodedViewButton.onClick.AddListener(OnExplodedButtonClicked);
             if (_movePositionButton != null) _movePositionButton.onClick.AddListener(OnMoveButtonClicked);
             if (_resetPositionButton != null) _resetPositionButton.onClick.AddListener(OnResetButtonClicked);
-            if (_backToMenuButton != null) _backToMenuButton.onClick.AddListener(AppSceneManager.LoadMainMenu);
-            if (_availabilityBackButton != null) _availabilityBackButton.onClick.AddListener(AppSceneManager.LoadMainMenu);
+            if (_backToMenuButton != null) _backToMenuButton.onClick.AddListener(NavigateBack);
+            if (_availabilityBackButton != null) _availabilityBackButton.onClick.AddListener(NavigateBack);
             if (_availabilityActionButton != null) _availabilityActionButton.onClick.AddListener(OnAvailabilityActionClicked);
             if (_availabilityOverlay != null) _availabilityOverlay.SetActive(false);
         }
@@ -132,6 +133,25 @@ namespace Tilika.UI
             {
                 _movePositionButton.gameObject.SetActive(!_isMitraScanMode);
             }
+        }
+
+        private void Update()
+        {
+            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+            {
+                NavigateBack();
+            }
+        }
+
+        private void NavigateBack()
+        {
+            if (_infoModal != null && _infoModal.IsOpen)
+            {
+                _infoModal.Hide();
+                return;
+            }
+
+            AppSceneManager.LoadMainMenu();
         }
 
         private void UpdateActiveLaptopPill()

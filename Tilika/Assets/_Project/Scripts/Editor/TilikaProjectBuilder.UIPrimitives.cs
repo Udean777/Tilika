@@ -108,6 +108,27 @@ namespace Tilika.Editor
             return border;
         }
 
+        private enum HeadingScale
+        {
+            Display = 56,
+            Feature = 28
+        }
+
+        private static TMP_Text CreateStitchHeading(
+            Transform parent,
+            string name,
+            string text,
+            HeadingScale scale,
+            NeoColorRole colorRole,
+            TextAlignmentOptions align = TextAlignmentOptions.Left)
+        {
+            float fontSize = (float)scale;
+            TMP_Text heading = CreateStitchText(parent, name, text, fontSize,
+                TilikaUITheme.HeadingFont, colorRole, align, lineSpacing: -fontSize * 0.12f);
+            heading.characterSpacing = -fontSize * 0.025f;
+            return heading;
+        }
+
         private static TMP_Text CreateStitchText(
             Transform parent,
             string name,

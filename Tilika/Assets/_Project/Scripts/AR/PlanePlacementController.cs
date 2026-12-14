@@ -30,7 +30,10 @@ namespace Tilika.AR
         private static readonly List<RaycastResult> UiRaycastHits = new List<RaycastResult>();
 
         private int _lastPlaneCount = -1;
+        private const float AnchorFollowTime = 0.12f;
+
         private ARAnchor _activeAnchor;
+        private Transform _placementRoot;
         private int _anchorRequestVersion;
         private bool _planesVisible = true;
 
@@ -85,10 +88,7 @@ namespace Tilika.AR
 
             foreach (ARPlane plane in args.added)
             {
-                if (plane != null)
-                {
-                    plane.gameObject.SetActive(false);
-                }
+                SetPlaneRendererVisible(plane, false);
             }
         }
 
@@ -123,6 +123,21 @@ namespace Tilika.AR
             {
                 TryPlaceAtScreenPosition(screenPos);
             }
+        }
+
+        private void LateUpdate()
+        {
+            if (_activeAnchor == null || _placementRoot == null ||
+                _activeAnchor.trackingState != TrackingState.Tracking)
+            {
+                return;
+            }
+
+            Transform anchorTransform = _activeAnchor.transform;
+            float blend = 1f - Mathf.Exp(-Time.unscaledDeltaTime / AnchorFollowTime);
+            _placementRoot.SetPositionAndRotation(
+                Vector3.Lerp(_placementRoot.position, anchorTransform.position, blend),
+                Quaternion.Slerp(_placementRoot.rotation, anchorTransform.rotation, blend));
         }
 
         private bool TryGetPlacementTap(out Vector2 screenPos)
@@ -291,10 +306,15 @@ namespace Tilika.AR
 
             foreach (ARPlane plane in _planeManager.trackables)
             {
-                if (plane != null)
-                {
-                    plane.gameObject.SetActive(visible);
-                }
+                SetPlaneRendererVisible(plane, visible);
+            }
+        }
+
+        private static void SetPlaneRendererVisible(ARPlane plane, bool visible)
+        {
+            if (plane != null && plane.TryGetComponent(out MeshRenderer renderer))
+            {
+                renderer.forceRenderingOff = !visible;
             }
         }
 
@@ -348,8 +368,7 @@ namespace Tilika.AR
                     ARAnchor attached = _anchorManager.AttachAnchor(hitPlane, anchorPose);
                     if (attached != null)
                     {
-                        _activeAnchor = attached;
-                        SpawnedLaptop.transform.SetParent(attached.transform, true);
+                        BindAnchor(attached);
                         return;
                     }
                 }
@@ -378,8 +397,7 @@ namespace Tilika.AR
                     return;
                 }
 
-                _activeAnchor = result.value;
-                SpawnedLaptop.transform.SetParent(_activeAnchor.transform, true);
+                BindAnchor(result.value);
             }
             catch (Exception ex)
             {
@@ -387,17 +405,27 @@ namespace Tilika.AR
             }
         }
 
+        private void BindAnchor(ARAnchor anchor)
+        {
+            _activeAnchor = anchor;
+            _placementRoot = new GameObject("Laptop Placement Root").transform;
+            _placementRoot.SetParent(transform, false);
+            _placementRoot.SetPositionAndRotation(anchor.transform.position, anchor.transform.rotation);
+            SpawnedLaptop.transform.SetParent(_placementRoot, true);
+        }
+
         private void ClearActiveAnchor()
         {
             _anchorRequestVersion++;
-            if (_activeAnchor == null)
+            if (_placementRoot != null)
             {
-                return;
-            }
+                if (SpawnedLaptop != null && SpawnedLaptop.transform.parent == _placementRoot)
+                {
+                    SpawnedLaptop.transform.SetParent(null, true);
+                }
 
-            if (SpawnedLaptop != null && SpawnedLaptop.transform.parent == _activeAnchor.transform)
-            {
-                SpawnedLaptop.transform.SetParent(null, true);
+                Destroy(_placementRoot.gameObject);
+                _placementRoot = null;
             }
 
             RemoveAnchorInstance(_activeAnchor);

@@ -111,7 +111,7 @@ namespace Tilika.Editor
             csRt.anchorMin = new Vector2(0.5f, 0.53f);
             csRt.anchorMax = new Vector2(0.5f, 0.53f);
             csRt.pivot = new Vector2(0.5f, 0.5f);
-            csRt.sizeDelta = new Vector2(320f, 220f);
+            csRt.sizeDelta = new Vector2(320f, 252f);
             csRt.anchoredPosition = Vector2.zero;
 
             VerticalLayoutGroup vlg = centerStack.AddComponent<VerticalLayoutGroup>();
@@ -133,7 +133,7 @@ namespace Tilika.Editor
                 logoLe.minHeight = 112f; logoLe.preferredHeight = 112f;
             }
 
-            CreateStitchText(centerStack.transform, "Title", "Tilika", 36f, TilikaUITheme.DisplayFont, NeoColorRole.InkText, TextAlignmentOptions.Center, 0f, wrap: false);
+            CreateStitchHeading(centerStack.transform, "Title", "Tilika", HeadingScale.Display, NeoColorRole.InkText, TextAlignmentOptions.Center);
             CreateStitchText(centerStack.transform, "Subtitle", "AR Edukasi Laptop", 14f, TilikaUITheme.BodyMediumFont, NeoColorRole.MutedText, TextAlignmentOptions.Center, 0f, wrap: false);
 
             // Subtle Bottom Pill ("100% Offline • Markerless AR")
@@ -214,30 +214,30 @@ namespace Tilika.Editor
             themeToggleIcon = CreateStitchIcon(themeBtnImg.transform, "light_mode", 16f, NeoColorRole.OnPopText, "ThemeIcon");
             themeToggleLabel = CreateStitchText(themeBtnImg.transform, "ThemeLabel", "Tema Terang", 12f, TilikaUITheme.DisplayFont, NeoColorRole.OnPopText, TextAlignmentOptions.Center, 0f, wrap: false);
 
-            // HERO CARD (rounded-lg, brand-cyan, 2px outline border, 0 4px 0 shadow, p-16, 7/5 grid)
             Image heroCard = CreateStitchBox(content, "HeroCard", NeoColorRole.PopCyan, StitchRadius.Lg, NeoColorRole.Outline, 4f);
-            HorizontalLayoutGroup heroHlg = heroCard.gameObject.AddComponent<HorizontalLayoutGroup>();
-            ConfigureHRow(heroHlg, 16, 16, 12f, TextAnchor.MiddleLeft);
+            ConfigureVStack(heroCard.gameObject.AddComponent<VerticalLayoutGroup>(), 20, 20, 20, 12f);
 
-            GameObject heroLeft = new GameObject("HeroCopy", typeof(RectTransform));
-            heroLeft.transform.SetParent(heroCard.transform, false);
-            LayoutElement heroLeftLe = heroLeft.AddComponent<LayoutElement>();
-            heroLeftLe.minWidth = 0f; heroLeftLe.preferredWidth = 0f; heroLeftLe.flexibleWidth = 1f;
-            ConfigureVStack(heroLeft.AddComponent<VerticalLayoutGroup>(), 0, 0, 0, 8f);
-
-            // "100% Offline" pill badge
             GameObject offlineRow = new GameObject("BadgeRow", typeof(RectTransform));
-            offlineRow.transform.SetParent(heroLeft.transform, false);
+            offlineRow.transform.SetParent(heroCard.transform, false);
             ConfigureHRow(offlineRow.AddComponent<HorizontalLayoutGroup>(), 0, 0, 0f, TextAnchor.MiddleLeft);
             CreateStitchPill(offlineRow.transform, "OfflineBadge", "100% Offline", "offline_pin",
                 NeoColorRole.LightSurfaceFixed, NeoColorRole.OnPopText, NeoColorRole.LightPrimaryFixed,
                 NeoColorRole.LightOutlineFixed, thin1pxBorder: false, height: 24f, fontSize: 12f, padX: 8);
 
-            CreateStitchText(heroLeft.transform, "AppTitle", "Kenali Isi Laptop", 28f, TilikaUITheme.DisplayFont, NeoColorRole.OnPopText, TextAlignmentOptions.Left, -4f);
-            CreateStitchText(heroLeft.transform, "AppSubtitle", "Jelajahi 8 komponen laptop dalam 3D lewat kamera—tanpa unit fisik atau login.", 12f, TilikaUITheme.BodyMediumFont, NeoColorRole.OnPopText, TextAlignmentOptions.Left, 2f);
+            CreateStitchHeading(heroCard.transform, "AppTitle", "Kenali Isi\nLaptop", HeadingScale.Display, NeoColorRole.OnPopText);
 
-            // Right Mascot Frame (120x120 rounded-md with 2px ink border)
-            CreateFramedMascot(heroCard.transform, "StitchCatLaptop", 120f);
+            GameObject heroFooter = new GameObject("HeroFooter", typeof(RectTransform));
+            heroFooter.transform.SetParent(heroCard.transform, false);
+            ConfigureHRow(heroFooter.AddComponent<HorizontalLayoutGroup>(), 0, 0, 16f, TextAnchor.MiddleLeft);
+            TMP_Text heroDescription = CreateStitchText(heroFooter.transform, "AppSubtitle",
+                "Jelajahi 8 komponen laptop dalam 3D lewat kamera—tanpa unit fisik atau login.",
+                14f, TilikaUITheme.BodyMediumFont, NeoColorRole.OnPopText, lineSpacing: 2f);
+            LayoutElement descriptionLayout = heroDescription.gameObject.AddComponent<LayoutElement>();
+            descriptionLayout.minWidth = 0f;
+            descriptionLayout.preferredWidth = 0f;
+            descriptionLayout.flexibleWidth = 1f;
+
+            CreateFramedMascot(heroFooter.transform, "StitchCatLaptop", 88f);
 
             // PRIMARY BENTO CARD: "Pilih Model Laptop" (brand-yellow, rounded-lg, 0 4px 0 shadow)
             Image catalogCard = CreateStitchBox(content, "BtnCatalog", NeoColorRole.PopYellow, StitchRadius.Lg, NeoColorRole.Outline, 4f);
@@ -254,7 +254,7 @@ namespace Tilika.Editor
             ConfigureVStack(catCopy.AddComponent<VerticalLayoutGroup>(), 0, 0, 0, 4f);
 
             CreateStitchText(catCopy.transform, "Eyebrow", "MARKERLESS AR", 12f, TilikaUITheme.DisplayFont, NeoColorRole.OnPopText);
-            CreateStitchText(catCopy.transform, "Title", "Pilih Model Laptop", 24f, TilikaUITheme.DisplayFont, NeoColorRole.OnPopText, TextAlignmentOptions.Left, -2f);
+            CreateStitchHeading(catCopy.transform, "Title", "Pilih Model Laptop", HeadingScale.Feature, NeoColorRole.OnPopText);
             CreateStitchText(catCopy.transform, "Detail", "8 model siap dieksplorasi di meja atau lantai", 12f, TilikaUITheme.BodyMediumFont, NeoColorRole.OnPopText);
 
             Image arrowSquare = CreateStitchBox(catalogCard.transform, "ArrowSquare", NeoColorRole.LightSurfaceFixed, StitchRadius.Md, NeoColorRole.LightOutlineFixed, 0f);
@@ -269,7 +269,7 @@ namespace Tilika.Editor
             GameObject actionGrid = new GameObject("ActionGrid", typeof(RectTransform));
             actionGrid.transform.SetParent(content, false);
             LayoutElement gridLe = actionGrid.AddComponent<LayoutElement>();
-            gridLe.minHeight = 176f; gridLe.preferredHeight = 176f;
+            gridLe.minHeight = 176f;
             HorizontalLayoutGroup gridHlg = actionGrid.AddComponent<HorizontalLayoutGroup>();
             gridHlg.spacing = 12f;
             gridHlg.childControlWidth = true;
@@ -301,7 +301,7 @@ namespace Tilika.Editor
             scanSpacer.transform.SetParent(scanCard.transform, false);
             scanSpacer.AddComponent<LayoutElement>().flexibleHeight = 1f;
 
-            CreateStitchText(scanCard.transform, "Title", "Scan Unit Mitra", 20f, TilikaUITheme.DisplayFont, NeoColorRole.OnPopText, TextAlignmentOptions.Left, -2f);
+            CreateStitchHeading(scanCard.transform, "Title", "Scan Unit Mitra", HeadingScale.Feature, NeoColorRole.OnPopText);
             CreateStitchText(scanCard.transform, "Detail", "Pindai penanda pada unit laptop mitra terdaftar", 12f, TilikaUITheme.BodyMediumFont, NeoColorRole.OnPopText);
 
             // Right 5-col stack: Panduan (brand-purple) & Tentang (brand-orange)
@@ -537,7 +537,7 @@ namespace Tilika.Editor
             LayoutElement cLe = copy.AddComponent<LayoutElement>();
             cLe.minWidth = 0f; cLe.preferredWidth = 0f; cLe.flexibleWidth = 1f;
             ConfigureVStack(copy.AddComponent<VerticalLayoutGroup>(), 0, 0, 0, 4f);
-            CreateStitchText(copy.transform, "Title", "Eksplorasi Laptop", 20f, TilikaUITheme.DisplayFont, NeoColorRole.OnPopText);
+            CreateStitchHeading(copy.transform, "Title", "Eksplorasi Laptop", HeadingScale.Feature, NeoColorRole.OnPopText);
             CreateStitchText(copy.transform, "Desc", "Pilih model virtual atau pindai unit laptop mitra secara offline.", 12f, TilikaUITheme.BodyMediumFont, NeoColorRole.OnPopText, TextAlignmentOptions.Left, 2f);
 
             CreateFramedMascot(hero.transform, "StitchCatLaptop", 108f);
@@ -573,7 +573,7 @@ namespace Tilika.Editor
             LayoutElement cLe = copy.AddComponent<LayoutElement>();
             cLe.minWidth = 0f; cLe.preferredWidth = 0f; cLe.flexibleWidth = 1f;
             ConfigureVStack(copy.AddComponent<VerticalLayoutGroup>(), 0, 0, 0, 4f);
-            CreateStitchText(copy.transform, "Title", "Tilika AR", 24f, TilikaUITheme.DisplayFont, NeoColorRole.OnPopText);
+            CreateStitchHeading(copy.transform, "Title", "Tilika AR", HeadingScale.Feature, NeoColorRole.OnPopText);
             CreateStitchText(copy.transform, "Desc", "Media edukasi pengenalan komponen internal laptop berbasis Markerless AR.", 12f, TilikaUITheme.BodyMediumFont, NeoColorRole.OnPopText, TextAlignmentOptions.Left, 2f);
 
             CreateFramedMascot(hero.transform, "StitchCatRam", 108f);
@@ -611,8 +611,15 @@ namespace Tilika.Editor
             tbLe.minHeight = 48f; tbLe.preferredHeight = 48f;
             ConfigureHRow(titleBox.gameObject.AddComponent<HorizontalLayoutGroup>(), 16, 8, 8f, TextAnchor.MiddleLeft);
 
-            TMP_Text h1 = CreateStitchText(titleBox.transform, "Title", title, 20f, TilikaUITheme.DisplayFont, NeoColorRole.InkText, TextAlignmentOptions.MidlineLeft, 0f, wrap: false);
-            h1.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            TMP_Text heading = CreateStitchText(titleBox.transform, "Title", title, 20f,
+                TilikaUITheme.DisplayFont, NeoColorRole.InkText, TextAlignmentOptions.MidlineLeft, wrap: false);
+            heading.enableAutoSizing = true;
+            heading.fontSizeMin = 16f;
+            heading.fontSizeMax = 20f;
+            LayoutElement headingLayout = heading.gameObject.AddComponent<LayoutElement>();
+            headingLayout.minWidth = 0f;
+            headingLayout.preferredWidth = 0f;
+            headingLayout.flexibleWidth = 1f;
 
             if (!string.IsNullOrEmpty(trailingBadge))
             {

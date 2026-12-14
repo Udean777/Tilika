@@ -200,6 +200,9 @@ namespace Tilika.UI
             }
         }
 
+        /// <summary>Whether the component information modal is visible.</summary>
+        public bool IsOpen => _modalRoot != null && _modalRoot.activeInHierarchy;
+
         /// <summary>
         /// Hides the component information modal.
         /// </summary>

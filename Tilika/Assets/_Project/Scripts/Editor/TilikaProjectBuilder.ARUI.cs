@@ -429,7 +429,7 @@ namespace Tilika.Editor
                 NeoColorRole.LightOutlineFixed, thin1pxBorder: true, height: 22f, fontSize: 11f, padX: 8);
             TMP_Text category = catPill.transform.Find("Label")?.GetComponent<TMP_Text>();
 
-            TMP_Text title = CreateStitchText(hdrLeft.transform, "TitleText", "Nama Komponen", 20f, TilikaUITheme.DisplayFont, NeoColorRole.OnPopText, TextAlignmentOptions.Left, -2f);
+            TMP_Text title = CreateStitchHeading(hdrLeft.transform, "TitleText", "Nama Komponen", HeadingScale.Feature, NeoColorRole.OnPopText);
 
             Button headerCloseBtn = CreateStitchIconButton(header.transform, "BtnHeaderClose", "close", NeoColorRole.LightSurfaceFixed, NeoColorRole.OnPopText, 40f, 18f, NeoColorRole.LightOutlineFixed, 0f);
 

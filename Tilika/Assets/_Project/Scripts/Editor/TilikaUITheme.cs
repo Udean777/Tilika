@@ -47,6 +47,7 @@ namespace Tilika.Editor
         public static Sprite LogoMarkSprite { get; private set; }
 
         // Google Fonts TMP Assets (Radio Canada Big, Red Hat Text, Source Code Pro)
+        public static TMP_FontAsset HeadingFont    { get; private set; }
         public static TMP_FontAsset DisplayFont    { get; private set; }
         public static TMP_FontAsset BodyFont       { get; private set; }
         public static TMP_FontAsset BodyMediumFont { get; private set; }
@@ -238,6 +239,7 @@ namespace Tilika.Editor
 
         private static void EnsureFonts()
         {
+            HeadingFont    = LoadOrCreateTmpFont("ArchivoBlack-Regular");
             DisplayFont    = LoadOrCreateTmpFont("RadioCanadaBig-700");
             BodyFont       = LoadOrCreateTmpFont("RedHatText-400");
             BodyMediumFont = LoadOrCreateTmpFont("RedHatText-500");
