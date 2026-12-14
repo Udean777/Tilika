@@ -15,6 +15,57 @@ MonoBehaviour:
   _laptops:
   - id: macbook_air_m4_13
     displayName: MacBook Air M4 13"
-    subtitle: "Midnight \u2022 16GB Unified Memory \u2022 512GB SSD"
-    specsSummary: "Apple M4 SoC \u2022 Fanless Passive Cooling \u2022 53.8 Wh Li-Po \u2022 13.6\" Liquid Retina"
+    subtitle: "Apple M4 \u2022 16GB \u2022 512GB SSD"
+    specsSummary: Pendingin pasif fanless, baterai 53,8 Wh, layar 13,6" Liquid Retina.
+    categoryFilter: ultrabook
+    badgeLabel: Ultrabook
     laptopPrefab: {fileID: 4624057653064117798, guid: d3d6b338f89024c81b54e63f9b0d0c41, type: 3}
+  - id: macbook_pro_m4_14
+    displayName: MacBook Pro M4 14"
+    subtitle: "Apple M4 \u2022 16GB \u2022 512GB SSD"
+    specsSummary: Pendingin aktif single-fan, baterai 72,4 Wh, layar 14,2" XDR.
+    categoryFilter: ultrabook
+    badgeLabel: Pro Kreator
+    laptopPrefab: {fileID: 384368437157251428, guid: 0efa8bc049449427c9a732568ca833ce, type: 3}
+  - id: asus_vivobook_14
+    displayName: ASUS Vivobook 14
+    subtitle: "Core i5 / Ryzen 5 \u2022 SO-DIMM \u2022 512GB NVMe"
+    specsSummary: Single-fan heatpipe, baterai 42 Wh 3-cell, layar 14" FHD NanoEdge.
+    categoryFilter: bisnis
+    badgeLabel: Pelajar
+    laptopPrefab: {fileID: 7900127655578421809, guid: 6e79b0ebaaab94e4aad2469a9c2294a5, type: 3}
+  - id: asus_tuf_a15
+    displayName: ASUS TUF A15
+    subtitle: "Ryzen + RTX \u2022 Dual DDR5 \u2022 Dual M.2"
+    specsSummary: Dual Arc Flow Fan (5 heatpipe), baterai 90 Wh, layar 15,6" 144Hz.
+    categoryFilter: gaming
+    badgeLabel: Gaming
+    laptopPrefab: {fileID: 1815018263481350288, guid: d903edae7ac0448679d668e6a810c7fd, type: 3}
+  - id: lenovo_ideapad_slim3
+    displayName: Lenovo IdeaPad Slim 3
+    subtitle: "LPDDR5 Onboard \u2022 512GB M.2 2242"
+    specsSummary: Single-fan heatpipe, baterai 47 Wh 3-cell, layar 14" FHD shutter.
+    categoryFilter: bisnis
+    badgeLabel: Harian
+    laptopPrefab: {fileID: 4300444705645881981, guid: 013c2ac06650344aeacdc9b13242f797, type: 3}
+  - id: lenovo_thinkpad_t14
+    displayName: Lenovo ThinkPad T14
+    subtitle: "vPro / PRO \u2022 Onboard + SO-DIMM \u2022 512GB"
+    specsSummary: Kipas samping/belakang, baterai 52,5 Wh, layar 14" 16:10 + TrackPoint.
+    categoryFilter: bisnis
+    badgeLabel: Bisnis
+    laptopPrefab: {fileID: 385821874652449368, guid: d6246d95ed79345a18e87413cd73d9aa, type: 3}
+  - id: acer_aspire_lite14
+    displayName: Acer Aspire Lite 14
+    subtitle: "Upgradable SO-DIMM \u2022 512GB M.2 2280"
+    specsSummary: Single-fan heatpipe, baterai 58 Wh 3-cell, layar 14" 16:10 WUXGA.
+    categoryFilter: ultrabook
+    badgeLabel: Ringkas
+    laptopPrefab: {fileID: 1933235741007324571, guid: 93da2d174d1364b46ba45e80214032b0, type: 3}
+  - id: acer_nitro_v15
+    displayName: Acer Nitro V15
+    subtitle: "Core H + RTX \u2022 Dual DDR5 \u2022 Dual M.2"
+    specsSummary: Dual-fan 3-heatpipe, baterai 57 Wh 4-cell, layar 15,6" 144Hz.
+    categoryFilter: gaming
+    badgeLabel: Gaming
+    laptopPrefab: {fileID: 617712956568142344, guid: b5f4585d691314ebb94d980c94893801, type: 3}

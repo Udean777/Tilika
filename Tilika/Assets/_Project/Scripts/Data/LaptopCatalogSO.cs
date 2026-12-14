@@ -15,6 +15,8 @@ namespace Tilika.Data
         public string subtitle;
         [TextArea(2, 4)]
         public string specsSummary;
+        public string categoryFilter;
+        public string badgeLabel;
         public GameObject laptopPrefab;
     }
 

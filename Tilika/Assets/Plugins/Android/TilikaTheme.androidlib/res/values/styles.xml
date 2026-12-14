@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="UnityThemeSelector" parent="BaseUnityTheme">
+        <item name="android:windowBackground">@color/tilika_splash_bg</item>
+        <item name="android:statusBarColor">@color/tilika_splash_bg</item>
+        <item name="android:navigationBarColor">@color/tilika_splash_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+    <color name="tilika_splash_bg">#FFF8E7</color>
+</resources>

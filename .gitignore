@@ -10,12 +10,14 @@
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+*.cpgz
 
 # =========================
-# IDEs & Editors
+# IDEs, Editors & Local AI Tools
 # =========================
 .vscode/
 .idea/
+.serena/
 *.swp
 *.swo
 *~
@@ -36,6 +38,7 @@ Desktop.ini
 *.keystore
 *.jks
 *_BackUpThisFolder_ButDontShipItWithYourGame/
+*_BurstDebugInformation_DoNotShip/
 /Builds/
 
 # =========================
@@ -47,3 +50,8 @@ __pycache__/
 venv/
 .env
 .env.local
+
+# =========================
+# Private Thesis / Defense Notes
+# =========================
+docs/UNITY_IMPLEMENTATION_GUIDE.md

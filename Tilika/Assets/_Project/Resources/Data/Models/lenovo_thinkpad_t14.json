@@ -1,0 +1,228 @@
+{
+  "components": [
+    {
+      "id": "Processor",
+      "name": "Prosesor Bisnis Intel Core vPro / AMD Ryzen PRO (ThinkPad T14)",
+      "category": "Pemrosesan Utama (CPU Bisnis)",
+      "function": "Prosesor kelas korporasi (Intel Core seri U/P dengan fitur keamanan vPro atau AMD Ryzen PRO) pada Lenovo ThinkPad T14 Gen 4 yang dirancang untuk stabilitas kerja jangka panjang, virtualisasi, enkripsi perangkat keras, dan efisiensi daya tinggi.",
+      "maintenance": [
+        "Gunakan mode daya Windows / Lenovo Commercial Vantage sesuai beban kerja untuk menjaga keseimbangan suhu dan keheningan kipas.",
+        "Lakukan penggantian thermal paste CPU dan pembersihan jalur heatsink setiap 18–24 bulan pada penggunaan intensif.",
+        "Pastikan BIOS dan firmware manajemen daya selalu diperbarui melalui Lenovo Commercial Vantage."
+      ],
+      "damageSymptoms": [
+        "Sistem mengalami penurunan kecepatan drastis (thermal throttling) saat menjalankan kompilasi kode atau mesin virtual.",
+        "Laptop melakukan restart mendadak atau gagal melewati proses POST disertai pola bunyi beep/kedipan LED diagnostik.",
+        "Suhu permukaan tengah keyboard meningkat cepat walau hanya membuka aplikasi perkantoran standar."
+      ],
+      "references": [
+        {
+          "title": "Spesifikasi Resmi Lenovo ThinkPad T14 Gen 4 (PSREF)",
+          "type": "Artikel",
+          "url": "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_T14_Gen_4_Intel"
+        },
+        {
+          "title": "Penjelasan Bagian-Bagian Utama Laptop (Piolo Milby)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=GM3ZfWriEiM"
+        }
+      ]
+    },
+    {
+      "id": "RAM",
+      "name": "Memori Hybrid Onboard + 1 Slot SO-DIMM (ThinkPad T14)",
+      "category": "Memori Sementara (Onboard + SO-DIMM)",
+      "function": "Pada varian iGPU Lenovo ThinkPad T14 Gen 4, memori menggabungkan chip RAM onboard tersolder dengan 1 slot SO-DIMM lepas-pasang sehingga tim IT maupun pengguna dapat menambah kapasitas RAM secara mudah untuk beban multitasking dan virtualisasi.",
+      "maintenance": [
+        "Aktifkan opsi 'Disable Built-in Battery' di menu UEFI BIOS ThinkPad sebelum membuka penutup bawah untuk mengganti atau menambah keping SO-DIMM.",
+        "Pastikan tipe modul RAM (DDR4 vs DDR5) dan frekuensinya cocok dengan spesifikasi varian motherboard ThinkPad T14.",
+        "Pegang modul RAM hanya pada sisi tepi PCB untuk menghindari kerusakan komponen akibat listrik statis (ESD)."
+      ],
+      "damageSymptoms": [
+        "Muncul layar biru (BSOD) terkait memori atau error saat menjalankan fitur Lenovo Diagnostics (Memory Test).",
+        "Laptop tidak menampilkan gambar saat dinyalakan dan mengeluarkan sinyal diagnostik audio/LED kegagalan RAM.",
+        "Kapasitas RAM total yang terbaca di sistem hanya menunjukkan porsi RAM onboard tanpa mendeteksi keping SO-DIMM."
+      ],
+      "references": [
+        {
+          "title": "Panduan Memilih & Upgrade Memori Laptop SO-DIMM (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/memory/what-is-ram"
+        },
+        {
+          "title": "Teardown & Upgrade Lenovo ThinkPad T14 Gen 4 (Jammin PC's)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=EX-uP0wQwD0"
+        }
+      ]
+    },
+    {
+      "id": "Storage",
+      "name": "SSD M.2 2280 PCIe Gen 4 NVMe Berpelindung (ThinkPad T14)",
+      "category": "Penyimpanan Permanen (M.2 2280 NVMe)",
+      "function": "Satu slot SSD standar M.2 2280 PCIe Gen 4 NVMe di kuadran kiri-bawah motherboard ThinkPad T14 yang dilengkapi pelat pelindung logam dan thermal pad guna menjaga kestabilan transfer data dan keamanan enkripsi drive korporat.",
+      "maintenance": [
+        "Pertahankan minimal 15–20% ruang kosong pada drive sistem untuk menjaga kinerja dan keawetan sel penyimpanan SSD NVMe.",
+        "Saat mengganti SSD M.2 2280, pasang kembali pelindung logam dan thermal pad secara presisi agar panas kontroler SSD tersalurkan baik.",
+        "Jalankan pemeriksaan kesehatan SSD (SMART) secara berkala dan lakukan backup data kerja secara rutin."
+      ],
+      "damageSymptoms": [
+        "Muncul pesan '2100: Detection error on Storage Device' saat laptop menyala.",
+        "Sistem operasi sangat lambat merespons, aplikasi bisnis sering hang, atau proses booting memakan waktu tidak wajar.",
+        "Terjadi galat baca-tulis berkas atau partisi mendadak tidak terbaca oleh UEFI BIOS."
+      ],
+      "references": [
+        {
+          "title": "Mengenal SSD M.2 2280 PCIe Gen 4 NVMe (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/ssd/what-is-ssd"
+        },
+        {
+          "title": "Disassembly & Upgrade Lenovo ThinkPad T14 Gen 4 (LaptopMedia)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=WPAjng19ECE"
+        }
+      ]
+    },
+    {
+      "id": "Battery",
+      "name": "Baterai 4-Cell Li-Po 52,5Wh USB-C Rapid Charge (ThinkPad T14)",
+      "category": "Catu Daya Portabel (52,5Wh)",
+      "function": "Baterai Lithium-Polymer internal berkapasitas hingga 52,5Wh (tersedia juga opsi 39,3Wh) di separuh depan sasis ThinkPad T14 yang mendukung Rapid Charge melalui adaptor USB-C 65W untuk mobilitas kerja sepanjang hari.",
+      "maintenance": [
+        "Atur Charge Threshold (misal berhenti mengisi di 80%) melalui Lenovo Commercial Vantage apabila laptop sering terpasang ke docking station USB-C.",
+        "Lakukan kalibrasi baterai (Battery Gauge Reset) secara berkala bila persentase daya terasa kurang akurat.",
+        "Gunakan adaptor USB-C Power Delivery asli 65W atau docking resmi yang sesuai standar tegangan."
+      ],
+      "damageSymptoms": [
+        "Kapasitas penuh baterai (Full Charge Capacity) merosot jauh dibanding kapasitas desain awal sehingga cepat habis.",
+        "Laptop mendadak mati ketika persentase baterai masih menunjukkan 20–40%.",
+        "Bagian palmrest atau bawah bodi terangkat karena pembengkakan sel baterai internal."
+      ],
+      "references": [
+        {
+          "title": "Panduan Pengaturan Battery Charge Threshold ThinkPad (Lenovo Support)",
+          "type": "Artikel",
+          "url": "https://support.lenovo.com/id/id/solutions/ht078208"
+        },
+        {
+          "title": "Cara Kerja Baterai Lithium-Ion Laptop (NASA Video)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=jgfceqwqUec"
+        }
+      ]
+    },
+    {
+      "id": "Mainboard",
+      "name": "Mainboard Korporasi MIL-STD-810H (ThinkPad T14)",
+      "category": "Papan Sirkuit Utama (Motherboard)",
+      "function": "Papan sirkuit utama hitam matte khas ThinkPad T14 yang mengintegrasikan chip keamanan TPM 2.0, CPU, memori hybrid, slot SSD M.2 2280, kartu Wi-Fi 6E, slot opsional WWAN 4G LTE, serta jalur konektivitas lengkap termasuk Thunderbolt 4 dan Gigabit Ethernet.",
+      "maintenance": [
+        "Meskipun keyboard ThinkPad dirancang tahan tumpahan ringan, segera matikan laptop dan keringkan jika terkena cairan agar tidak mencapai papan utama.",
+        "Gunakan fitur 'Disable Built-in Battery' di BIOS sebelum melakukan servis internal apa pun pada motherboard.",
+        "Bersihkan filter debu pada penutup bawah dan permukaan papan utama secara berkala dengan alat anti-statis."
+      ],
+      "damageSymptoms": [
+        "Laptop mati total dan tombol emergency reset pinhole di bagian bawah tidak lagi memulihkan daya.",
+        "Port Thunderbolt 4 / USB-C tidak dapat mengisi daya maupun menyalurkan tampilan ke monitor eksternal.",
+        "Modul keamanan TPM, jaringan LAN RJ-45, atau Wi-Fi 6E gagal terdeteksi oleh sistem operasi."
+      ],
+      "references": [
+        {
+          "title": "Hardware Maintenance Manual & Dukungan Resmi ThinkPad (Lenovo)",
+          "type": "Artikel",
+          "url": "https://support.lenovo.com/id/id"
+        },
+        {
+          "title": "Teardown & Upgrade Lenovo ThinkPad T14 Gen 4 (Jammin PC's)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=EX-uP0wQwD0"
+        }
+      ]
+    },
+    {
+      "id": "Cooling",
+      "name": "Sistem Pendingin Kipas Samping Kanan & Heatpipe Ganda (ThinkPad T14)",
+      "category": "Sistem Pendingin Aktif (Single-Fan Side/Rear)",
+      "function": "Sistem pendingin presisi pada Lenovo ThinkPad T14 yang menempatkan kipas blower di sisi kanan-belakang lengkap dengan pipa panas tembaga ganda yang mengalirkan panas CPU menuju sirip heatsink pembuangan sisi kanan dan belakang.",
+      "maintenance": [
+        "Bersihkan jaring filter debu pada tutup bawah sasis serta sirip heatsink sisi kanan setiap 6–12 bulan.",
+        "Jangan meletakkan dokumen atau benda tebal menempel di sisi kanan laptop karena menghalangi lubang pembuangan udara panas.",
+        "Tahan bilah kipas secara perlahan ketika membersihkan debu dengan semprotan udara agar bearing motor tetap awet."
+      ],
+      "damageSymptoms": [
+        "Muncul pesan 'Fan Error' saat menyalakan laptop sehingga sistem otomatis berhenti demi keamanan termal.",
+        "Terdengar bunyi gesekan atau dengung tidak wajar dari sisi kanan atas sasis.",
+        "Udara yang keluar dari kisi sisi kanan sangat panas dengan aliran lemah akibat penumpukan debu di sirip heatsink."
+      ],
+      "references": [
+        {
+          "title": "Cara Kerja Sistem Pendingin Komputer & Laptop (Wikipedia)",
+          "type": "Artikel",
+          "url": "https://en.wikipedia.org/wiki/Computer_cooling"
+        },
+        {
+          "title": "Tutorial Membersihkan Kipas & Ganti Thermal Paste Laptop (Hobby Teknik)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=8TLE8MF7gsM"
+        }
+      ]
+    },
+    {
+      "id": "LCD",
+      "name": "Layar 14\" 16:10 WUXGA Anti-Glare & Engsel Logam Ganda (ThinkPad T14)",
+      "category": "Perangkat Keluaran Visual (16:10 Display)",
+      "function": "Panel layar 14 inci rasio 16:10 (1920×1200 WUXGA hingga opsi 2.8K OLED) yang memberikan ruang kerja vertikal lebih luas untuk dokumen dan kode, ditopang engsel logam ganda kokoh yang dapat dibuka hingga 180° serta bilah kamera atas ber-Privacy Shutter.",
+      "maintenance": [
+        "Buka tutup layar dari bagian tengah atas (bilah kamera) agar kedua engsel logam menerima gaya puntir yang seimbang.",
+        "Bersihkan layar dengan kain mikrofiber bersih dan hindari menyemprotkan cairan langsung ke permukaan panel.",
+        "Pastikan tutup pelindung privasi webcam digeser dengan lembut dan tidak ada benda di atas keyboard saat layar ditutup."
+      ],
+      "damageSymptoms": [
+        "Layar berkedip (flicker) atau tampilan hilang sesaat saat sudut bukaan layar digerakkan (indikasi kabel eDP terganggu).",
+        "Muncul garis berwarna vertikal/horizontal, noda hitam, atau titik piksel mati permanen.",
+        "Engsel terasa terlalu longgar atau kaku tidak wajar sehingga layar sulit bertahan pada sudut tertentu."
+      ],
+      "references": [
+        {
+          "title": "Panduan Pemecahan Masalah Layar ThinkPad (Lenovo Support)",
+          "type": "Artikel",
+          "url": "https://support.lenovo.com/id/id"
+        },
+        {
+          "title": "Cara Kerja Panel Layar LCD (History of Simple Things)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=RZacFDPW_34"
+        }
+      ]
+    },
+    {
+      "id": "KeyboardIO",
+      "name": "Keyboard ThinkPad, TrackPoint Merah, 3 Tombol Klik & Port Bisnis (T14)",
+      "category": "Perangkat Masukan & Konektivitas Bisnis",
+      "function": "Keyboard ergonomis tahan tumpahan khas ThinkPad lengkap dengan TrackPoint merah di tengah keyboard dan 3 tombol klik fisik di atas ClickPad, serta port bisnis lengkap: 2× Thunderbolt 4/USB4, 2× USB-A 3.2, HDMI 2.1, port LAN RJ-45 penuh, Audio 3,5 mm, dan Kensington Nano.",
+      "maintenance": [
+        "Ganti karet tutup (cap) TrackPoint merah bila teksturnya sudah aus atau kotor agar kontrol kursor tetap presisi.",
+        "Bersihkan celah tombol keyboard dan ketiga tombol klik TrackPoint secara rutin menggunakan kuas lembut.",
+        "Masukkan kabel LAN RJ-45 dan USB-C Thunderbolt secara lurus agar pengait port dan pin konektor tidak mudah rusak."
+      ],
+      "damageSymptoms": [
+        "Kursor TrackPoint bergerak sendiri terus-menerus (drift) atau ketiga tombol klik fisik di atas touchpad tidak merespons.",
+        "Beberapa baris tombol keyboard gagal mengetik setelah terkena debu tebal atau kebocoran cairan.",
+        "Port USB-C pengisian daya atau RJ-45 Ethernet terasa longgar sehingga pengisian/jaringan sering terputus."
+      ],
+      "references": [
+        {
+          "title": "Panduan Penggunaan & Perawatan TrackPoint ThinkPad (Lenovo)",
+          "type": "Artikel",
+          "url": "https://support.lenovo.com/id/id"
+        },
+        {
+          "title": "Disassembly & Upgrade Lenovo ThinkPad T14 Gen 4 (LaptopMedia)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=WPAjng19ECE"
+        }
+      ]
+    }
+  ]
+}

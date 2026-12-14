@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
+using UnityEngine.XR.ARFoundation;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 namespace Tilika.AR
@@ -14,8 +15,10 @@ namespace Tilika.AR
     public class ObjectTransformGesture : MonoBehaviour
     {
         [SerializeField] private Camera _arCamera;
+        [SerializeField] private PlanePlacementController _placementController;
         [SerializeField] private float _rotationSpeed = 0.35f;
         [SerializeField] private float _dragStartThresholdPixels = 6f;
+        [SerializeField] private float _moveSmoothSpeed = 14f;
         [SerializeField] private float _pinchScaleSensitivity = 0.0025f;
         [SerializeField] private float _minScale = 0.5f;
         [SerializeField] private float _maxScale = 2.5f;
@@ -30,7 +33,16 @@ namespace Tilika.AR
         private Vector2 _touchStartPos;
         private Vector2 _lastTouchPos;
         private bool _isDraggingRotation;
+        private bool _isDraggingMove;
+        private bool _hasMoveTarget;
+        private Vector3 _moveTargetPos;
+        private ARPlane _lastMoveHitPlane;
         private float _previousPinchDistance;
+
+        /// <summary>
+        /// When true, 1-finger drag repositions the laptop on the ground instead of rotating it.
+        /// </summary>
+        public bool IsMoveMode { get; private set; }
 
         private void OnEnable()
         {
@@ -53,6 +65,29 @@ namespace Tilika.AR
             _targetTransform = target;
             _initialScale = target != null ? target.localScale : Vector3.one;
             _localPivotOffset = ComputeLocalBoundsCenter(target);
+            if (target == null)
+            {
+                IsMoveMode = false;
+            }
+            ResetTouchState();
+        }
+
+        /// <summary>
+        /// Switches 1-finger drag between ground repositioning (true) and 360-degree rotation (false).
+        /// </summary>
+        public void SetMoveMode(bool moveModeEnabled)
+        {
+            if (IsMoveMode == moveModeEnabled)
+            {
+                return;
+            }
+
+            if (!moveModeEnabled && _isDraggingMove)
+            {
+                CommitMoveDrag();
+            }
+
+            IsMoveMode = moveModeEnabled;
             ResetTouchState();
         }
 
@@ -72,22 +107,125 @@ namespace Tilika.AR
             if (touchCount == 1)
             {
                 _previousPinchDistance = 0f;
-                HandleSingleFingerRotation(Touch.activeTouches[0]);
+                if (IsMoveMode)
+                {
+                    HandleSingleFingerMove(Touch.activeTouches[0]);
+                }
+                else
+                {
+                    HandleSingleFingerRotation(Touch.activeTouches[0]);
+                }
             }
             else if (touchCount >= 2)
             {
+                if (_isDraggingMove)
+                {
+                    CommitMoveDrag();
+                }
+
                 _activeFingerId = -1;
                 _isDraggingRotation = false;
                 HandlePinchZoom(Touch.activeTouches[0], Touch.activeTouches[1]);
             }
             else
             {
+                if (_isDraggingMove && (Mouse.current == null || !Mouse.current.leftButton.isPressed))
+                {
+                    CommitMoveDrag();
+                }
+
                 ResetTouchState();
                 if (Mouse.current != null)
                 {
                     HandleEditorMouseFallback();
                 }
             }
+        }
+
+        private void HandleSingleFingerMove(Touch touch)
+        {
+            if (_placementController == null)
+            {
+                return;
+            }
+
+            if (touch.phase == UnityEngine.InputSystem.TouchPhase.Began)
+            {
+                if (IsPointerOverUI(touch.screenPosition))
+                {
+                    _activeFingerId = -1;
+                    return;
+                }
+
+                _activeFingerId = touch.touchId;
+                _isDraggingMove = true;
+                _hasMoveTarget = false;
+                _lastMoveHitPlane = null;
+                _placementController.DetachForMove();
+                UpdateMoveTarget(touch.screenPosition);
+                return;
+            }
+
+            if (touch.touchId != _activeFingerId || !_isDraggingMove)
+            {
+                return;
+            }
+
+            if (touch.phase == UnityEngine.InputSystem.TouchPhase.Ended ||
+                touch.phase == UnityEngine.InputSystem.TouchPhase.Canceled)
+            {
+                CommitMoveDrag();
+                return;
+            }
+
+            if (UpdateMoveTarget(touch.screenPosition))
+            {
+                SmoothMoveTowardsTarget();
+            }
+        }
+
+        private bool UpdateMoveTarget(Vector2 screenPosition)
+        {
+            if (_placementController != null && _placementController.RaycastGround(screenPosition, out Pose hitPose, out ARPlane hitPlane))
+            {
+                _moveTargetPos = hitPose.position;
+                _lastMoveHitPlane = hitPlane;
+                _hasMoveTarget = true;
+                return true;
+            }
+
+            return _hasMoveTarget;
+        }
+
+        private void SmoothMoveTowardsTarget()
+        {
+            if (_targetTransform == null || !_hasMoveTarget)
+            {
+                return;
+            }
+
+            float t = 1f - Mathf.Exp(-_moveSmoothSpeed * Time.deltaTime);
+            _targetTransform.position = Vector3.Lerp(_targetTransform.position, _moveTargetPos, t);
+        }
+
+        private void CommitMoveDrag()
+        {
+            if (!_isDraggingMove)
+            {
+                return;
+            }
+
+            _isDraggingMove = false;
+            _activeFingerId = -1;
+
+            if (_targetTransform != null && _placementController != null)
+            {
+                Vector3 finalPos = _hasMoveTarget ? _moveTargetPos : _targetTransform.position;
+                _placementController.MoveTo(finalPos, _lastMoveHitPlane);
+            }
+
+            _hasMoveTarget = false;
+            _lastMoveHitPlane = null;
         }
 
         private void HandleSingleFingerRotation(Touch touch)
@@ -162,12 +300,37 @@ namespace Tilika.AR
         private void HandleEditorMouseFallback()
         {
             Mouse mouse = Mouse.current;
-            if (IsPointerOverUI(mouse.position.ReadValue()))
+            Vector2 mousePos = mouse.position.ReadValue();
+
+            if (IsMoveMode && _placementController != null)
+            {
+                if (mouse.leftButton.wasPressedThisFrame && !IsPointerOverUI(mousePos))
+                {
+                    _isDraggingMove = true;
+                    _hasMoveTarget = false;
+                    _lastMoveHitPlane = null;
+                    _placementController.DetachForMove();
+                    UpdateMoveTarget(mousePos);
+                }
+                else if (mouse.leftButton.isPressed && _isDraggingMove)
+                {
+                    if (UpdateMoveTarget(mousePos))
+                    {
+                        SmoothMoveTowardsTarget();
+                    }
+                }
+                else if (mouse.leftButton.wasReleasedThisFrame && _isDraggingMove)
+                {
+                    CommitMoveDrag();
+                }
+            }
+
+            if (IsPointerOverUI(mousePos))
             {
                 return;
             }
 
-            if (mouse.rightButton.isPressed)
+            if (!IsMoveMode && mouse.rightButton.isPressed)
             {
                 Vector2 delta = mouse.delta.ReadValue();
                 if (delta.sqrMagnitude > 0.001f)

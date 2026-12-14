@@ -25,9 +25,8 @@ namespace Tilika.Editor
     /// <summary>
     /// Automates Prefab wiring, ScriptableObject setup, AR Plane/Reference assets, and 3 Scene builds.
     /// </summary>
-    public static class TilikaProjectBuilder
+    public static partial class TilikaProjectBuilder
     {
-        private const string PrefabPath = "Assets/_Project/Prefabs/Laptops/MacBookAir_M4_13.prefab";
         private const string HighlightMatPath = "Assets/_Project/Materials/Mat_ComponentHighlight.mat";
         private const string CatalogPath = "Assets/_Project/ScriptableObjects/LaptopCatalogSO.asset";
         private const string MitraLibPath = "Assets/_Project/ScriptableObjects/MitraReferenceLibrary.asset";
@@ -35,33 +34,177 @@ namespace Tilika.Editor
         private const string PlanePrefabPath = "Assets/_Project/Prefabs/UI/ARPlaneVisualizer.prefab";
         private const string PlaneMatPath = "Assets/_Project/Materials/Mat_ARPlane.mat";
 
-        private static readonly Color BgDark = new Color(0.07f, 0.09f, 0.14f, 1f);
-        private static readonly Color CardDark = new Color(0.12f, 0.16f, 0.24f, 0.96f);
-        private static readonly Color AccentBlue = new Color(0.18f, 0.56f, 0.96f, 1f);
-        private static readonly Color AccentSlate = new Color(0.20f, 0.25f, 0.35f, 1f);
-        private static readonly Color DangerRed = new Color(0.75f, 0.22f, 0.26f, 1f);
-        private static readonly Color TextPrimary = new Color(0.95f, 0.97f, 1.0f, 1f);
-        private static readonly Color TextMuted = new Color(0.72f, 0.78f, 0.88f, 1f);
+        private readonly struct LaptopBuildSpec
+        {
+            public readonly string Id;
+            public readonly string AssetName;
+            public readonly string DisplayName;
+            public readonly string Subtitle;
+            public readonly string SpecsSummary;
+            public readonly string CategoryFilter;
+            public readonly string BadgeLabel;
+
+            public string ModelPath => $"Assets/_Project/Models/{AssetName}.fbx";
+            public string PrefabPath => $"Assets/_Project/Prefabs/Laptops/{AssetName}.prefab";
+
+            public LaptopBuildSpec(
+                string id,
+                string assetName,
+                string displayName,
+                string subtitle,
+                string specsSummary,
+                string categoryFilter,
+                string badgeLabel)
+            {
+                Id = id;
+                AssetName = assetName;
+                DisplayName = displayName;
+                Subtitle = subtitle;
+                SpecsSummary = specsSummary;
+                CategoryFilter = categoryFilter;
+                BadgeLabel = badgeLabel;
+            }
+        }
+
+        private static readonly LaptopBuildSpec[] RegisteredLaptops =
+        {
+            new LaptopBuildSpec(
+                "macbook_air_m4_13",
+                "MacBookAir_M4_13",
+                "MacBook Air M4 13\"",
+                "Apple M4 • 16GB • 512GB SSD",
+                "Pendingin pasif fanless, baterai 53,8 Wh, layar 13,6\" Liquid Retina.",
+                "ultrabook",
+                "Ultrabook"
+            ),
+            new LaptopBuildSpec(
+                "macbook_pro_m4_14",
+                "MacBookPro_M4_14",
+                "MacBook Pro M4 14\"",
+                "Apple M4 • 16GB • 512GB SSD",
+                "Pendingin aktif single-fan, baterai 72,4 Wh, layar 14,2\" XDR.",
+                "ultrabook",
+                "Pro Kreator"
+            ),
+            new LaptopBuildSpec(
+                "asus_vivobook_14",
+                "AsusVivobook_14",
+                "ASUS Vivobook 14",
+                "Core i5 / Ryzen 5 • SO-DIMM • 512GB NVMe",
+                "Single-fan heatpipe, baterai 42 Wh 3-cell, layar 14\" FHD NanoEdge.",
+                "bisnis",
+                "Pelajar"
+            ),
+            new LaptopBuildSpec(
+                "asus_tuf_a15",
+                "AsusTUF_A15",
+                "ASUS TUF A15",
+                "Ryzen + RTX • Dual DDR5 • Dual M.2",
+                "Dual Arc Flow Fan (5 heatpipe), baterai 90 Wh, layar 15,6\" 144Hz.",
+                "gaming",
+                "Gaming"
+            ),
+            new LaptopBuildSpec(
+                "lenovo_ideapad_slim3",
+                "LenovoIdeaPad_Slim3",
+                "Lenovo IdeaPad Slim 3",
+                "LPDDR5 Onboard • 512GB M.2 2242",
+                "Single-fan heatpipe, baterai 47 Wh 3-cell, layar 14\" FHD shutter.",
+                "bisnis",
+                "Harian"
+            ),
+            new LaptopBuildSpec(
+                "lenovo_thinkpad_t14",
+                "LenovoThinkPad_T14",
+                "Lenovo ThinkPad T14",
+                "vPro / PRO • Onboard + SO-DIMM • 512GB",
+                "Kipas samping/belakang, baterai 52,5 Wh, layar 14\" 16:10 + TrackPoint.",
+                "bisnis",
+                "Bisnis"
+            ),
+            new LaptopBuildSpec(
+                "acer_aspire_lite14",
+                "AcerAspire_Lite14",
+                "Acer Aspire Lite 14",
+                "Upgradable SO-DIMM • 512GB M.2 2280",
+                "Single-fan heatpipe, baterai 58 Wh 3-cell, layar 14\" 16:10 WUXGA.",
+                "ultrabook",
+                "Ringkas"
+            ),
+            new LaptopBuildSpec(
+                "acer_nitro_v15",
+                "AcerNitro_V15",
+                "Acer Nitro V15",
+                "Core H + RTX • Dual DDR5 • Dual M.2",
+                "Dual-fan 3-heatpipe, baterai 57 Wh 4-cell, layar 15,6\" 144Hz.",
+                "gaming",
+                "Gaming"
+            )
+        };
+
+        private static readonly Color BgDark = NeoThemeManager.GetColor(NeoColorRole.CanvasBg);
+        private static readonly Color CardDark = NeoThemeManager.GetColor(NeoColorRole.SurfaceCard);
+        private static readonly Color AccentBlue = NeoThemeManager.PopBlue;
+        private static readonly Color AccentSlate = NeoThemeManager.PopPurple;
+        private static readonly Color DangerRed = NeoThemeManager.PopRed;
+        private static readonly Color TextPrimary = NeoThemeManager.GetColor(NeoColorRole.InkText);
+        private static readonly Color TextMuted = NeoThemeManager.GetColor(NeoColorRole.MutedText);
 
         [MenuItem("Tilika/Build All Assets & Scenes")]
+        public static void BuildAllFromMenu()
+        {
+            BuildAll();
+        }
+
         public static string BuildAll()
         {
             EnsureFolders();
-            WireMacBookPrefab();
-            LaptopCatalogSO catalog = CreateOrUpdateCatalog();
-            GameObject planePrefab = CreateOrUpdateARPlanePrefab();
-            XRReferenceImageLibrary mitraLib = CreateOrUpdateMitraReferenceLibrary();
+            TilikaUITheme.EnsureSprites();
+            WireAllLaptopPrefabs();
+            CreateOrUpdateCatalog();
+            CreateOrUpdateARPlanePrefab();
+            CreateOrUpdateMitraReferenceLibrary();
+            AssetDatabase.SaveAssets();
 
-            BuildMainMenuScene(catalog);
-            BuildARMarkerlessScene(catalog, planePrefab);
-            BuildARScanMitraScene(mitraLib);
+            BuildScenes();
 
             ConfigureBuildScenes();
+            ConfigureAndroidAppExperience();
             string validation = ValidateJsonData();
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            return "Tilika BuildAll completed.\n" + validation;
+            string report = "Tilika BuildAll completed.\n" + validation;
+            Debug.Log(report);
+            return report;
+        }
+
+        /// <summary>Rebuilds the three scenes using the current project assets.</summary>
+        [MenuItem("Tilika/Rebuild Scenes")]
+        public static void RebuildScenes()
+        {
+            LaptopCatalogSO catalog = AssetDatabase.LoadAssetAtPath<LaptopCatalogSO>(CatalogPath);
+            GameObject planePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PlanePrefabPath);
+            XRReferenceImageLibrary mitraLib = AssetDatabase.LoadAssetAtPath<XRReferenceImageLibrary>(MitraLibPath);
+            if (catalog == null || planePrefab == null || mitraLib == null ||
+                AssetDatabase.LoadAssetAtPath<GameObject>(RegisteredLaptops[0].PrefabPath) == null)
+            {
+                Debug.LogError("Tilika: aset scene belum lengkap. Jalankan Build All Assets & Scenes.");
+                return;
+            }
+
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                return;
+
+            TilikaUITheme.EnsureSprites();
+            BuildScenes();
+        }
+
+        private static void BuildScenes()
+        {
+            BuildMainMenuScene();
+            BuildARMarkerlessScene();
+            BuildARScanMitraScene();
         }
 
         private static void EnsureFolders()
@@ -70,6 +213,7 @@ namespace Tilika.Editor
             {
                 "Assets/_Project/ScriptableObjects",
                 "Assets/_Project/Scenes",
+                "Assets/_Project/Prefabs/Laptops",
                 "Assets/_Project/Prefabs/UI",
                 "Assets/_Project/Materials"
             };
@@ -84,12 +228,77 @@ namespace Tilika.Editor
             }
         }
 
-        private static void WireMacBookPrefab()
+        private static void WireAllLaptopPrefabs()
         {
-            GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            foreach (LaptopBuildSpec laptop in RegisteredLaptops)
+            {
+                EnsureAndWireLaptopPrefab(laptop);
+            }
+        }
+
+        private static void ExtractModelMaterialsIfNeeded(LaptopBuildSpec laptop)
+        {
+            string matFolder = $"Assets/_Project/Materials/{laptop.AssetName}";
+            if (!AssetDatabase.IsValidFolder(matFolder))
+            {
+                AssetDatabase.CreateFolder("Assets/_Project/Materials", laptop.AssetName);
+            }
+
+            Object[] subAssets = AssetDatabase.LoadAllAssetsAtPath(laptop.ModelPath);
+            bool extractedAny = false;
+            foreach (Object sub in subAssets)
+            {
+                if (sub is Material && AssetDatabase.IsSubAsset(sub))
+                {
+                    string targetPath = $"{matFolder}/{sub.name}.mat";
+                    if (!File.Exists(targetPath))
+                    {
+                        string err = AssetDatabase.ExtractAsset(sub, targetPath);
+                        if (string.IsNullOrEmpty(err))
+                        {
+                            extractedAny = true;
+                        }
+                    }
+                }
+            }
+
+            if (extractedAny)
+            {
+                AssetDatabase.WriteImportSettingsIfDirty(laptop.ModelPath);
+                AssetDatabase.ImportAsset(laptop.ModelPath, ImportAssetOptions.ForceUpdate);
+            }
+        }
+
+        private static void EnsureAndWireLaptopPrefab(LaptopBuildSpec laptop)
+        {
+            ExtractModelMaterialsIfNeeded(laptop);
+
+            GameObject existingPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(laptop.PrefabPath);
+            if (existingPrefab == null)
+            {
+                GameObject fbxAsset = AssetDatabase.LoadAssetAtPath<GameObject>(laptop.ModelPath);
+                if (fbxAsset == null)
+                {
+                    Debug.LogError("[TilikaProjectBuilder] FBX model not found at " + laptop.ModelPath);
+                    return;
+                }
+
+                GameObject instance = PrefabUtility.InstantiatePrefab(fbxAsset) as GameObject;
+                if (instance == null)
+                {
+                    Debug.LogError("[TilikaProjectBuilder] Failed to instantiate FBX at " + laptop.ModelPath);
+                    return;
+                }
+
+                instance.name = laptop.AssetName;
+                PrefabUtility.SaveAsPrefabAsset(instance, laptop.PrefabPath);
+                Object.DestroyImmediate(instance);
+            }
+
+            GameObject root = PrefabUtility.LoadPrefabContents(laptop.PrefabPath);
             if (root == null)
             {
-                Debug.LogError("[TilikaProjectBuilder] Prefab not found at " + PrefabPath);
+                Debug.LogError("[TilikaProjectBuilder] Prefab not found at " + laptop.PrefabPath);
                 return;
             }
 
@@ -117,13 +326,25 @@ namespace Tilika.Editor
             {
                 if (config.TryGetValue(t.name, out var spec))
                 {
+                    if (spec.selectable && t.GetComponent<Collider>() == null)
+                    {
+                        if (t.name == "Part_LCD")
+                        {
+                            t.gameObject.AddComponent<MeshCollider>();
+                        }
+                        else
+                        {
+                            t.gameObject.AddComponent<BoxCollider>();
+                        }
+                    }
+
                     InteractableComponent ic = t.GetComponent<InteractableComponent>();
                     if (ic == null) ic = t.gameObject.AddComponent<InteractableComponent>();
                     ic.Configure(spec.id, spec.selectable, spec.offset);
                 }
             }
 
-            PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+            PrefabUtility.SaveAsPrefabAsset(root, laptop.PrefabPath);
             PrefabUtility.UnloadPrefabContents(root);
         }
 
@@ -136,17 +357,25 @@ namespace Tilika.Editor
                 AssetDatabase.CreateAsset(catalog, CatalogPath);
             }
 
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             SerializedObject so = new SerializedObject(catalog);
             SerializedProperty listProp = so.FindProperty("_laptops");
             listProp.ClearArray();
-            listProp.InsertArrayElementAtIndex(0);
-            SerializedProperty entry = listProp.GetArrayElementAtIndex(0);
-            entry.FindPropertyRelative("id").stringValue = "macbook_air_m4_13";
-            entry.FindPropertyRelative("displayName").stringValue = "MacBook Air M4 13\"";
-            entry.FindPropertyRelative("subtitle").stringValue = "Midnight • 16GB Unified Memory • 512GB SSD";
-            entry.FindPropertyRelative("specsSummary").stringValue = "Apple M4 SoC • Fanless Passive Cooling • 53.8 Wh Li-Po • 13.6\" Liquid Retina";
-            entry.FindPropertyRelative("laptopPrefab").objectReferenceValue = prefab;
+
+            for (int i = 0; i < RegisteredLaptops.Length; i++)
+            {
+                LaptopBuildSpec spec = RegisteredLaptops[i];
+                GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(spec.PrefabPath);
+                listProp.InsertArrayElementAtIndex(i);
+                SerializedProperty entry = listProp.GetArrayElementAtIndex(i);
+                entry.FindPropertyRelative("id").stringValue = spec.Id;
+                entry.FindPropertyRelative("displayName").stringValue = spec.DisplayName;
+                entry.FindPropertyRelative("subtitle").stringValue = spec.Subtitle;
+                entry.FindPropertyRelative("specsSummary").stringValue = spec.SpecsSummary;
+                entry.FindPropertyRelative("categoryFilter").stringValue = spec.CategoryFilter;
+                entry.FindPropertyRelative("badgeLabel").stringValue = spec.BadgeLabel;
+                entry.FindPropertyRelative("laptopPrefab").objectReferenceValue = prefab;
+            }
+
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(catalog);
             return catalog;
@@ -244,122 +473,11 @@ namespace Tilika.Editor
             return lib;
         }
 
-        // ---------------------------------------------------------
-        // SCENE 1: 01_MainMenu.unity
-        // ---------------------------------------------------------
-        private static void BuildMainMenuScene(LaptopCatalogSO catalog)
-        {
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-
-            GameObject camObj = new GameObject("Main Camera");
-            camObj.tag = "MainCamera";
-            Camera cam = camObj.AddComponent<Camera>();
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = BgDark;
-
-            CreateEventSystem();
-            Canvas canvas = CreateMobileCanvas("MainMenuCanvas");
-
-            // Background
-            Image bg = CreatePanel(canvas.transform, "Background", BgDark);
-            StretchFull(bg.rectTransform);
-
-            // 1. HOME PANEL
-            GameObject homePanel = CreatePanel(canvas.transform, "HomePanel", Color.clear).gameObject;
-            StretchFull(homePanel.GetComponent<RectTransform>());
-            VerticalLayoutGroup homeVlg = homePanel.AddComponent<VerticalLayoutGroup>();
-            homeVlg.padding = new RectOffset(72, 72, 200, 120);
-            homeVlg.spacing = 36;
-            homeVlg.childAlignment = TextAnchor.UpperCenter;
-            homeVlg.childControlWidth = true;
-            homeVlg.childControlHeight = false;
-
-            CreateLabel(homePanel.transform, "AppTitle", "TILIKA AR", 84, FontStyles.Bold, TextPrimary, 110, TextAlignmentOptions.Center);
-            CreateLabel(homePanel.transform, "AppSubtitle", "Pengenalan Komponen Laptop Berbasis Augmented Reality", 34, FontStyles.Normal, TextMuted, 110, TextAlignmentOptions.Center);
-
-            Button btnCatalog = CreateButton(homePanel.transform, "BtnCatalog", "Pilih Model Laptop (AR Markerless)", AccentBlue, 120, 36);
-            Button btnScanMitra = CreateButton(homePanel.transform, "BtnScanMitra", "Scan Unit Mitra", AccentBlue, 120, 36);
-            Button btnGuide = CreateButton(homePanel.transform, "BtnGuide", "Panduan Penggunaan", AccentSlate, 110, 34);
-            Button btnAbout = CreateButton(homePanel.transform, "BtnAbout", "Tentang Aplikasi", AccentSlate, 110, 34);
-            Button btnQuit = CreateButton(homePanel.transform, "BtnQuit", "Keluar", DangerRed, 105, 34);
-
-            // 2. CATALOG PANEL
-            GameObject catalogPanel = CreatePanel(canvas.transform, "CatalogPanel", BgDark).gameObject;
-            StretchFull(catalogPanel.GetComponent<RectTransform>());
-            VerticalLayoutGroup catVlg = catalogPanel.AddComponent<VerticalLayoutGroup>();
-            catVlg.padding = new RectOffset(60, 60, 120, 80);
-            catVlg.spacing = 32;
-            catVlg.childControlWidth = true;
-            catVlg.childControlHeight = false;
-
-            CreateLabel(catalogPanel.transform, "CatalogTitle", "Pilih Model Laptop", 56, FontStyles.Bold, TextPrimary, 80, TextAlignmentOptions.Left);
-
-            GameObject cardContainer = new GameObject("CardContainer", typeof(RectTransform));
-            cardContainer.transform.SetParent(catalogPanel.transform, false);
-            VerticalLayoutGroup cardVlg = cardContainer.AddComponent<VerticalLayoutGroup>();
-            cardVlg.spacing = 24;
-            cardVlg.childControlWidth = true;
-            cardVlg.childControlHeight = false;
-            LayoutElement containerLe = cardContainer.AddComponent<LayoutElement>();
-            containerLe.flexibleHeight = 1;
-            containerLe.minHeight = 900;
-
-            // Template Card Button
-            Button cardTemplate = CreateCatalogCardTemplate(cardContainer.transform);
-            Button btnCatBack = CreateButton(catalogPanel.transform, "BtnCatalogBack", "Kembali ke Menu", AccentSlate, 105, 34);
-
-            LaptopCatalogUI catalogUI = catalogPanel.AddComponent<LaptopCatalogUI>();
-            SerializedObject catSo = new SerializedObject(catalogUI);
-            catSo.FindProperty("_catalog").objectReferenceValue = catalog;
-            catSo.FindProperty("_cardContainer").objectReferenceValue = cardContainer.transform;
-            catSo.FindProperty("_cardTemplateButton").objectReferenceValue = cardTemplate;
-            catSo.ApplyModifiedPropertiesWithoutUndo();
-
-            // 3. GUIDE PANEL
-            GameObject guidePanel = CreateInfoOverlayPanel(
-                canvas.transform, "GuidePanel", "Panduan Penggunaan",
-                "1. Pilih 'AR Markerless' lalu pilih model laptop dari katalog.\n\n" +
-                "2. Arahkan kamera ke meja atau permukaan datar dengan pencahayaan cukup hingga bidang deteksi muncul, lalu ketuk layar untuk menempatkan laptop.\n\n" +
-                "3. Gunakan tombol 'Buka Komponen' (Exploded View) untuk melihat komponen internal laptop.\n\n" +
-                "4. Geser 1 jari untuk memutar objek, cubit 2 jari untuk memperbesar/memperkecil, dan ketuk komponen 3D untuk membuka detail edukatif & tautan rujukan.\n\n" +
-                "5. Gunakan 'Scan Unit Mitra' untuk memindai area terdaftar pada unit laptop mitra.",
-                out Button btnGuideBack
-            );
-
-            // 4. ABOUT PANEL
-            GameObject aboutPanel = CreateInfoOverlayPanel(
-                canvas.transform, "AboutPanel", "Tentang Aplikasi",
-                "Tilika AR — Media Edukasi Pengenalan Komponen Laptop\n\n" +
-                "Aplikasi Android berbasis Augmented Reality (AR Foundation + Google ARCore) yang dikembangkan menggunakan metode MDLC.\n\n" +
-                "Peneliti: Sajudin Ma'ruf (NPM: 2314372028)\n\n" +
-                "Catatan: Seluruh informasi ciri kerusakan bersifat edukatif dan deskriptif, bukan merupakan sistem diagnosis otomatis.",
-                out Button btnAboutBack
-            );
-
-            // Wire MainMenuController
-            MainMenuController controller = canvas.gameObject.AddComponent<MainMenuController>();
-            SerializedObject ctrlSo = new SerializedObject(controller);
-            ctrlSo.FindProperty("_homePanel").objectReferenceValue = homePanel;
-            ctrlSo.FindProperty("_catalogPanel").objectReferenceValue = catalogPanel;
-            ctrlSo.FindProperty("_guidePanel").objectReferenceValue = guidePanel;
-            ctrlSo.FindProperty("_aboutPanel").objectReferenceValue = aboutPanel;
-            ctrlSo.FindProperty("_openCatalogButton").objectReferenceValue = btnCatalog;
-            ctrlSo.FindProperty("_scanMitraButton").objectReferenceValue = btnScanMitra;
-            ctrlSo.FindProperty("_openGuideButton").objectReferenceValue = btnGuide;
-            ctrlSo.FindProperty("_openAboutButton").objectReferenceValue = btnAbout;
-            ctrlSo.FindProperty("_quitButton").objectReferenceValue = btnQuit;
-            ctrlSo.FindProperty("_catalogBackButton").objectReferenceValue = btnCatBack;
-            ctrlSo.FindProperty("_guideBackButton").objectReferenceValue = btnGuideBack;
-            ctrlSo.FindProperty("_aboutBackButton").objectReferenceValue = btnAboutBack;
-            ctrlSo.ApplyModifiedPropertiesWithoutUndo();
-
-            EditorSceneManager.SaveScene(scene, "Assets/_Project/Scenes/01_MainMenu.unity");
-        }
-
+        // Scene 1 (01_MainMenu.unity) is implemented in TilikaProjectBuilder.MenuUI.cs
         // ---------------------------------------------------------
         // SCENE 2: 02_AR_Markerless.unity
         // ---------------------------------------------------------
-        private static void BuildARMarkerlessScene(LaptopCatalogSO catalog, GameObject planePrefab)
+        private static void BuildARMarkerlessScene()
         {
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             CreateDirectionalLight();
@@ -367,24 +485,31 @@ namespace Tilika.Editor
             CreateARBaseRig(out GameObject xrOriginObj, out Camera arCamera);
 
             ARPlaneManager planeMgr = xrOriginObj.AddComponent<ARPlaneManager>();
-            planeMgr.planePrefab = planePrefab;
-            planeMgr.requestedDetectionMode = PlaneDetectionMode.Horizontal;
+            planeMgr.planePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PlanePrefabPath);
+            planeMgr.requestedDetectionMode = PlaneDetectionMode.Horizontal | PlaneDetectionMode.Vertical;
 
             ARRaycastManager raycastMgr = xrOriginObj.AddComponent<ARRaycastManager>();
+            ARAnchorManager anchorMgr = xrOriginObj.AddComponent<ARAnchorManager>();
 
             GameObject managers = new GameObject("ARManagers");
             PlanePlacementController placementCtrl = managers.AddComponent<PlanePlacementController>();
             SerializedObject pSo = new SerializedObject(placementCtrl);
             pSo.FindProperty("_raycastManager").objectReferenceValue = raycastMgr;
             pSo.FindProperty("_planeManager").objectReferenceValue = planeMgr;
-            pSo.FindProperty("_fallbackCatalog").objectReferenceValue = catalog;
+            pSo.FindProperty("_anchorManager").objectReferenceValue = anchorMgr;
+            pSo.FindProperty("_fallbackCatalog").objectReferenceValue = AssetDatabase.LoadAssetAtPath<LaptopCatalogSO>(CatalogPath);
             pSo.FindProperty("_arCamera").objectReferenceValue = arCamera;
             pSo.ApplyModifiedPropertiesWithoutUndo();
 
             ObjectTransformGesture gestureCtrl = managers.AddComponent<ObjectTransformGesture>();
+            SerializedObject gSo = new SerializedObject(gestureCtrl);
+            gSo.FindProperty("_arCamera").objectReferenceValue = arCamera;
+            gSo.FindProperty("_placementController").objectReferenceValue = placementCtrl;
+            gSo.ApplyModifiedPropertiesWithoutUndo();
             ComponentRaycaster raycaster = CreateComponentRaycaster(managers, arCamera);
+            ARAvailabilityMonitor availabilityMonitor = managers.AddComponent<ARAvailabilityMonitor>();
 
-            BuildARHudCanvas(placementCtrl, null, gestureCtrl, raycaster, isMitraMode: false);
+            BuildARHudCanvas(placementCtrl, null, gestureCtrl, raycaster, availabilityMonitor, isMitraMode: false);
 
             EditorSceneManager.SaveScene(scene, "Assets/_Project/Scenes/02_AR_Markerless.unity");
         }
@@ -392,7 +517,7 @@ namespace Tilika.Editor
         // ---------------------------------------------------------
         // SCENE 3: 03_AR_ScanMitra.unity
         // ---------------------------------------------------------
-        private static void BuildARScanMitraScene(XRReferenceImageLibrary mitraLib)
+        private static void BuildARScanMitraScene()
         {
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             CreateDirectionalLight();
@@ -400,18 +525,19 @@ namespace Tilika.Editor
             CreateARBaseRig(out GameObject xrOriginObj, out Camera arCamera);
 
             ARTrackedImageManager trackedMgr = xrOriginObj.AddComponent<ARTrackedImageManager>();
-            trackedMgr.referenceLibrary = mitraLib;
+            trackedMgr.referenceLibrary = AssetDatabase.LoadAssetAtPath<XRReferenceImageLibrary>(MitraLibPath);
             trackedMgr.requestedMaxNumberOfMovingImages = 1;
 
             GameObject managers = new GameObject("ARManagers");
             MitraScanController mitraCtrl = managers.AddComponent<MitraScanController>();
             SerializedObject mSo = new SerializedObject(mitraCtrl);
             mSo.FindProperty("_trackedImageManager").objectReferenceValue = trackedMgr;
-            mSo.FindProperty("_mitraLaptopPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            mSo.FindProperty("_mitraLaptopPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(RegisteredLaptops[0].PrefabPath);
             mSo.ApplyModifiedPropertiesWithoutUndo();
 
             ComponentRaycaster raycaster = CreateComponentRaycaster(managers, arCamera);
-            BuildARHudCanvas(null, mitraCtrl, null, raycaster, isMitraMode: true);
+            ARAvailabilityMonitor availabilityMonitor = managers.AddComponent<ARAvailabilityMonitor>();
+            BuildARHudCanvas(null, mitraCtrl, null, raycaster, availabilityMonitor, isMitraMode: true);
 
             EditorSceneManager.SaveScene(scene, "Assets/_Project/Scenes/03_AR_ScanMitra.unity");
         }
@@ -442,7 +568,9 @@ namespace Tilika.Editor
             arCamera.nearClipPlane = 0.05f;
             arCamera.farClipPlane = 30f;
 
-            camObj.AddComponent<ARCameraManager>();
+            ARCameraManager camMgr = camObj.AddComponent<ARCameraManager>();
+            camMgr.autoFocusRequested = true;
+            camMgr.requestedLightEstimation = LightEstimation.None;
             camObj.AddComponent<ARCameraBackground>();
 
             TrackedPoseDriver tpd = camObj.AddComponent<TrackedPoseDriver>();
@@ -475,168 +603,8 @@ namespace Tilika.Editor
             return raycaster;
         }
 
-        private static void BuildARHudCanvas(
-            PlanePlacementController placementCtrl,
-            MitraScanController mitraCtrl,
-            ObjectTransformGesture gestureCtrl,
-            ComponentRaycaster raycaster,
-            bool isMitraMode)
-        {
-            Canvas canvas = CreateMobileCanvas("ARHudCanvas");
-
-            // Top bar: Back button + Status banner
-            Image topBar = CreatePanel(canvas.transform, "TopBar", new Color(0.06f, 0.09f, 0.15f, 0.85f));
-            RectTransform topRt = topBar.rectTransform;
-            topRt.anchorMin = new Vector2(0f, 1f);
-            topRt.anchorMax = new Vector2(1f, 1f);
-            topRt.pivot = new Vector2(0.5f, 1f);
-            topRt.sizeDelta = new Vector2(0f, 190f);
-            topRt.anchoredPosition = Vector2.zero;
-
-            HorizontalLayoutGroup topHlg = topBar.gameObject.AddComponent<HorizontalLayoutGroup>();
-            topHlg.padding = new RectOffset(30, 30, 55, 25);
-            topHlg.spacing = 20;
-            topHlg.childControlWidth = true;
-            topHlg.childControlHeight = true;
-
-            Button btnBack = CreateButton(topBar.transform, "BtnBack", "< Menu", AccentSlate, 95, 30);
-            LayoutElement backLe = btnBack.GetComponent<LayoutElement>();
-            backLe.minWidth = 200;
-            backLe.flexibleWidth = 0;
-
-            TMP_Text statusText = CreateLabel(topBar.transform, "StatusBanner", "Mendeteksi permukaan...", 28, FontStyles.Normal, TextPrimary, 95, TextAlignmentOptions.MidlineLeft);
-            LayoutElement stLe = statusText.gameObject.GetComponent<LayoutElement>();
-            stLe.flexibleWidth = 1;
-
-            // Bottom bar: Exploded View + Reset Position
-            Image bottomBar = CreatePanel(canvas.transform, "BottomBar", new Color(0.06f, 0.09f, 0.15f, 0.88f));
-            RectTransform botRt = bottomBar.rectTransform;
-            botRt.anchorMin = new Vector2(0f, 0f);
-            botRt.anchorMax = new Vector2(1f, 0f);
-            botRt.pivot = new Vector2(0.5f, 0f);
-            botRt.sizeDelta = new Vector2(0f, 170f);
-            botRt.anchoredPosition = Vector2.zero;
-
-            HorizontalLayoutGroup botHlg = bottomBar.gameObject.AddComponent<HorizontalLayoutGroup>();
-            botHlg.padding = new RectOffset(36, 36, 30, 35);
-            botHlg.spacing = 24;
-            botHlg.childControlWidth = true;
-            botHlg.childControlHeight = true;
-
-            Button btnExplode = CreateButton(bottomBar.transform, "BtnExplodedView", "Buka Komponen", AccentBlue, 100, 34);
-            TMP_Text explodeLabel = btnExplode.GetComponentInChildren<TMP_Text>();
-            Button btnReset = CreateButton(bottomBar.transform, "BtnResetPosition", "Taruh di Depan", AccentSlate, 100, 34);
-            TMP_Text resetLabel = btnReset.GetComponentInChildren<TMP_Text>();
-
-            // Component Info Modal (Scrollable sheet)
-            ComponentInfoModal infoModal = CreateComponentInfoModal(canvas.transform);
-
-            // Wire ARHudController
-            ARHudController hud = canvas.gameObject.AddComponent<ARHudController>();
-            SerializedObject hSo = new SerializedObject(hud);
-            hSo.FindProperty("_placementController").objectReferenceValue = placementCtrl;
-            hSo.FindProperty("_mitraScanController").objectReferenceValue = mitraCtrl;
-            hSo.FindProperty("_transformGesture").objectReferenceValue = gestureCtrl;
-            hSo.FindProperty("_componentRaycaster").objectReferenceValue = raycaster;
-            hSo.FindProperty("_statusBannerText").objectReferenceValue = statusText;
-            hSo.FindProperty("_explodedViewButton").objectReferenceValue = btnExplode;
-            hSo.FindProperty("_explodedButtonLabel").objectReferenceValue = explodeLabel;
-            hSo.FindProperty("_resetPositionButton").objectReferenceValue = btnReset;
-            hSo.FindProperty("_resetButtonLabel").objectReferenceValue = resetLabel;
-            hSo.FindProperty("_backToMenuButton").objectReferenceValue = btnBack;
-            hSo.FindProperty("_infoModal").objectReferenceValue = infoModal;
-            hSo.FindProperty("_isMitraScanMode").boolValue = isMitraMode;
-            hSo.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        private static ComponentInfoModal CreateComponentInfoModal(Transform canvasRoot)
-        {
-            Image modalRoot = CreatePanel(canvasRoot, "ComponentInfoModal", new Color(0f, 0f, 0f, 0.72f));
-            StretchFull(modalRoot.rectTransform);
-
-            Image card = CreatePanel(modalRoot.transform, "ModalCard", CardDark);
-            RectTransform cardRt = card.rectTransform;
-            cardRt.anchorMin = new Vector2(0.05f, 0.08f);
-            cardRt.anchorMax = new Vector2(0.95f, 0.90f);
-            cardRt.offsetMin = Vector2.zero;
-            cardRt.offsetMax = Vector2.zero;
-
-            VerticalLayoutGroup cardVlg = card.gameObject.AddComponent<VerticalLayoutGroup>();
-            cardVlg.padding = new RectOffset(40, 40, 36, 36);
-            cardVlg.spacing = 20;
-            cardVlg.childControlWidth = true;
-            cardVlg.childControlHeight = false;
-
-            TMP_Text title = CreateLabel(card.transform, "TitleText", "Nama Komponen", 44, FontStyles.Bold, TextPrimary, 60, TextAlignmentOptions.Left);
-            TMP_Text category = CreateLabel(card.transform, "CategoryText", "Kategori", 28, FontStyles.Italic, AccentBlue, 40, TextAlignmentOptions.Left);
-
-            // ScrollView for body content
-            GameObject scrollGo = new GameObject("ContentScroll", typeof(RectTransform), typeof(Image), typeof(Mask), typeof(ScrollRect));
-            scrollGo.transform.SetParent(card.transform, false);
-            scrollGo.GetComponent<Image>().color = new Color(0.08f, 0.11f, 0.17f, 0.65f);
-            scrollGo.GetComponent<Mask>().showMaskGraphic = true;
-            LayoutElement scrollLe = scrollGo.AddComponent<LayoutElement>();
-            scrollLe.flexibleHeight = 1;
-            scrollLe.minHeight = 900;
-
-            GameObject contentGo = new GameObject("Content", typeof(RectTransform));
-            contentGo.transform.SetParent(scrollGo.transform, false);
-            RectTransform contentRt = contentGo.GetComponent<RectTransform>();
-            contentRt.anchorMin = new Vector2(0f, 1f);
-            contentRt.anchorMax = new Vector2(1f, 1f);
-            contentRt.pivot = new Vector2(0.5f, 1f);
-            contentRt.sizeDelta = new Vector2(0f, 0f);
-
-            VerticalLayoutGroup contentVlg = contentGo.AddComponent<VerticalLayoutGroup>();
-            contentVlg.padding = new RectOffset(24, 24, 24, 24);
-            contentVlg.spacing = 18;
-            contentVlg.childControlWidth = true;
-            contentVlg.childControlHeight = true;
-            ContentSizeFitter csf = contentGo.AddComponent<ContentSizeFitter>();
-            csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-            ScrollRect sr = scrollGo.GetComponent<ScrollRect>();
-            sr.content = contentRt;
-            sr.viewport = scrollGo.GetComponent<RectTransform>();
-            sr.horizontal = false;
-            sr.vertical = true;
-
-            CreateLabel(contentGo.transform, "HdrFunction", "Fungsi Utama", 30, FontStyles.Bold, AccentBlue, -1, TextAlignmentOptions.Left);
-            TMP_Text fnText = CreateLabel(contentGo.transform, "FunctionText", "-", 28, FontStyles.Normal, TextPrimary, -1, TextAlignmentOptions.Left);
-
-            CreateLabel(contentGo.transform, "HdrMaintenance", "Cara Perawatan", 30, FontStyles.Bold, AccentBlue, -1, TextAlignmentOptions.Left);
-            TMP_Text maintText = CreateLabel(contentGo.transform, "MaintenanceText", "-", 26, FontStyles.Normal, TextPrimary, -1, TextAlignmentOptions.Left);
-
-            CreateLabel(contentGo.transform, "HdrDamage", "Ciri-Ciri Kerusakan (Edukatif)", 30, FontStyles.Bold, AccentBlue, -1, TextAlignmentOptions.Left);
-            TMP_Text dmgText = CreateLabel(contentGo.transform, "DamageText", "-", 26, FontStyles.Normal, TextPrimary, -1, TextAlignmentOptions.Left);
-
-            CreateLabel(contentGo.transform, "HdrRefs", "Rujukan Daring", 30, FontStyles.Bold, AccentBlue, -1, TextAlignmentOptions.Left);
-            GameObject refsContainer = new GameObject("ReferencesContainer", typeof(RectTransform));
-            refsContainer.transform.SetParent(contentGo.transform, false);
-            VerticalLayoutGroup refsVlg = refsContainer.AddComponent<VerticalLayoutGroup>();
-            refsVlg.spacing = 14;
-            refsVlg.childControlWidth = true;
-            refsVlg.childControlHeight = false;
-
-            Button refBtnTemplate = CreateButton(refsContainer.transform, "RefButtonTemplate", "[Artikel] Tautan Rujukan", AccentSlate, 82, 26);
-
-            Button btnClose = CreateButton(card.transform, "BtnCloseModal", "Tutup", AccentBlue, 96, 34);
-
-            ComponentInfoModal modal = modalRoot.gameObject.AddComponent<ComponentInfoModal>();
-            SerializedObject mSo = new SerializedObject(modal);
-            mSo.FindProperty("_modalRoot").objectReferenceValue = modalRoot.gameObject;
-            mSo.FindProperty("_closeButton").objectReferenceValue = btnClose;
-            mSo.FindProperty("_titleText").objectReferenceValue = title;
-            mSo.FindProperty("_categoryText").objectReferenceValue = category;
-            mSo.FindProperty("_functionText").objectReferenceValue = fnText;
-            mSo.FindProperty("_maintenanceText").objectReferenceValue = maintText;
-            mSo.FindProperty("_damageSymptomsText").objectReferenceValue = dmgText;
-            mSo.FindProperty("_referencesContainer").objectReferenceValue = refsContainer.transform;
-            mSo.FindProperty("_referenceButtonTemplate").objectReferenceValue = refBtnTemplate;
-            mSo.ApplyModifiedPropertiesWithoutUndo();
-
-            return modal;
-        }
+        // BuildARHudCanvas, CreateARAvailabilityOverlay, and CreateComponentInfoModal
+        // are implemented in TilikaProjectBuilder.ARUI.cs
 
         // ---------------------------------------------------------
         // UI PRIMITIVE BUILDERS
@@ -697,6 +665,7 @@ namespace Tilika.Editor
             tmp.fontStyle = style;
             tmp.color = color;
             tmp.alignment = align;
+            tmp.raycastTarget = false;
             tmp.textWrappingMode = TextWrappingModes.Normal;
 
             LayoutElement le = go.AddComponent<LayoutElement>();
@@ -708,61 +677,141 @@ namespace Tilika.Editor
             return tmp;
         }
 
-        private static Button CreateButton(Transform parent, string name, string label, Color bgColor, float height, float fontSize)
+        private static RectTransform CreateSafeAreaRoot(Transform parent, string name)
         {
-            Image img = CreatePanel(parent, name, bgColor);
+            GameObject go = new GameObject(name, typeof(RectTransform), typeof(SafeAreaFitter));
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            StretchFull(rt);
+            return rt;
+        }
+
+        private static Image CreateThemedPanel(Transform parent, string name, NeoColorRole role)
+        {
+            Image img = CreatePanel(parent, name, NeoThemeManager.GetColor(role));
+            img.gameObject.AddComponent<NeoThemeTarget>().Configure(role, true, false, false);
+            return img;
+        }
+
+        private static TMP_Text CreateThemedLabel(Transform parent, string name, string text, float fontSize, FontStyles style, NeoColorRole role, float preferredHeight, TextAlignmentOptions align)
+        {
+            TMP_Text tmp = CreateLabel(parent, name, text, fontSize, style, NeoThemeManager.GetColor(role), preferredHeight, align);
+            tmp.gameObject.AddComponent<NeoThemeTarget>().Configure(role, true, false, false);
+            return tmp;
+        }
+
+        private static void AddNeoOutline(GameObject go, float thickness)
+        {
+            Outline outline = go.AddComponent<Outline>();
+            outline.effectColor = NeoThemeManager.GetBorderColor();
+            outline.effectDistance = new Vector2(thickness, -thickness);
+            outline.useGraphicAlpha = true;
+        }
+
+        private static void AddNeoHardShadow(GameObject go, Vector2 offset)
+        {
+            Shadow shadow = go.AddComponent<Shadow>();
+            shadow.effectColor = NeoThemeManager.GetShadowColor();
+            shadow.effectDistance = offset;
+            shadow.useGraphicAlpha = true;
+        }
+
+        private static Image CreateNeoCard(Transform parent, string name, NeoColorRole fillRole, Vector2 shadowOffset)
+        {
+            Image img = CreatePanel(parent, name, NeoThemeManager.GetColor(fillRole));
+            if (TilikaUITheme.NeoBoxSprite != null)
+            {
+                img.sprite = TilikaUITheme.NeoBoxSprite;
+                img.type = Image.Type.Sliced;
+            }
+            AddNeoOutline(img.gameObject, 5f);
+            AddNeoHardShadow(img.gameObject, shadowOffset);
+            img.gameObject.AddComponent<NeoThemeTarget>().Configure(fillRole, true, true, true);
+            return img;
+        }
+
+        private static GameObject CreateNeoChip(Transform parent, string name, string text, NeoColorRole bgRole, float height)
+        {
+            Image chip = CreatePanel(parent, name, NeoThemeManager.GetColor(bgRole));
+            if (TilikaUITheme.NeoChipSprite != null)
+            {
+                chip.sprite = TilikaUITheme.NeoChipSprite;
+                chip.type = Image.Type.Sliced;
+            }
+            AddNeoOutline(chip.gameObject, 4f);
+            AddNeoHardShadow(chip.gameObject, new Vector2(5f, -5f));
+            chip.gameObject.AddComponent<NeoThemeTarget>().Configure(bgRole, true, true, true);
+
+            LayoutElement le = chip.gameObject.AddComponent<LayoutElement>();
+            le.minHeight = height;
+            le.preferredHeight = height;
+
+            TMP_Text label = CreateThemedLabel(chip.transform, "Label", text, 24, FontStyles.Bold, NeoColorRole.OnPopText, -1, TextAlignmentOptions.Center);
+            StretchFull(label.rectTransform);
+            label.margin = new Vector4(20, 6, 20, 6);
+            return chip.gameObject;
+        }
+
+        private static void CreateDivider(Transform parent, string name)
+        {
+            Image div = CreateThemedPanel(parent, name, NeoColorRole.Divider);
+            LayoutElement le = div.gameObject.AddComponent<LayoutElement>();
+            le.minHeight = 4;
+            le.preferredHeight = 4;
+        }
+
+        private static Button CreateNeoButton(Transform parent, string name, string label, NeoColorRole bgRole, float height, float fontSize)
+        {
+            Image img = CreateNeoCard(parent, name, bgRole, new Vector2(9f, -9f));
             Button btn = img.gameObject.AddComponent<Button>();
             btn.targetGraphic = img;
+            img.gameObject.AddComponent<NeoBrutalButtonEffect>();
 
             LayoutElement le = img.gameObject.AddComponent<LayoutElement>();
             le.preferredHeight = height;
             le.minHeight = height;
 
-            TMP_Text txt = CreateLabel(img.transform, "Label", label, fontSize, FontStyles.Bold, TextPrimary, -1, TextAlignmentOptions.Center);
+            TMP_Text txt = CreateThemedLabel(img.transform, "Label", label, fontSize, FontStyles.Bold, NeoColorRole.OnPopText, -1, TextAlignmentOptions.Center);
             StretchFull(txt.rectTransform);
-            txt.margin = new Vector4(20, 8, 20, 8);
+            txt.margin = new Vector4(24, 10, 24, 10);
             return btn;
         }
 
-        private static Button CreateCatalogCardTemplate(Transform parent)
+        private static GameObject CreateHorizontalRow(Transform parent, string name, float spacing, float minHeight)
         {
-            Image img = CreatePanel(parent, "LaptopCardTemplate", CardDark);
-            Button btn = img.gameObject.AddComponent<Button>();
-            btn.targetGraphic = img;
+            GameObject row = new GameObject(name, typeof(RectTransform));
+            row.transform.SetParent(parent, false);
+            LayoutElement le = row.AddComponent<LayoutElement>();
+            le.minHeight = minHeight;
+            le.preferredHeight = minHeight;
 
-            LayoutElement le = img.gameObject.AddComponent<LayoutElement>();
-            le.preferredHeight = 260;
-
-            VerticalLayoutGroup vlg = img.gameObject.AddComponent<VerticalLayoutGroup>();
-            vlg.padding = new RectOffset(36, 36, 28, 28);
-            vlg.spacing = 10;
-            vlg.childControlWidth = true;
-            vlg.childControlHeight = false;
-
-            CreateLabel(img.transform, "TitleText", "MacBook Air M4 13\"", 40, FontStyles.Bold, TextPrimary, 54, TextAlignmentOptions.Left);
-            CreateLabel(img.transform, "SubtitleText", "Midnight • 16GB / 512GB", 28, FontStyles.Bold, AccentBlue, 40, TextAlignmentOptions.Left);
-            CreateLabel(img.transform, "SpecsText", "Apple M4 SoC • Fanless • Liquid Retina", 25, FontStyles.Normal, TextMuted, 80, TextAlignmentOptions.Left);
-
-            return btn;
+            HorizontalLayoutGroup hlg = row.AddComponent<HorizontalLayoutGroup>();
+            hlg.spacing = spacing;
+            hlg.childAlignment = TextAnchor.MiddleLeft;
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = false;
+            hlg.childForceExpandHeight = false;
+            return row;
         }
 
-        private static GameObject CreateInfoOverlayPanel(Transform parent, string name, string title, string body, out Button backBtn)
+        private static void CreateFlexibleSpacer(Transform parent, string name)
         {
-            Image panel = CreatePanel(parent, name, BgDark);
-            StretchFull(panel.rectTransform);
+            GameObject sp = new GameObject(name, typeof(RectTransform));
+            sp.transform.SetParent(parent, false);
+            LayoutElement le = sp.AddComponent<LayoutElement>();
+            le.flexibleWidth = 1;
+        }
 
-            VerticalLayoutGroup vlg = panel.gameObject.AddComponent<VerticalLayoutGroup>();
-            vlg.padding = new RectOffset(64, 64, 120, 90);
-            vlg.spacing = 32;
-            vlg.childControlWidth = true;
-            vlg.childControlHeight = false;
-
-            CreateLabel(panel.transform, "Header", title, 52, FontStyles.Bold, TextPrimary, 80, TextAlignmentOptions.Left);
-            TMP_Text bodyTxt = CreateLabel(panel.transform, "Body", body, 30, FontStyles.Normal, TextMuted, 1100, TextAlignmentOptions.TopLeft);
-            bodyTxt.GetComponent<LayoutElement>().flexibleHeight = 1;
-
-            backBtn = CreateButton(panel.transform, "BtnBack", "Kembali ke Menu", AccentSlate, 105, 34);
-            return panel.gameObject;
+        private static void CreateLeftAlignedChip(Transform parent, string name, string text, NeoColorRole bgRole, float height, float width)
+        {
+            GameObject row = CreateHorizontalRow(parent, name + "_Row", 0, height);
+            GameObject chip = CreateNeoChip(row.transform, name, text, bgRole, height);
+            LayoutElement le = chip.GetComponent<LayoutElement>();
+            le.minWidth = width;
+            le.preferredWidth = width;
+            le.flexibleWidth = 0;
+            CreateFlexibleSpacer(row.transform, name + "_Spacer");
         }
 
         private static void ConfigureBuildScenes()
@@ -775,20 +824,81 @@ namespace Tilika.Editor
             };
         }
 
+        private static void ConfigureAndroidAppExperience()
+        {
+            // Keep Android Status Bar & Navigation Bar permanently visible, and render behind cutout (prevents black top bar)
+            PlayerSettings.Android.requestedVisibleInsets =
+                AndroidWindowInsetsType.StatusBars | AndroidWindowInsetsType.NavigationBars;
+            PlayerSettings.Android.renderOutsideSafeArea = true;
+
+            // Remove "Made with Unity" splash screen (supported in Unity 6) and match Warm Cream background
+            PlayerSettings.SplashScreen.show = false;
+            PlayerSettings.SplashScreen.showUnityLogo = false;
+            PlayerSettings.SplashScreen.backgroundColor = new Color(1f, 248f / 255f, 231f / 255f, 1f);
+
+            // Assign vector Tilika App Launcher Icon
+            Texture2D iconTex = AssetDatabase.LoadAssetAtPath<Texture2D>(
+                "Assets/_Project/Sprites/UI/Branding/Tilika_AppIcon.png");
+            if (iconTex != null)
+            {
+                PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Android, new[] { iconTex }, IconKind.Any);
+            }
+
+            // Assign vector Portrait Splash with ScaleToFit (preserves exact 1:1 ratio on every Android screen; #FFF8E7 fills edges)
+            Texture2D splashTex = AssetDatabase.LoadAssetAtPath<Texture2D>(
+                "Assets/_Project/Sprites/UI/Branding/Tilika_Splash_Portrait.png");
+            if (splashTex != null)
+            {
+                PlayerSettings.Android.splashScreenScale = AndroidSplashScreenScale.ScaleToFit;
+                UnityEngine.Object[] psAssets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset");
+                if (psAssets != null && psAssets.Length > 0)
+                {
+                    SerializedObject psSo = new SerializedObject(psAssets[0]);
+                    SerializedProperty splashProp = psSo.FindProperty("androidSplashScreen");
+                    if (splashProp != null)
+                    {
+                        splashProp.objectReferenceValue = splashTex;
+                        psSo.ApplyModifiedPropertiesWithoutUndo();
+                    }
+                }
+            }
+        }
+
         private static string ValidateJsonData()
         {
             ComponentRepository.ClearCache();
             string[] requiredIds = { "Processor", "RAM", "Storage", "Battery", "Mainboard", "Cooling", "LCD", "KeyboardIO" };
+            var report = new System.Text.StringBuilder();
+
+            int fallbackOk = CountValidComponents(requiredIds, null);
+            report.AppendLine($"JSON Validation (Fallback): {fallbackOk}/{requiredIds.Length} complete.");
+
+            foreach (LaptopBuildSpec laptop in RegisteredLaptops)
+            {
+                bool dedicated = ComponentRepository.HasDedicatedModelData(laptop.Id);
+                int ok = CountValidComponents(requiredIds, laptop.Id);
+                report.AppendLine($"JSON Validation ({laptop.Id}): {ok}/{requiredIds.Length} complete (dedicated={dedicated}).");
+            }
+
+            return report.ToString().TrimEnd();
+        }
+
+        private static int CountValidComponents(string[] requiredIds, string laptopId)
+        {
             int ok = 0;
             foreach (string id in requiredIds)
             {
-                ComponentInfo info = ComponentRepository.GetById(id);
-                if (info != null && info.maintenance.Count >= 3 && info.damageSymptoms.Count >= 3 && info.references.Count >= 2)
+                ComponentInfo info = ComponentRepository.GetById(id, laptopId);
+                if (info != null &&
+                    !string.IsNullOrEmpty(info.function) &&
+                    info.maintenance.Count >= 3 &&
+                    info.damageSymptoms.Count >= 3 &&
+                    info.references.Count >= 2)
                 {
                     ok++;
                 }
             }
-            return $"JSON Validation: {ok}/{requiredIds.Length} components complete (3+ maintenance, 3+ symptoms, 2+ references).";
+            return ok;
         }
     }
 }

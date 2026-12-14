@@ -1,11 +1,12 @@
 using Tilika.Core;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Tilika.UI
 {
     /// <summary>
-    /// Controls navigation on the Main Menu scene (Catalog, Scan Mitra, Guide, About, Exit).
+    /// Controls navigation and runtime Light/Dark theme toggling on the Main Menu scene.
     /// </summary>
     public class MainMenuController : MonoBehaviour
     {
@@ -22,6 +23,13 @@ namespace Tilika.UI
         [SerializeField] private Button _openAboutButton;
         [SerializeField] private Button _quitButton;
 
+        [Header("Theme Toggle")]
+        [SerializeField] private Button _themeToggleButton;
+        [SerializeField] private TMP_Text _themeToggleLabel;
+        [SerializeField] private Image _themeToggleIcon;
+        [SerializeField] private Sprite _lightModeIcon;
+        [SerializeField] private Sprite _darkModeIcon;
+
         [Header("Back Buttons")]
         [SerializeField] private Button _catalogBackButton;
         [SerializeField] private Button _guideBackButton;
@@ -34,15 +42,57 @@ namespace Tilika.UI
             if (_openGuideButton != null) _openGuideButton.onClick.AddListener(ShowGuide);
             if (_openAboutButton != null) _openAboutButton.onClick.AddListener(ShowAbout);
             if (_quitButton != null) _quitButton.onClick.AddListener(AppSceneManager.QuitApplication);
+            if (_themeToggleButton != null) _themeToggleButton.onClick.AddListener(OnThemeToggleClicked);
 
             if (_catalogBackButton != null) _catalogBackButton.onClick.AddListener(ShowHome);
             if (_guideBackButton != null) _guideBackButton.onClick.AddListener(ShowHome);
             if (_aboutBackButton != null) _aboutBackButton.onClick.AddListener(ShowHome);
         }
 
+        private void OnEnable()
+        {
+            NeoThemeManager.OnThemeChanged += HandleThemeChanged;
+            UpdateThemeVisuals();
+        }
+
+        private void OnDisable()
+        {
+            NeoThemeManager.OnThemeChanged -= HandleThemeChanged;
+        }
+
+        private void HandleThemeChanged(bool _)
+        {
+            UpdateThemeVisuals();
+        }
+
         private void Start()
         {
+            UpdateThemeVisuals();
             ShowHome();
+        }
+
+        private void OnThemeToggleClicked()
+        {
+            NeoThemeManager.ToggleTheme();
+            UpdateThemeVisuals();
+        }
+
+        private void UpdateThemeVisuals()
+        {
+            bool dark = NeoThemeManager.IsDarkMode;
+            if (_themeToggleLabel != null)
+            {
+                _themeToggleLabel.text = dark ? "Tema Gelap" : "Tema Terang";
+            }
+
+            if (_themeToggleIcon != null)
+            {
+                Sprite target = dark ? _darkModeIcon : _lightModeIcon;
+                if (target != null)
+                {
+                    _themeToggleIcon.sprite = target;
+                }
+            }
         }
 
         /// <summary>

@@ -1,0 +1,228 @@
+{
+  "components": [
+    {
+      "id": "Processor",
+      "name": "Apple M4 SoC (MacBook Pro 14\")",
+      "category": "Pemrosesan Utama (SoC)",
+      "function": "Chip System-on-Chip (SoC) Apple M4 pada MacBook Pro 14\" (10-core CPU, 10-core GPU, 16-core Neural Engine) yang dipadukan dengan pendingin aktif sehingga mampu mempertahankan performa puncak berkelanjutan (sustained performance) lebih lama dibanding model fanless.",
+      "maintenance": [
+        "Pastikan ventilasi pembuangan panas di area engsel dan celah samping bawah tidak terhalang saat menjalankan rendering atau kompilasi berat.",
+        "Perbarui macOS secara rutin untuk menjaga optimalisasi manajemen daya dan performa Apple Silicon M4.",
+        "Gunakan perangkat pada suhu ruang ideal (10–35 °C) untuk memperpanjang usia silikon dan komponen pendukung daya."
+      ],
+      "damageSymptoms": [
+        "Performa turun drastis secara tidak wajar disertai kipas berputar kencang terus-menerus pada beban ringan.",
+        "Sistem sering mengalami Kernel Panic atau restart mendadak saat menjalankan aplikasi profesional.",
+        "MacBook gagal booting ke macOS atau layar tetap gelap saat tombol daya ditekan."
+      ],
+      "references": [
+        {
+          "title": "Spesifikasi Teknis Resmi MacBook Pro 14\" M4 (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/en-us/121528"
+        },
+        {
+          "title": "Cara Kerja Arsitektur GPU & Pemrosesan Grafis (Branch Education)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=h9Z4oGN89MU"
+        }
+      ]
+    },
+    {
+      "id": "RAM",
+      "name": "Unified Memory LPDDR5X (MacBook Pro M4)",
+      "category": "Memori Terintegrasi",
+      "function": "Memori terpadu LPDDR5X ber-bandwidth tinggi (120 GB/s pada base M4) yang terpasang tepat di sisi die SoC M4 sehingga CPU dan GPU dapat mengakses proyek video/3D besar secara bersamaan tanpa latensi transfer bus terpisah. Bersifat permanen (non-upgradable).",
+      "maintenance": [
+        "Gunakan Activity Monitor untuk memantau Memory Pressure saat mengedit video 4K atau proyek 3D agar tidak berlebihan menggunakan SSD swap.",
+        "Tutup aplikasi kreatif dan tab browser berat yang sudah selesai dipakai.",
+        "Restart sistem secara berkala agar cache memori sistem tetap bersih."
+      ],
+      "damageSymptoms": [
+        "Aplikasi profesional (editing video/3D/IDE) sering force close atau macet saat memuat aset besar.",
+        "Muncul peringatan kehabisan memori aplikasi disertai respons antarmuka sangat lambat.",
+        "Kernel Panic berulang yang merujuk pada kesalahan manajemen memori."
+      ],
+      "references": [
+        {
+          "title": "Spesifikasi Memori & Arsitektur MacBook Pro 14\" M4 (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/en-us/121528"
+        },
+        {
+          "title": "Cara Kerja Memori Komputer & RAM (Branch Education)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=7J7X7aZvMXQ"
+        }
+      ]
+    },
+    {
+      "id": "Storage",
+      "name": "SSD NAND Flash Tersolder (MacBook Pro M4)",
+      "category": "Penyimpanan Permanen",
+      "function": "Modul penyimpanan NAND Flash PCIe berkecepatan baca-tulis sangat tinggi yang tersolder langsung pada logic board MacBook Pro 14\" M4 (mulai 512 GB, non-upgradable), ideal untuk proyek media berukuran besar dan sistem operasi macOS.",
+      "maintenance": [
+        "Sisakan ruang kosong minimal 15–20% untuk menjaga kecepatan tulis SSD, ruang swap, dan umur sel NAND.",
+        "Gunakan SSD eksternal Thunderbolt untuk menyimpan arsip footage mentah agar siklus tulis SSD internal lebih awet.",
+        "Aktifkan pencadangan rutin (Time Machine / cloud) karena NAND tersolder menyatu dengan logic board."
+      ],
+      "damageSymptoms": [
+        "Kecepatan baca-tulis turun drastis saat menyalin file besar atau memuat proyek media.",
+        "Disk Utility mendeteksi error struktur APFS atau berkas proyek sering korup.",
+        "MacBook gagal menemukan volume startup (ikon tanda tanya) saat dinyalakan."
+      ],
+      "references": [
+        {
+          "title": "Spesifikasi Penyimpanan MacBook Pro 14\" M4 (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/en-us/121528"
+        },
+        {
+          "title": "Cara Kerja SSD NAND Flash & Penyimpanan (Branch Education)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=5Mh3o886qpg"
+        }
+      ]
+    },
+    {
+      "id": "Battery",
+      "name": "Baterai 6-Cell Li-Po 72,4 Wh (MacBook Pro 14\")",
+      "category": "Catu Daya Portabel",
+      "function": "Paket baterai Lithium-Polymer 6-sel berkapasitas besar 72,4 Wh pada MacBook Pro 14\" M4 yang dirancang untuk daya tahan kerja ekstra panjang dan mendukung pengisian cepat (Fast Charge) via adaptor USB-C 96W atau MagSafe 3.",
+      "maintenance": [
+        "Aktifkan Battery Health Management & Optimized Battery Charging di macOS untuk mengurangi penuaan kimia sel.",
+        "Gunakan adaptor daya Apple 70W/96W atau charger USB-C PD bersertifikasi untuk menjaga kestabilan arus Fast Charge.",
+        "Hindari suhu lingkungan ekstrem dan jangan membiarkan baterai kosong total dalam jangka waktu lama."
+      ],
+      "damageSymptoms": [
+        "Kapasitas maksimum baterai turun cepat dan status macOS menunjukkan 'Service Recommended'.",
+        "Persentase baterai melonjak tidak wajar atau pengisian Fast Charge gagal bekerja.",
+        "Casing bawah tidak rata atau trackpad terasa tertekan dari dalam akibat sel baterai menggembung."
+      ],
+      "references": [
+        {
+          "title": "Manajemen Kesehatan Baterai Mac Apple Silicon (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/en-us/119833"
+        },
+        {
+          "title": "Cara Kerja Baterai Lithium-Ion Laptop (NASA Video)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=jgfceqwqUec"
+        }
+      ]
+    },
+    {
+      "id": "Mainboard",
+      "name": "Logic Board & I/O Board (MacBook Pro 14\" M4)",
+      "category": "Papan Sirkuit Utama",
+      "function": "Logic board utama MacBook Pro 14\" M4 yang berkontur melingkari kipas pendingin aktif dan terhubung ke papan daughterboard I/O modular untuk port Thunderbolt 4, HDMI, SDXC, serta sistem audio 6-speaker.",
+      "maintenance": [
+        "Hindari tumpahan cairan di sekitar keyboard maupun ventilasi samping bawah yang mengarah langsung ke komponen dalam.",
+        "Gunakan dock/hub Thunderbolt bersertifikasi agar tidak memicu arus balik ke IC daya logic board.",
+        "Serahkan pembersihan internal atau pembongkaran kepada teknisi terlatih karena akses komponen memerlukan pelepasan logic board secara hati-hati."
+      ],
+      "damageSymptoms": [
+        "Perangkat mati total meski adaptor MagSafe 3 maupun USB-C menyuplai daya normal.",
+        "Beberapa port I/O (HDMI, SDXC, atau Thunderbolt) atau sistem audio 6-speaker berhenti bekerja bersamaan.",
+        "Muncul panas ekstrem tidak wajar di area papan utama saat dalam kondisi idle."
+      ],
+      "references": [
+        {
+          "title": "Informasi Keamanan & Penanganan Hardware Mac (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/en-us/HT201640"
+        },
+        {
+          "title": "Teardown & Analisis Perbaikan MacBook Air M4 (iFixit)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=3zgyxoUoWfI"
+        }
+      ]
+    },
+    {
+      "id": "Cooling",
+      "name": "Pendingin Aktif Single-Fan (MacBook Pro M4 14\")",
+      "category": "Manajemen Termal Aktif",
+      "function": "Sistem pendinginan aktif pada MacBook Pro 14\" Base M4 yang terdiri atas 1 kipas blower berbilah rapat, pelat tembaga + heatpipe di atas SoC M4, dan sirip heatsink pembuangan di engsel belakang untuk menjaga performa stabil pada beban kerja tinggi.",
+      "maintenance": [
+        "Pastikan celah intake udara di sisi kiri-kanan bawah dan lubang exhaust di area engsel tidak tertutup kain, kasur, atau casing tebal.",
+        "Jaga kebersihan meja kerja dari debu agar debu tidak menumpuk di sirip heatsink dan bilah kipas.",
+        "Lakukan pemeriksaan/pembersihan debu internal secara berkala (1–2 tahun) jika laptop sering dipakai di lingkungan berdebu."
+      ],
+      "damageSymptoms": [
+        "Kipas berbunyi kasar, bergetar, berdecit, atau sama sekali tidak berputar saat suhu prosesor tinggi.",
+        "Udara yang keluar dari engsel terasa sangat panas atau lemah karena sirip heatsink tersumbat debu.",
+        "Kipas selalu berputar pada kecepatan maksimum meski hanya membuka aplikasi ringan."
+      ],
+      "references": [
+        {
+          "title": "Panduan Ventilasi & Manajemen Suhu Mac (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/en-us/HT201640"
+        },
+        {
+          "title": "Tutorial Membersihkan Kipas & Ganti Thermal Paste Laptop (Hobby Teknik)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=8TLE8MF7gsM"
+        }
+      ]
+    },
+    {
+      "id": "LCD",
+      "name": "Layar 14,2\" Liquid Retina XDR Mini-LED",
+      "category": "Keluaran Visual Pro",
+      "function": "Panel Liquid Retina XDR 14,2 inci berteknologi Mini-LED dengan ProMotion adaptif hingga 120Hz, kecerahan puncak HDR 1600 nit, kontras tinggi, serta camera notch 12MP Center Stage untuk kebutuhan profesional dan kreator.",
+      "maintenance": [
+        "Bersihkan permukaan layar (termasuk opsi Nano-texture bila ada) hanya menggunakan kain mikrofiber lembut kering/sedikit lembap tanpa bahan kimia keras.",
+        "Jangan menempelkan stiker tebal, penutup webcam fisik, atau pelindung keyboard tebal yang dapat menekan kaca Mini-LED saat layar ditutup.",
+        "Buka tutup layar secara merata dari tengah atas agar engsel kokoh dan kabel display tetap awet."
+      ],
+      "damageSymptoms": [
+        "Muncul efek blooming berlebihan tidak normal, zona lampu Mini-LED mati/gelap sebagian, atau garis warna permanen.",
+        "Layar berkedip (flickering) saat beralih refresh rate ProMotion atau saat engsel digerakkan.",
+        "Terdapat retak kaca atau noda hitam (dead pixel) akibat benturan/tekanan."
+      ],
+      "references": [
+        {
+          "title": "Cara Membersihkan Layar Liquid Retina XDR dengan Benar (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/HT204172"
+        },
+        {
+          "title": "Cara Kerja Panel Layar LCD (History of Simple Things)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=RZacFDPW_34"
+        }
+      ]
+    },
+    {
+      "id": "KeyboardIO",
+      "name": "Magic Keyboard, Touch ID & Pro I/O (Pro 14\")",
+      "category": "Input & Konektivitas Pro",
+      "function": "Magic Keyboard hitam penuh (recessed anodized well) dengan tombol panah inverted-T dan cincin Touch ID, trackpad Force Touch besar, grille 6-speaker di kiri-kanan, serta port Pro lengkap: MagSafe 3, 3× Thunderbolt 4, HDMI, SDXC, dan jack audio 3,5 mm.",
+      "maintenance": [
+        "Bersihkan keyboard dan lubang grille speaker kiri-kanan secara berkala dengan kuas lembut atau udara bertekanan ringan.",
+        "Pastikan kartu SDXC dan kabel HDMI/Thunderbolt bebas debu dan dimasukkan lurus tanpa dipaksa.",
+        "Jaga permukaan sensor Touch ID tetap bersih dan kering agar pembacaan sidik jari tetap akurat."
+      ],
+      "damageSymptoms": [
+        "Tombol keyboard macet, tidak merespons, atau sensor Touch ID gagal mengenali sidik jari.",
+        "Slot SDXC tidak membaca kartu memori atau port HDMI gagal mengirim sinyal ke monitor eksternal.",
+        "Konektor Thunderbolt/MagSafe terasa longgar atau daya/data sering terputus."
+      ],
+      "references": [
+        {
+          "title": "Daftar Port & Konektivitas MacBook Pro 14\" M4 (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/en-us/121528"
+        },
+        {
+          "title": "Penjelasan Bagian-Bagian Utama Laptop (Piolo Milby)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=GM3ZfWriEiM"
+        }
+      ]
+    }
+  ]
+}

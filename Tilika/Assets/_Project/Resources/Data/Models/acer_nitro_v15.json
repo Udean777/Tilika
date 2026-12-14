@@ -1,0 +1,228 @@
+{
+  "components": [
+    {
+      "id": "Processor",
+      "name": "Prosesor Intel Core H-Series & GPU NVIDIA RTX (Acer Nitro V15)",
+      "category": "Pemrosesan Utama (CPU & dGPU)",
+      "function": "Acer Nitro V15 (ANV15-51) memadukan prosesor Intel Core seri-H (seperti Core i5/i7 generasi ke-13) bersama chip grafis diskrit NVIDIA GeForce RTX (RTX 2050/4050) beserta memori VRAM GDDR6 untuk gaming kelas entry-mid, penyuntingan video, dan pemodelan 3D.",
+      "maintenance": [
+        "Atur mode performa (Quiet / Balanced / Performance) melalui aplikasi NitroSense sesuai beban kerja untuk menyeimbangkan suhu dan kecepatan kipas.",
+        "Ganti thermal paste pada CPU dan dGPU setiap 12–18 bulan sekali agar perpindahan kalor ke heatpipe tetap optimal.",
+        "Gunakan laptop di atas meja rata atau stand berlubang agar asupan udara dingin dari sisi bawah sasis tidak terhalang."
+      ],
+      "damageSymptoms": [
+        "Terjadi penurunan frame rate (thermal throttling) tajam disertai lonjakan suhu CPU/GPU di atas 95 °C pada beban ringan hingga menengah.",
+        "Laptop mati mendadak (shutdown) atau muncul gangguan grafis (artefak/freeze) ketika menjalankan aplikasi berbasis GPU.",
+        "GPU diskrit NVIDIA RTX gagal dikenali di Windows Device Manager atau driver grafis terus mengalami galat."
+      ],
+      "references": [
+        {
+          "title": "Halaman Resmi & Spesifikasi Acer Nitro V 15 (ANV15-51)",
+          "type": "Artikel",
+          "url": "https://www.acer.com/id-id/laptops/nitro/nitro-v-15"
+        },
+        {
+          "title": "Cara Kerja Arsitektur GPU & Pemrosesan Grafis (Branch Education)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=h9Z4oGN89MU"
+        }
+      ]
+    },
+    {
+      "id": "RAM",
+      "name": "Dual-Slot Memori DDR5-5200 SO-DIMM (Acer Nitro V15)",
+      "category": "Memori Sementara (2× SO-DIMM DDR5)",
+      "function": "Dua slot memori DDR5-5200 SO-DIMM lepas-pasang pada Acer Nitro V15 yang mendukung konfigurasi dual-channel hingga 32 GB untuk memaksimalkan kinerja prosesor, kelancaran game modern, serta rendering konten kreatif.",
+      "maintenance": [
+        "Lepas kabel baterai internal dari konektor motherboard sebelum membuka atau memasang modul RAM DDR5 SO-DIMM.",
+        "Pasangkan dua modul DDR5 dengan kecepatan (5200 MHz) dan kapasitas setara agar mode dual-channel aktif penuh.",
+        "Hindari menyentuh langsung pin kontak emas pada keping RAM guna mencegah kerusakan akibat listrik statis (ESD)."
+      ],
+      "damageSymptoms": [
+        "Windows mengalami Blue Screen (BSOD) seperti MEMORY_MANAGEMENT saat membuka game atau perangkat lunak penyuntingan.",
+        "Lampu indikator daya dan backlight keyboard menyala, namun layar tetap gelap tanpa masuk ke logo Acer.",
+        "Kapasitas RAM yang terbaca di sistem lebih rendah dari total modul yang terpasang pada kedua slot."
+      ],
+      "references": [
+        {
+          "title": "Panduan Memori DDR5 SO-DIMM Laptop Gaming (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/memory/what-is-ram"
+        },
+        {
+          "title": "Bongkar & Upgrade RAM Acer Nitro V15 ANV15-51 (KL Gamers)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=iP_BG-_Y2FQ"
+        }
+      ]
+    },
+    {
+      "id": "Storage",
+      "name": "Dual-Slot SSD M.2 2280 NVMe Gen 4 & Gen 3 (Acer Nitro V15)",
+      "category": "Penyimpanan Permanen (2× M.2 NVMe)",
+      "function": "Acer Nitro V15 menyediakan dua slot SSD M.2 2280 NVMe (slot utama PCIe Gen 4 x4 dan slot kedua PCIe Gen 3 x4) di sisi kiri dan kanan bawah motherboard untuk menyimpan sistem operasi, pustaka game berukuran besar, serta berkas multimedia.",
+      "maintenance": [
+        "Sisakan minimal 15–20% ruang kosong di partisi sistem agar performa baca-tulis dan umur sel NAND SSD NVMe tetap awet.",
+        "Pasang sekrup pengunci M.2 dengan pas tanpa tekanan berlebihan saat menambah SSD di slot kedua.",
+        "Periksa status kesehatan SSD (SMART) secara berkala dan lakukan backup data proyek penting ke penyimpanan eksternal."
+      ],
+      "damageSymptoms": [
+        "Laptop menampilkan pesan 'No Bootable Device' saat dinyalakan karena drive sistem gagal dideteksi BIOS.",
+        "Waktu muat game, booting Windows, dan penyalinan berkas melambat tajam dengan penggunaan disk bertahan di 100%.",
+        "Berkas sering korup atau muncul galat baca-tulis (I/O error) secara berulang."
+      ],
+      "references": [
+        {
+          "title": "Mengenal SSD M.2 NVMe Gen 4 & Gen 3 (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/ssd/what-is-ssd"
+        },
+        {
+          "title": "Tutorial Upgrade RAM & SSD Acer Nitro V15 ANV15-51 (XQOHARX09)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=3bhHpxqSUz8"
+        }
+      ]
+    },
+    {
+      "id": "Battery",
+      "name": "Baterai 4-Cell Li-Po 57Wh Dudukan Cepat (Acer Nitro V15)",
+      "category": "Catu Daya Portabel (57Wh)",
+      "function": "Baterai Lithium-Polymer 4-cell berkapasitas 57Wh di bagian depan bawah sasis Acer Nitro V15 yang terpasang rapi pada dudukan sasis khusus tanpa banyak baut untuk kemudahan servis serta menopang penggunaan portabel harian.",
+      "maintenance": [
+        "Aktifkan fitur Optimized Battery Charging (pembatasan pengisian 80%) melalui Acer Care Center / NitroSense bila laptop sering tercolok adaptor AC.",
+        "Selalu gunakan adaptor AC bawaan (135W) ketika bermain game atau merender agar suplai daya CPU/GPU stabil tanpa membebani baterai.",
+        "Hindari membiarkan baterai kosong total (0%) dalam waktu lama atau terpapar suhu tinggi."
+      ],
+      "damageSymptoms": [
+        "Daya baterai cepat habis atau persentase langsung anjlok drastis saat kabel charger dilepas.",
+        "Area touchpad atau penutup bawah terasa terangkat/cembung karena pembengkakan sel baterai.",
+        "Lampu indikator pengisian berkedip tidak normal dan kapasitas pengisian gagal bertambah."
+      ],
+      "references": [
+        {
+          "title": "Panduan Optimasi & Perawatan Baterai Acer Support",
+          "type": "Artikel",
+          "url": "https://www.acer.com/id-id/support"
+        },
+        {
+          "title": "Cara Kerja Baterai Lithium-Ion Laptop (NASA Video)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=jgfceqwqUec"
+        }
+      ]
+    },
+    {
+      "id": "Mainboard",
+      "name": "Mainboard Gaming Dual-Expansion (Acer Nitro V15)",
+      "category": "Papan Sirkuit Utama (Motherboard)",
+      "function": "Papan sirkuit utama berwarna biru gelap pada separuh atas sasis Acer Nitro V15 yang menyatukan CPU Intel Core H, GPU NVIDIA RTX, jalur VRM daya tinggi, 2 slot DDR5 SO-DIMM, 2 slot M.2 NVMe, kartu Wi-Fi 6, dan antarmuka port Thunderbolt 4 serta LAN Gigabit.",
+      "maintenance": [
+        "Gunakan stopkontak dengan proteksi lonjakan listrik untuk menjaga stabilitas jalur daya VRM dan IC pengisian pada motherboard.",
+        "Jauhkan makanan dan minuman dari meja gaming untuk mencegah cairan masuk lewat celah keyboard ke papan utama.",
+        "Bersihkan debu di dalam sasis secara berkala setiap 6–12 bulan memakai kuas anti-statis."
+      ],
+      "damageSymptoms": [
+        "Laptop mati total tanpa nyala indikator daya meski adaptor 135W dipastikan normal.",
+        "Beberapa komponen onboard (LAN RJ-45, Thunderbolt 4, atau modul Wi-Fi) gagal berfungsi serentak.",
+        "Laptop mati seketika begitu tombol daya ditekan akibat gangguan sirkuit daya papan utama."
+      ],
+      "references": [
+        {
+          "title": "Pusat Dukungan Teknis & Driver Resmi Acer Indonesia",
+          "type": "Artikel",
+          "url": "https://www.acer.com/id-id/support"
+        },
+        {
+          "title": "Tutorial Upgrade RAM & SSD Acer Nitro V15 ANV15-51 (XQOHARX09)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=3bhHpxqSUz8"
+        }
+      ]
+    },
+    {
+      "id": "Cooling",
+      "name": "Dual-Fan Gaming & 3 Heatpipe Tembaga (Acer Nitro V15)",
+      "category": "Sistem Pendingin Aktif (Dual-Fan)",
+      "function": "Sistem pendingin ganda pada Acer Nitro V15 yang mengandalkan dua kipas blower, tiga heatpipe tembaga penghubung CPU dan dGPU, serta sirip heatsink pembuangan panas di belakang dan sisi sasis untuk menjaga stabilitas suhu saat beban gaming.",
+      "maintenance": [
+        "Bersihkan kedua bilah kipas dan sirip pembuangan heatsink dari tumpukan debu setiap 6–12 bulan sekali.",
+        "Tahan bilah kipas saat menyemprot udara bertekanan agar putaran berlebih tidak merusak bearing motor kipas.",
+        "Pastikan bagian belakang dan samping laptop memiliki ruang lega agar udara panas terbuang sempurna."
+      ],
+      "damageSymptoms": [
+        "Terdengar suara gesekan kasar, getaran keras, atau decitan dari salah satu kipas pada kecepatan tinggi.",
+        "Pembacaan kecepatan kipas di NitroSense menunjukkan 0 RPM meski suhu CPU/GPU terus meningkat.",
+        "Hembusan udara dari kisi belakang terasa sangat lemah akibat sirip heatsink tertutup gumpalan debu."
+      ],
+      "references": [
+        {
+          "title": "Sistem Pendingin Komputer & Manajemen Termal (Wikipedia)",
+          "type": "Artikel",
+          "url": "https://en.wikipedia.org/wiki/Computer_cooling"
+        },
+        {
+          "title": "Cara Mengganti Thermal Paste Laptop Acer Nitro (Laptop Solver)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=U2zGVg4AGns"
+        }
+      ]
+    },
+    {
+      "id": "LCD",
+      "name": "Layar 15,6\" FHD IPS 144Hz Anti-Glare (Acer Nitro V15)",
+      "category": "Perangkat Keluaran Visual (Display)",
+      "function": "Panel layar 15,6 inci Full HD IPS dengan refresh rate 144Hz dan lapisan anti-glare pada Acer Nitro V15 yang menampilkan gerakan animasi serta permainan secara mulus dengan sudut pandang lebar.",
+      "maintenance": [
+        "Buka dan tutup layar selalu dari bagian tengah tepi atas tutup layar agar beban pada kedua engsel tetap seimbang.",
+        "Bersihkan layar dengan kain mikrofiber lembut tanpa cairan beralkohol keras yang dapat merusak lapisan anti-glare.",
+        "Jangan menekan tutup layar atau menumpuk barang berat di atas laptop saat dibawa dalam ransel."
+      ],
+      "damageSymptoms": [
+        "Muncul garis berwarna vertikal/horizontal atau tampilan berkedip saat sudut layar digerakkan.",
+        "Terdapat noda hitam (panel retak dalam), dead pixel, atau perubahan warna permanen pada area tertentu.",
+        "Layar gelap total sementara keluaran gambar melalui port HDMI 2.1 ke monitor eksternal tetap normal."
+      ],
+      "references": [
+        {
+          "title": "Panduan Pemecahan Masalah Layar Laptop Acer",
+          "type": "Artikel",
+          "url": "https://www.acer.com/id-id/support"
+        },
+        {
+          "title": "Cara Kerja Panel Layar LCD (History of Simple Things)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=RZacFDPW_34"
+        }
+      ]
+    },
+    {
+      "id": "KeyboardIO",
+      "name": "Keyboard 15,6\" Numpad, Tombol NitroSense & Port I/O (Nitro V15)",
+      "category": "Perangkat Masukan & Konektivitas",
+      "function": "Keyboard gaming ukuran penuh 15,6 inci dengan Numpad, tombol pintas NitroSense, aksen WASD, touchpad bergeser ke kiri (sejajar spasi), serta port lengkap: DC-in, RJ-45 Gigabit LAN, HDMI 2.1, USB-C Thunderbolt 4, 3× USB-A 3.2, Audio Jack 3,5 mm, dan Kensington Lock.",
+      "maintenance": [
+        "Bersihkan celah tombol keyboard dari debu dan remah makanan secara rutin dengan kuas halus.",
+        "Pasang dan lepas konektor HDMI, LAN RJ-45, dan USB-C secara lurus agar dudukan port tidak longgar.",
+        "Jaga kebersihan permukaan touchpad dan hindari tekanan berlebihan pada tombol WASD saat bermain game."
+      ],
+      "damageSymptoms": [
+        "Beberapa tombol keyboard tidak merespons atau terjadi input ganda (double typing).",
+        "Port USB-C Thunderbolt 4, HDMI 2.1, atau LAN sering terputus ketika kabel tersentuh ringan.",
+        "Kursor touchpad melompat sendiri atau klik fisik tidak berfungsi stabil."
+      ],
+      "references": [
+        {
+          "title": "Dukungan Keyboard, Touchpad & Port Acer Nitro",
+          "type": "Artikel",
+          "url": "https://www.acer.com/id-id/support"
+        },
+        {
+          "title": "Bongkar & Upgrade RAM Acer Nitro V15 ANV15-51 (KL Gamers)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=iP_BG-_Y2FQ"
+        }
+      ]
+    }
+  ]
+}

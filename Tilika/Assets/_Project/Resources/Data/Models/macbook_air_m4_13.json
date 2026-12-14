@@ -1,0 +1,228 @@
+{
+  "components": [
+    {
+      "id": "Processor",
+      "name": "Apple M4 SoC (MacBook Air 13\")",
+      "category": "Pemrosesan Utama (SoC)",
+      "function": "Chip System-on-Chip (SoC) Apple M4 (10-core CPU, hingga 10-core GPU, dan 16-core Neural Engine) yang menyatukan pemrosesan utama, grafis, serta akselerasi AI dalam satu paket hemat daya untuk desain tipis tanpa kipas pada MacBook Air M4 13\".",
+      "maintenance": [
+        "Gunakan MacBook Air di suhu ruang sejuk (10–35 °C) dan di atas permukaan keras agar panas SoC tersalurkan optimal melalui bodi aluminium.",
+        "Hindari beban render berat berjam-jam di lingkungan panas karena desain fanless mengandalkan pembatasan daya otomatis (thermal throttling) untuk melindungi SoC.",
+        "Perbarui macOS secara berkala agar penjadwalan core efisiensi/performa Apple Silicon tetap optimal."
+      ],
+      "damageSymptoms": [
+        "Performa melambat signifikan (thermal throttling) disertai area atas keyboard terasa sangat panas saat tugas berat.",
+        "MacBook tiba-tiba restart dengan laporan Kernel Panic berulang.",
+        "Perangkat gagal menyala atau macet di logo Apple saat booting."
+      ],
+      "references": [
+        {
+          "title": "Panduan Resmi Penanganan & Suhu Operasi MacBook Air (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/guide/macbook-air/important-handling-information-tcba03f4f9a0/mac"
+        },
+        {
+          "title": "Teardown & Analisis Perbaikan MacBook Air M4 (iFixit)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=3zgyxoUoWfI"
+        }
+      ]
+    },
+    {
+      "id": "RAM",
+      "name": "Unified Memory LPDDR5X (MacBook Air M4)",
+      "category": "Memori Terintegrasi",
+      "function": "Memori berkecepatan tinggi (LPDDR5X Unified Memory) yang terpasang langsung di paket Apple M4 dan dipakai bersama oleh CPU, GPU, serta Neural Engine tanpa penyalinan data berulang. Pada MacBook Air M4, memori ini bersifat permanen (non-upgradable).",
+      "maintenance": [
+        "Pantau grafik Memory Pressure di Activity Monitor dan tutup tab browser atau aplikasi berat yang tidak dipakai agar tidak membebani SSD swap.",
+        "Restart macOS secara berkala untuk membersihkan cache memori dan proses latar belakang yang menumpuk.",
+        "Hindari membuka terlalu banyak aplikasi kreatif berat bersamaan jika kapasitas Unified Memory terbatas (misalnya 16 GB)."
+      ],
+      "damageSymptoms": [
+        "Indikator Memory Pressure sering berwarna merah disertai sistem terasa patah-patah atau freeze.",
+        "Aplikasi kerap keluar sendiri (unexpectedly quit) atau muncul peringatan 'Your system has run out of application memory'.",
+        "Terjadi Kernel Panic mendadak saat menjalankan multitasking berat."
+      ],
+      "references": [
+        {
+          "title": "Dukungan Resmi & Spesifikasi MacBook Air (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/mac/macbook-air"
+        },
+        {
+          "title": "Cara Kerja Memori Komputer & RAM (Branch Education)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=7J7X7aZvMXQ"
+        }
+      ]
+    },
+    {
+      "id": "Storage",
+      "name": "SSD NAND Flash Tersolder (MacBook Air M4)",
+      "category": "Penyimpanan Permanen",
+      "function": "Chip penyimpanan NAND Flash berkecepatan tinggi yang tersolder langsung ke logic board MacBook Air M4 (non-upgradable), menyimpan macOS, aplikasi, dan data pengguna sekaligus berfungsi sebagai area swap memori sementara.",
+      "maintenance": [
+        "Sisakan minimal 15–20% ruang kosong pada SSD agar wear-leveling NAND dan fitur swap macOS berjalan lancar.",
+        "Lakukan pencadangan rutin menggunakan Time Machine atau cloud karena chip NAND tersolder menyulitkan pemulihan data jika logic board bermasalah.",
+        "Hindari mematikan paksa MacBook berulang kali agar struktur sistem berkas APFS tidak rusak."
+      ],
+      "damageSymptoms": [
+        "Waktu booting dan pembukaan aplikasi melambat drastis atau muncul ikon folder tanda tanya saat dinyalakan.",
+        "Peringatan kesalahan disk APFS di Disk Utility atau berkas gagal disimpan/korup.",
+        "Kapasitas penyimpanan terbaca tidak wajar atau macOS gagal melakukan pembaruan sistem."
+      ],
+      "references": [
+        {
+          "title": "Mengenal SSD & Perawatan Penyimpanan Flash (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/ssd/what-is-ssd"
+        },
+        {
+          "title": "Cara Kerja SSD NAND Flash & Penyimpanan (Branch Education)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=5Mh3o886qpg"
+        }
+      ]
+    },
+    {
+      "id": "Battery",
+      "name": "Baterai Li-Po 53,8 Wh (MacBook Air M4 13\")",
+      "category": "Catu Daya Portabel",
+      "function": "Paket baterai Lithium-Polymer tipis berkapasitas 53,8 Wh yang mengisi bagian depan sasis MacBook Air 13\" dan dilengkapi Battery Management System (BMS) serta strip perekat tarik (stretch-release) untuk efisiensi daya hingga belasan jam.",
+      "maintenance": [
+        "Aktifkan Optimized Battery Charging di System Settings macOS agar sel baterai tidak terus berada pada tegangan 100% saat sering tercolok.",
+        "Gunakan charger USB-C PD atau MagSafe 3 resmi/bersertifikasi sesuai daya yang direkomendasikan Apple.",
+        "Hindari membiarkan baterai kosong total (0%) dalam waktu lama atau menyimpan laptop di tempat bersuhu panas."
+      ],
+      "damageSymptoms": [
+        "Status Battery Health di macOS menampilkan 'Service Recommended' dan daya tahan turun jauh di bawah normal.",
+        "MacBook mendadak mati meski indikator baterai masih menunjukkan persentase di atas 20%.",
+        "Trackpad terasa keras ditekan atau bodi bawah sedikit menggelembung akibat sel baterai membengkak."
+      ],
+      "references": [
+        {
+          "title": "Memaksimalkan Performa & Umur Baterai MacBook (Apple)",
+          "type": "Artikel",
+          "url": "https://www.apple.com/batteries/maximizing-performance/"
+        },
+        {
+          "title": "Cara Kerja Baterai Lithium-Ion Laptop (NASA Video)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=jgfceqwqUec"
+        }
+      ]
+    },
+    {
+      "id": "Mainboard",
+      "name": "Logic Board Kompak (MacBook Air M4)",
+      "category": "Papan Sirkuit Utama",
+      "function": "Papan sirkuit utama (Logic Board) berukuran sangat ringkas khas MacBook Air M4 yang mengintegrasikan Apple M4 SoC, Unified Memory, NAND Flash, pengontrol daya USB-C/MagSafe, serta modul nirkabel Wi-Fi 6E dalam satu PCB tipis.",
+      "maintenance": [
+        "Jauhkan minuman dan cairan dari area keyboard/port karena cairan dapat langsung menyebabkan korosi jalur mikro pada logic board.",
+        "Gunakan adaptor daya dan hub USB-C berkualitas baik untuk mencegah lonjakan tegangan pada IC pengisi daya.",
+        "Simpan laptop dalam sleeve pelindung saat dibawa agar bodi tipis tidak tertekuk dan menekan PCB."
+      ],
+      "damageSymptoms": [
+        "MacBook mati total tanpa respons daya meski charger MagSafe 3 dan USB-C berfungsi normal.",
+        "Port Thunderbolt/USB-C atau Wi-Fi mendadak tidak terdeteksi secara bersamaan.",
+        "Tercium bau hangus atau muncul panas tidak wajar di satu titik saat charger dihubungkan."
+      ],
+      "references": [
+        {
+          "title": "Panduan Self Service Repair & Manual Resmi MacBook (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/self-service-repair"
+        },
+        {
+          "title": "Teardown & Analisis Perbaikan MacBook Air M4 (iFixit)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=3zgyxoUoWfI"
+        }
+      ]
+    },
+    {
+      "id": "Cooling",
+      "name": "Pendingin Pasif Fanless (MacBook Air M4)",
+      "category": "Manajemen Termal Pasif",
+      "function": "Sistem pendinginan pasif tanpa kipas (fanless) pada MacBook Air M4 yang mengandalkan pelat logam penyebar panas (heat spreader), lembaran grafit termal, dan bodi unibody aluminium untuk membuang panas secara senyap tanpa suara bising.",
+      "maintenance": [
+        "Letakkan MacBook Air di atas meja datar dan keras agar bodi aluminium bawah dapat melepas panas ke udara sekitar.",
+        "Hindari memakai casing plastik tebal yang menutup penuh bagian bawah laptop saat menjalankan tugas berat.",
+        "Jangan meletakkan laptop di atas kasur, bantal, atau di bawah sinar matahari langsung karena desain fanless tidak memiliki kipas pembuang panas aktif."
+      ],
+      "damageSymptoms": [
+        "Bodi atas dan bawah terasa jauh lebih panas dari biasanya bahkan pada beban kerja ringan.",
+        "Penurunan kecepatan CPU/GPU (throttling) terjadi jauh lebih cepat saat panggilan video atau ekspor media.",
+        "Sistem melambat atau mati mendadak akibat proteksi suhu berlebih."
+      ],
+      "references": [
+        {
+          "title": "Informasi Penanganan & Suhu Kerja MacBook Air (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/guide/macbook-air/important-handling-information-tcba03f4f9a0/mac"
+        },
+        {
+          "title": "Teardown & Analisis Perbaikan MacBook Air M4 (iFixit)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=3zgyxoUoWfI"
+        }
+      ]
+    },
+    {
+      "id": "LCD",
+      "name": "Layar 13,6\" Liquid Retina (MacBook Air M4)",
+      "category": "Keluaran Visual",
+      "function": "Panel IPS Liquid Retina 13,6 inci dengan kecerahan 500 nit, dukungan 1 miliar warna (P3), True Tone, serta bezel tipis dengan camera notch 12MP Center Stage di bagian atas layar.",
+      "maintenance": [
+        "Bersihkan layar hanya dengan kain mikrofiber lembut sedikit lembap (air bersih), tanpa alkohol keras atau cairan pembersih kaca.",
+        "Jangan pernah memasang penutup kamera fisik (webcam cover) tebal atau meninggalkan benda kecil di atas keyboard saat menutup layar karena celah layar MacBook sangat rapat.",
+        "Buka dan tutup tutup layar dari bagian tengah atas agar engsel tetap seimbang dan kabel fleksibel layar tidak tertekan."
+      ],
+      "damageSymptoms": [
+        "Muncul garis vertikal/horizontal, noda warna, atau area gelap (backlight tidak merata) pada layar.",
+        "Layar berkedip (flickering) atau mati saat sudut buka layar diubah.",
+        "Terdapat retak halus pada lapisan kaca akibat tekanan benda di atas keyboard."
+      ],
+      "references": [
+        {
+          "title": "Cara Membersihkan Layar & Produk Apple dengan Aman (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/HT204172"
+        },
+        {
+          "title": "Cara Kerja Panel Layar LCD (History of Simple Things)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=RZacFDPW_34"
+        }
+      ]
+    },
+    {
+      "id": "KeyboardIO",
+      "name": "Magic Keyboard, Force Touch & Port (Air M4)",
+      "category": "Input & Konektivitas",
+      "function": "Magic Keyboard berlampu latar dengan tombol fungsi tinggi penuh dan sensor Touch ID, trackpad kaca Force Touch berumpan balik haptik, serta port MagSafe 3, 2× Thunderbolt 4 (USB-C), dan jack audio 3,5 mm.",
+      "maintenance": [
+        "Bersihkan debu di sela tombol dengan udara bertekanan lembut pada sudut miring dan lap permukaan tombol dengan kain mikrofiber.",
+        "Pastikan konektor magnetik MagSafe 3 bebas dari serpihan logam kecil sebelum ditempelkan ke port pengisian.",
+        "Cabut kabel USB-C secara lurus (tidak digoyangkan) agar lidah konektor internal tidak longgar."
+      ],
+      "damageSymptoms": [
+        "Beberapa tombol tidak merespons, terasa lengket, atau mengetik ganda (double-typing).",
+        "Trackpad Force Touch kehilangan getaran klik haptik atau kursor bergerak sendiri.",
+        "Port Thunderbolt/MagSafe longgar, pengisian daya terputus-putus, atau perangkat eksternal tidak terbaca."
+      ],
+      "references": [
+        {
+          "title": "Cara Membersihkan Keyboard & Trackpad MacBook (Apple Support)",
+          "type": "Artikel",
+          "url": "https://support.apple.com/HT204172"
+        },
+        {
+          "title": "Teardown & Analisis Perbaikan MacBook Air M4 (iFixit)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=3zgyxoUoWfI"
+        }
+      ]
+    }
+  ]
+}

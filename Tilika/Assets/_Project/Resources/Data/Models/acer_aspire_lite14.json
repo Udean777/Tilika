@@ -1,0 +1,228 @@
+{
+  "components": [
+    {
+      "id": "Processor",
+      "name": "Prosesor Mobile Intel Core / N-Series (Acer Aspire Lite 14)",
+      "category": "Pemrosesan Utama (CPU)",
+      "function": "Prosesor mobile hemat daya (Intel Core i3/i5 generasi ke-12 atau Intel Processor N-series) dengan grafis terintegrasi Intel UHD/Iris Xe pada Acer Aspire Lite 14 (AL14) yang difokuskan untuk kebutuhan pendidikan, tugas kuliah, administrasi kantor, dan penjelajahan web.",
+      "maintenance": [
+        "Gunakan laptop pada permukaan meja yang rata agar aliran udara hisap di bawah sasis tetap optimal.",
+        "Ganti thermal paste prosesor dan bersihkan debu di saluran heatsink setiap 1,5–2 tahun penggunaan rutin.",
+        "Atur profil daya Windows (Balanced / Best Power Efficiency) saat bekerja dengan baterai untuk menjaga suhu tetap rendah."
+      ],
+      "damageSymptoms": [
+        "Suhu bodi bagian atas kiri meningkat tajam disertai penurunan kinerja aplikasi (thermal throttling).",
+        "Laptop tiba-tiba restart atau mati sendiri ketika menjalankan rapat video atau multitasking berat.",
+        "Indikator daya menyala sesaat lalu padam kembali sebelum sistem operasi mulai dimuat."
+      ],
+      "references": [
+        {
+          "title": "Halaman Resmi & Dukungan Acer Aspire Lite 14",
+          "type": "Artikel",
+          "url": "https://www.acer.com/id-id/support"
+        },
+        {
+          "title": "Penjelasan Bagian-Bagian Utama Laptop (Piolo Milby)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=GM3ZfWriEiM"
+        }
+      ]
+    },
+    {
+      "id": "RAM",
+      "name": "Memori RAM SO-DIMM Upgradable (Acer Aspire Lite 14)",
+      "category": "Memori Sementara (SO-DIMM)",
+      "function": "Berbeda dari banyak laptop tipis sekelasnya yang menyolder RAM, Acer Aspire Lite 14 menyediakan slot memori SO-DIMM lepas-pasang (DDR4/DDR5 tergantung varian AL14-31P/AL14-51M) sehingga pengguna dapat menambah kapasitas RAM hingga 32 GB untuk multitasking lebih lancar.",
+      "maintenance": [
+        "Selalu cabut konektor baterai internal terlebih dahulu sebelum memasang atau mengganti modul RAM SO-DIMM.",
+        "Pastikan tipe dan kecepatan RAM pengganti (DDR5-4800 atau DDR4-3200) sesuai dengan spesifikasi papan utama varian Aspire Lite 14 Anda.",
+        "Hindari menyentuh langsung pin tembaga emas modul RAM untuk mencegah gangguan listrik statis (ESD)."
+      ],
+      "damageSymptoms": [
+        "Layar biru (BSOD) berulang seperti MEMORY_MANAGEMENT saat membuka banyak tab browser atau dokumen.",
+        "Laptop menyala (LED daya aktif dan kipas berputar) namun layar gelap total tanpa tampilan logo Acer.",
+        "Kapasitas memori yang muncul di Windows Task Manager tidak sesuai dengan modul SO-DIMM yang terpasang."
+      ],
+      "references": [
+        {
+          "title": "Panduan Memori RAM SO-DIMM Laptop (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/memory/what-is-ram"
+        },
+        {
+          "title": "Cara Kerja Memori Komputer & RAM (Branch Education)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=7J7X7aZvMXQ"
+        }
+      ]
+    },
+    {
+      "id": "Storage",
+      "name": "SSD M.2 2280 PCIe NVMe (Acer Aspire Lite 14)",
+      "category": "Penyimpanan Permanen (M.2 2280 NVMe)",
+      "function": "Satu slot penyimpanan SSD NVMe standar M.2 2280 pada Acer Aspire Lite 14 untuk menyimpan sistem operasi Windows, aplikasi belajar, dan dokumen pengguna dengan kecepatan baca-tulis tinggi serta mudah diganti ke kapasitas lebih besar (1 TB/2 TB).",
+      "maintenance": [
+        "Sisakan minimal 15–20% ruang kosong di partisi C agar performa tulis dan wear-leveling SSD NVMe tetap terjaga.",
+        "Kencangkan baut pengunci M.2 secukupnya saat melakukan upgrade agar PCB SSD tidak melengkung.",
+        "Cadangkan tugas kuliah dan dokumen penting secara berkala ke penyimpanan cloud atau flashdisk eksternal."
+      ],
+      "damageSymptoms": [
+        "Muncul pesan 'No Bootable Device' saat laptop dinyalakan karena SSD tidak terdeteksi BIOS.",
+        "Proses menyalakan Windows dan membuka berkas menjadi sangat lambat dengan lonjakan disk usage 100%.",
+        "Dokumen sering korup atau muncul pesan error I/O saat menyalin data."
+      ],
+      "references": [
+        {
+          "title": "Mengenal SSD M.2 2280 PCIe NVMe (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/ssd/what-is-ssd"
+        },
+        {
+          "title": "Tutorial Bongkar & Upgrade SSD Acer Aspire Lite 14 (Eno Project)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=6-tftRIZJlc"
+        }
+      ]
+    },
+    {
+      "id": "Battery",
+      "name": "Baterai 3-Cell Li-Po 58Wh USB-C PD (Acer Aspire Lite 14)",
+      "category": "Catu Daya Portabel (58Wh)",
+      "function": "Baterai 3-cell Lithium-Polymer tipis berkapasitas hingga 58Wh yang menempati separuh bagian depan sasis Acer Aspire Lite 14, mendukung mobilitas belajar harian serta pengisian daya praktis melalui port USB Type-C Power Delivery.",
+      "maintenance": [
+        "Hindari kebiasaan mengosongkan baterai hingga 0% terus-menerus; isi ulang ketika daya berada di kisaran 20–30%.",
+        "Gunakan adaptor pengisi daya USB-C PD asli atau bersertifikasi dengan keluaran watt yang sesuai spesifikasi Acer.",
+        "Simpan laptop di tempat sejuk dan kering jika tidak digunakan dalam waktu lama pada level daya sekitar 50–60%."
+      ],
+      "damageSymptoms": [
+        "Persentase baterai turun sangat cepat atau laptop langsung padam saat kabel USB-C dicabut.",
+        "Permukaan touchpad atau penutup bawah terasa sedikit menggembung akibat sel baterai mulai membengkak.",
+        "Baterai gagal mengisi daya meski lampu indikator charger menyala."
+      ],
+      "references": [
+        {
+          "title": "Tips Perawatan Baterai Laptop Resmi Acer Community",
+          "type": "Artikel",
+          "url": "https://www.acer.com/id-id/support"
+        },
+        {
+          "title": "Cara Kerja Baterai Lithium-Ion Laptop (NASA Video)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=jgfceqwqUec"
+        }
+      ]
+    },
+    {
+      "id": "Mainboard",
+      "name": "Mainboard Ekonomis Modular (Acer Aspire Lite 14)",
+      "category": "Papan Sirkuit Utama (Motherboard)",
+      "function": "Papan sirkuit utama ringkas dan rapi pada separuh atas sasis Acer Aspire Lite 14 yang menghubungkan prosesor, slot RAM SO-DIMM, slot SSD M.2 2280, kartu Wi-Fi M.2, sirkuit pengisian daya USB-C PD, serta port I/O kiri dan kanan.",
+      "maintenance": [
+        "Jauhkan air dan minuman dari area keyboard untuk mencegah cairan merembes ke komponen elektronik di papan utama.",
+        "Gunakan stopkontak yang stabil saat mengisi daya untuk melindungi IC pengatur daya USB-C PD pada motherboard.",
+        "Bersihkan debu di bagian dalam sasis secara berkala menggunakan kuas anti-statis."
+      ],
+      "damageSymptoms": [
+        "Laptop mati total tanpa respons lampu indikator saat adaptor USB-C dipasang.",
+        "Port USB-C pengisian daya, HDMI, atau modul Wi-Fi tidak berfungsi secara bersamaan.",
+        "Laptop langsung mati dalam hitungan detik setiap kali tombol daya ditekan."
+      ],
+      "references": [
+        {
+          "title": "Pusat Dukungan & Manual Pengguna Acer Indonesia",
+          "type": "Artikel",
+          "url": "https://www.acer.com/id-id/support"
+        },
+        {
+          "title": "Tutorial Bongkar & Upgrade SSD Acer Aspire Lite 14 (Eno Project)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=6-tftRIZJlc"
+        }
+      ]
+    },
+    {
+      "id": "Cooling",
+      "name": "Kipas Tunggal Tipis & Heatpipe Tembaga (Acer Aspire Lite 14)",
+      "category": "Sistem Pendingin Aktif (Single-Fan)",
+      "function": "Unit pendingin tipis terdiri dari satu kipas blower profil rendah dan satu pipa penghantar panas tembaga yang menyalurkan kalor dari CPU menuju sirip heatsink pembuangan tersembunyi di celah engsel belakang.",
+      "maintenance": [
+        "Bersihkan baling-baling kipas dan sirip heatsink belakang dari debu setiap 6–12 bulan sekali.",
+        "Pastikan celah pembuangan udara di dekat engsel belakang tidak terhalang kain atau benda lain saat laptop menyala.",
+        "Tahan rotor kipas dengan lembut saat menyemprot udara bertekanan agar motor kipas tidak rusak."
+      ],
+      "damageSymptoms": [
+        "Muncul suara decit, dengung kasar, atau getaran dari area kiri atas keyboard.",
+        "Bagian bawah laptop terasa sangat panas walau hanya dipakai mengetik dokumen ringan.",
+        "Kipas berhenti berputar total sehingga laptop melakukan thermal shutdown otomatis."
+      ],
+      "references": [
+        {
+          "title": "Prinsip Kerja Sistem Pendingin Laptop (Wikipedia)",
+          "type": "Artikel",
+          "url": "https://en.wikipedia.org/wiki/Computer_cooling"
+        },
+        {
+          "title": "Tutorial Membersihkan Kipas & Ganti Thermal Paste Laptop (Hobby Teknik)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=8TLE8MF7gsM"
+        }
+      ]
+    },
+    {
+      "id": "LCD",
+      "name": "Layar 14\" 16:10 WUXGA Bezel Tipis (Acer Aspire Lite 14)",
+      "category": "Perangkat Keluaran Visual (16:10 Display)",
+      "function": "Panel layar 14 inci berasio 16:10 (1920×1200 WUXGA) dengan bezel tipis dan lapisan anti-silau pada Acer Aspire Lite 14 yang menampilkan area vertikal ekstra untuk membaca materi kuliah, dokumen, dan lembar kerja.",
+      "maintenance": [
+        "Buka dan tutup tutup layar dari posisi tengah atas agar tekanan pada engsel tetap seimbang dan rangka tidak melengkung.",
+        "Lap layar dengan kain mikrofiber lembut tanpa menekan permukaan panel terlalu keras.",
+        "Gunakan tas laptop berlapis busa terpisah agar tutup layar tidak tertekan buku tebal atau adaptor charger."
+      ],
+      "damageSymptoms": [
+        "Muncul garis vertikal/horizontal berwarna atau tampilan layar berkedip saat posisi layar diubah.",
+        "Terdapat bercak hitam permanen, retakan internal, atau piksel mati yang mengganggu tampilan.",
+        "Layar tetap gelap meski tampilan dapat muncul normal di monitor eksternal lewat port HDMI."
+      ],
+      "references": [
+        {
+          "title": "Panduan Perawatan & Pemecahan Masalah Layar Acer",
+          "type": "Artikel",
+          "url": "https://www.acer.com/id-id/support"
+        },
+        {
+          "title": "Cara Kerja Panel Layar LCD (History of Simple Things)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=RZacFDPW_34"
+        }
+      ]
+    },
+    {
+      "id": "KeyboardIO",
+      "name": "Keyboard Chiclet 14\", Touchpad & Port I/O (Acer Aspire Lite 14)",
+      "category": "Perangkat Masukan & Konektivitas",
+      "function": "Keyboard chiclet 14 inci tanpa numpad dengan jarak tekan nyaman, touchpad lebar terpusat, serta port konektivitas lengkap: USB-C 3.2 Gen 2 (Data & Power Delivery), HDMI, 2× USB-A 3.2, slot pembaca kartu MicroSD, Audio Jack 3,5 mm, dan Kensington Lock.",
+      "maintenance": [
+        "Bersihkan debu di sela tombol keyboard secara rutin memakai kuas lembut atau vacuum mini khusus elektronik.",
+        "Colokkan kabel charger USB-C, HDMI, dan USB-A secara lurus tanpa menekan miring agar soket port tidak longgar.",
+        "Hindari menggores permukaan touchpad dengan benda tajam serta jaga kebersihan tangan saat mengetik."
+      ],
+      "damageSymptoms": [
+        "Beberapa tombol tidak merespons saat ditekan atau mengetik huruf berulang sendiri.",
+        "Port USB-C pengisian daya, MicroSD reader, atau HDMI tidak mendeteksi perangkat yang terhubung.",
+        "Kursor touchpad terasa tersendat, melompat, atau klik kiri/kanan tidak bekerja konsisten."
+      ],
+      "references": [
+        {
+          "title": "Dukungan Keyboard, Touchpad & Port Acer Indonesia",
+          "type": "Artikel",
+          "url": "https://www.acer.com/id-id/support"
+        },
+        {
+          "title": "Tutorial Bongkar & Upgrade SSD Acer Aspire Lite 14 (Eno Project)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=6-tftRIZJlc"
+        }
+      ]
+    }
+  ]
+}

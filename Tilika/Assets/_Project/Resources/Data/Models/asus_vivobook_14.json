@@ -1,0 +1,228 @@
+{
+  "components": [
+    {
+      "id": "Processor",
+      "name": "Prosesor Mobile x86 (ASUS Vivobook 14)",
+      "category": "Pemrosesan Utama (CPU)",
+      "function": "Prosesor mobile arsitektur x86 (seperti Intel Core generasi ke-12/13 atau AMD Ryzen seri mobile) pada ASUS Vivobook 14 yang memproses sistem operasi Windows, aplikasi perkantoran, pemrograman, dan grafis terintegrasi.",
+      "maintenance": [
+        "Atur profil kinerja dan kipas melalui aplikasi MyASUS (Whisper / Standard / Performance) sesuai beban kerja.",
+        "Bersihkan saluran udara dan ganti thermal paste prosesor setiap 1–2 tahun sekali untuk menjaga perpindahan panas ke heatpipe.",
+        "Hindari menutup ventilasi udara bawah dengan permukaan empuk seperti kasur atau bantal saat laptop menyala."
+      ],
+      "damageSymptoms": [
+        "Laptop tiba-tiba restart, mati sendiri, atau muncul Blue Screen (BSOD) saat menjalankan aplikasi berat.",
+        "Suhu CPU melonjak cepat hingga 95–100 °C disertai penurunan kecepatan clock (thermal throttling).",
+        "Lampu indikator daya menyala sesaat lalu mati kembali sebelum masuk ke Windows."
+      ],
+      "references": [
+        {
+          "title": "Mengenal Fungsi & Cara Kerja Prosesor CPU Laptop (Intel Indonesia)",
+          "type": "Artikel",
+          "url": "https://www.intel.co.id/content/www/id/id/products/docs/processors/what-is-a-processor.html"
+        },
+        {
+          "title": "Tutorial Membersihkan Kipas & Ganti Thermal Paste Laptop (Hobby Teknik)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=8TLE8MF7gsM"
+        }
+      ]
+    },
+    {
+      "id": "RAM",
+      "name": "Memori RAM SO-DIMM Upgradable (Vivobook 14)",
+      "category": "Memori Sementara (SO-DIMM)",
+      "function": "Memori sementara yang pada ASUS Vivobook 14 menggabungkan memori onboard dengan 1 slot SO-DIMM lepas-pasang (DDR4/DDR5) sehingga pengguna dapat menambah kapasitas RAM secara fleksibel untuk kelancaran multitasking Windows.",
+      "maintenance": [
+        "Saat melakukan upgrade atau pembersihan modul SO-DIMM, selalu lepas konektor baterai terlebih dahulu untuk mencegah korsleting.",
+        "Hindari menyentuh langsung pin emas pada keping SO-DIMM guna mencegah kerusakan akibat listrik statis (ESD).",
+        "Pastikan spesifikasi frekuensi dan tipe modul (DDR4 vs DDR5) sesuai dengan dukungan motherboard Vivobook 14."
+      ],
+      "damageSymptoms": [
+        "Windows sering mengalami Blue Screen (BSOD) seperti MEMORY_MANAGEMENT atau aplikasi sering crash.",
+        "Laptop menyala (lampu power dan kipas hidup) namun layar tetap gelap tanpa tampilan BIOS/Windows.",
+        "Kapasitas RAM yang terdeteksi di Task Manager lebih kecil dari kapasitas fisik yang terpasang."
+      ],
+      "references": [
+        {
+          "title": "Apa Itu RAM SO-DIMM Laptop & Cara Memilih Upgrade (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/memory/what-is-ram"
+        },
+        {
+          "title": "Disassembly & Opsi Upgrade ASUS VivoBook 14 (LaptopMedia)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=mjPXBKNDnu0"
+        }
+      ]
+    },
+    {
+      "id": "Storage",
+      "name": "SSD M.2 2280 PCIe NVMe (Vivobook 14)",
+      "category": "Penyimpanan Permanen (M.2 NVMe)",
+      "function": "Keping SSD NVMe standar M.2 2280 lepas-pasang pada ASUS Vivobook 14 yang terhubung langsung melalui jalur PCIe untuk booting Windows super cepat serta mudah di-upgrade ke kapasitas lebih besar (hingga 1 TB atau lebih).",
+      "maintenance": [
+        "Sisakan minimal 15–20% kapasitas kosong pada partisi Windows agar performa tulis dan wear-leveling SSD NVMe tetap prima.",
+        "Saat mengganti SSD M.2, kencangkan sekrup dudukan dengan pas (tidak terlalu keras) agar PCB SSD tidak melengkung.",
+        "Lakukan backup data penting secara berkala dan aktifkan pemeriksaan kesehatan SSD (SMART) secara periodik."
+      ],
+      "damageSymptoms": [
+        "Laptop masuk langsung ke layar BIOS dengan status media penyimpanan tidak terdeteksi (No Bootable Device).",
+        "Proses booting Windows atau penyalinan berkas menjadi sangat lambat dan sering macet (100% disk usage).",
+        "Berkas sering korup atau muncul pesan error I/O saat membaca/menulis data."
+      ],
+      "references": [
+        {
+          "title": "Mengenal SSD M.2 NVMe & Cara Merawatnya (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/ssd/what-is-ssd"
+        },
+        {
+          "title": "Cara Kerja SSD NAND Flash & Penyimpanan (Branch Education)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=5Mh3o886qpg"
+        }
+      ]
+    },
+    {
+      "id": "Battery",
+      "name": "Baterai 3-Cell Li-Po 42 Wh (Vivobook 14)",
+      "category": "Catu Daya Portabel",
+      "function": "Baterai Lithium-Polymer 3-sel berkapasitas 42 Wh berbentuk persegi panjang yang dipasang dengan sekrup di bagian depan bawah sasis ASUS Vivobook 14 dan dilengkapi fitur perlindungan daya melalui MyASUS Battery Health Charging.",
+      "maintenance": [
+        "Aktifkan fitur Battery Care Mode (batas pengisian 80%) di aplikasi MyASUS jika laptop sering dipakai sambil tercolok charger.",
+        "Gunakan adaptor charger asli ASUS sesuai tegangan/arus (Volt/Ampere) yang tertera di label bawah laptop.",
+        "Hindari membiarkan baterai sering terkuras hingga 0% dan cabut konektor baterai sebelum membuka/meng-upgrade komponen dalam."
+      ],
+      "damageSymptoms": [
+        "Daya tahan baterai menurun drastis sehingga laptop hanya bertahan singkat tanpa charger.",
+        "Ikon baterai di Windows menampilkan 'Plugged in, not charging' atau persentase melompat tidak akurat.",
+        "Bodi bawah atau area palmrest terasa menonjol akibat sel baterai membengkak."
+      ],
+      "references": [
+        {
+          "title": "Panduan MyASUS Battery Health Charging & Pengaturan Perangkat (ASUS)",
+          "type": "Artikel",
+          "url": "https://www.asus.com/support/faq/1015072/"
+        },
+        {
+          "title": "Cara Kerja Baterai Lithium-Ion Laptop (NASA Video)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=jgfceqwqUec"
+        }
+      ]
+    },
+    {
+      "id": "Mainboard",
+      "name": "Motherboard ASUS Vivobook 14 (PCB Biru)",
+      "category": "Papan Sirkuit Utama",
+      "function": "Papan sirkuit utama (motherboard) khas ASUS berwarna biru yang menghubungkan prosesor x86, slot RAM SO-DIMM, slot SSD M.2 2280, kartu Wi-Fi M.2 2230, sirkuit VRM daya, serta daughterboard USB di sisi samping.",
+      "maintenance": [
+        "Jauhkan cairan dari keyboard dan ventilasi untuk mencegah korsleting pada jalur daya VRM dan IC motherboard.",
+        "Gunakan stabilizer atau colokan listrik yang aman saat mengisi daya agar komponen daya tidak terkena lonjakan listrik.",
+        "Bersihkan debu di dalam sasis secara berkala karena debu lembap dapat memicu korosi pada kaki komponen SMD."
+      ],
+      "damageSymptoms": [
+        "Laptop mati total tanpa lampu indikator pengisian menyala meski adaptor charger berfungsi baik.",
+        "Beberapa fungsi perangkat keras (Wi-Fi, audio, port USB, atau baterai) tidak terdeteksi bersamaan di Device Manager.",
+        "Laptop menyala sesaat lalu langsung mati berulang kali (boot loop hardware)."
+      ],
+      "references": [
+        {
+          "title": "Pusat Dukungan Resmi & Pemecahan Masalah Laptop ASUS (ASUS Support)",
+          "type": "Artikel",
+          "url": "https://www.asus.com/support/"
+        },
+        {
+          "title": "Disassembly & Opsi Upgrade ASUS VivoBook 14 (LaptopMedia)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=mjPXBKNDnu0"
+        }
+      ]
+    },
+    {
+      "id": "Cooling",
+      "name": "Pendingin Aktif Single-Fan & Heatpipe (Vivobook 14)",
+      "category": "Manajemen Termal Aktif",
+      "function": "Sistem pendingin aktif pada ASUS Vivobook 14 yang menggunakan 1 kipas blower IceBlade, 1 heatpipe tembaga menuju sirip heatsink pembuangan, serta kontrol profil kipas lewat MyASUS untuk menjaga suhu CPU tetap aman.",
+      "maintenance": [
+        "Bersihkan debu pada kisi-kisi intake bawah dan sirip heatsink kipas secara berkala setiap 6–12 bulan.",
+        "Gunakan laptop di permukaan datar atau cooling pad agar aliran udara masuk dari kisi-kisi bawah tidak tersumbat.",
+        "Ganti thermal paste CPU bersamaan dengan pembersihan kipas setiap 1–2 tahun agar panas tetap terserap optimal."
+      ],
+      "damageSymptoms": [
+        "Kipas mengeluarkan suara mendengung keras, bergetar, atau tersendat karena debu/bearing aus.",
+        "Area kiri atas keyboard terasa sangat panas disertai penurunan performa saat multitasking.",
+        "Kipas tidak berputar sama sekali sehingga laptop mati mendadak karena proteksi overheat."
+      ],
+      "references": [
+        {
+          "title": "Pengaturan Profil Kipas & Termal di MyASUS (ASUS Support)",
+          "type": "Artikel",
+          "url": "https://www.asus.com/support/faq/1015072/"
+        },
+        {
+          "title": "Tutorial Membersihkan Kipas & Ganti Thermal Paste Laptop (Hobby Teknik)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=8TLE8MF7gsM"
+        }
+      ]
+    },
+    {
+      "id": "LCD",
+      "name": "Layar 14\" FHD NanoEdge + Privacy Shield",
+      "category": "Keluaran Visual",
+      "function": "Panel layar 14 inci Full HD (1920×1080) berbingkai tipis NanoEdge dengan lapisan anti-glare, engsel buka-datar 180°, serta penutup kamera fisik bawaan (webcam privacy shield) di bezel atas.",
+      "maintenance": [
+        "Bersihkan permukaan layar anti-glare menggunakan kain mikrofiber lembut tanpa menekan panel terlalu kuat.",
+        "Manfaatkan engsel 180° dengan membuka layar dari bagian tengah atas secara perlahan agar engsel kiri-kanan seimbang.",
+        "Pastikan tidak ada benda keras di atas keyboard sebelum menutup layar untuk mencegah panel pecah."
+      ],
+      "damageSymptoms": [
+        "Muncul garis berwarna, bintik mati (dead pixel), atau area layar menjadi putih/gelap sebagian.",
+        "Tampilan berkedip atau hilang saat sudut kemiringan engsel 180° digerakkan (indikasi kabel fleksibel LCD aus).",
+        "Lampu latar (backlight) sangat redup meski kecerahan Windows sudah maksimal."
+      ],
+      "references": [
+        {
+          "title": "Pusat Dukungan & Panduan Perawatan Layar ASUS (ASUS Support)",
+          "type": "Artikel",
+          "url": "https://www.asus.com/support/"
+        },
+        {
+          "title": "Cara Kerja Panel Layar LCD (History of Simple Things)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=RZacFDPW_34"
+        }
+      ]
+    },
+    {
+      "id": "KeyboardIO",
+      "name": "Keyboard ErgoSense, Fingerprint & Port (Vivobook 14)",
+      "category": "Input & Konektivitas",
+      "function": "Keyboard ASUS ErgoSense dengan jarak tekan nyaman dan aksen khas pada tombol Enter, touchpad presisi dilengkapi sensor sidik jari (opsional), serta port lengkap: DC-in, HDMI, 2× USB 3.2 Type-A, USB-C, USB 2.0 Type-A, dan audio 3,5 mm.",
+      "maintenance": [
+        "Bersihkan debu di sela tombol ErgoSense dengan kuas halus dan hindari makan/minum di dekat keyboard.",
+        "Colok dan cabut kabel charger DC-in, HDMI, serta flashdisk USB secara lurus agar soket di motherboard tidak longgar.",
+        "Jaga kebersihan area sensor sidik jari di sudut touchpad agar login Windows Hello tetap cepat."
+      ],
+      "damageSymptoms": [
+        "Satu atau beberapa tombol keyboard tidak berfungsi atau mengetik karakter sendiri secara terus-menerus.",
+        "Touchpad tidak merespons sentuhan/gestur atau kursor meloncat-loncat tidak stabil.",
+        "Port USB/HDMI/DC-in terasa goyang, perangkat sering putus-sambung, atau charger harus digerakkan agar mengisi."
+      ],
+      "references": [
+        {
+          "title": "Panduan Pemecahan Masalah Keyboard, Touchpad & Port ASUS (ASUS Support)",
+          "type": "Artikel",
+          "url": "https://www.asus.com/support/"
+        },
+        {
+          "title": "Disassembly & Opsi Upgrade ASUS VivoBook 14 (LaptopMedia)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=mjPXBKNDnu0"
+        }
+      ]
+    }
+  ]
+}

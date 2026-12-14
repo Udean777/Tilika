@@ -1,0 +1,503 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1591268718927255754
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      propertyPath: m_Name
+      value: AcerAspire_Lite14
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6477334004775787999}
+    - targetCorrespondingSourceObject: {fileID: 7754796529979854978, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5811464543282901593}
+    - targetCorrespondingSourceObject: {fileID: 2433814820266516510, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6259160141203319069}
+    - targetCorrespondingSourceObject: {fileID: -2381810139940774142, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 842608490099131808}
+    - targetCorrespondingSourceObject: {fileID: -2381810139940774142, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2878500133762122940}
+    - targetCorrespondingSourceObject: {fileID: 8753832416577626674, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7036757542214035298}
+    - targetCorrespondingSourceObject: {fileID: 8753832416577626674, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9121306807341032700}
+    - targetCorrespondingSourceObject: {fileID: 3787050789036557918, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4016434748816937853}
+    - targetCorrespondingSourceObject: {fileID: 3787050789036557918, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1703956908115992587}
+    - targetCorrespondingSourceObject: {fileID: 4595130819411640169, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8268677395187975254}
+    - targetCorrespondingSourceObject: {fileID: 4595130819411640169, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3222939941832491177}
+    - targetCorrespondingSourceObject: {fileID: -1734758133056900369, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7969488100936974149}
+    - targetCorrespondingSourceObject: {fileID: -1734758133056900369, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6862766266222739337}
+    - targetCorrespondingSourceObject: {fileID: -5800483807034159999, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2772370214074602840}
+    - targetCorrespondingSourceObject: {fileID: -5800483807034159999, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6291495315038510576}
+    - targetCorrespondingSourceObject: {fileID: 7490904707210930260, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6049226490474845378}
+    - targetCorrespondingSourceObject: {fileID: 7490904707210930260, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5388631621220065116}
+    - targetCorrespondingSourceObject: {fileID: -8091822703935195542, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 153207627236543940}
+    - targetCorrespondingSourceObject: {fileID: -8091822703935195542, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9119604414274691031}
+  m_SourcePrefab: {fileID: 100100000, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+--- !u!1 &1846828135729458848 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8091822703935195542, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+  m_PrefabInstance: {fileID: 1591268718927255754}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &153207627236543940
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1846828135729458848}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.08669999, y: 0.0025999998, z: 0.02332}
+  m_Center: {x: -0.05685, y: 0.0066, z: -0.014}
+--- !u!114 &9119604414274691031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1846828135729458848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f45bcdc15dfc468896baa065bdcbf5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tilika.Interaction.InteractableComponent
+  _componentId: Storage
+  _isSelectable: 1
+  _explodedOffset: {x: -0.04, y: 0.065, z: -0.02}
+--- !u!1 &1933235741007324571 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+  m_PrefabInstance: {fileID: 1591268718927255754}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6477334004775787999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1933235741007324571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04ed1e84e12564df9bf22fd2a8bdbea7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tilika.Interaction.ExplodedViewController
+  _transitionDuration: 0.55
+--- !u!1 &2493618536194940564 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3787050789036557918, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+  m_PrefabInstance: {fileID: 1591268718927255754}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &4016434748816937853
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2493618536194940564}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.3171, y: 0.008199999, z: 0.17}
+  m_Center: {x: 0, y: 0.0095, z: 0.011}
+--- !u!114 &1703956908115992587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2493618536194940564}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f45bcdc15dfc468896baa065bdcbf5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tilika.Interaction.InteractableComponent
+  _componentId: KeyboardIO
+  _isSelectable: 1
+  _explodedOffset: {x: 0, y: 0.175, z: 0}
+--- !u!1 &3013045977664939939 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4595130819411640169, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+  m_PrefabInstance: {fileID: 1591268718927255754}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &8268677395187975254
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3013045977664939939}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4659010852030699332, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+--- !u!114 &3222939941832491177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3013045977664939939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f45bcdc15dfc468896baa065bdcbf5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tilika.Interaction.InteractableComponent
+  _componentId: LCD
+  _isSelectable: 1
+  _explodedOffset: {x: 0, y: 0.2, z: -0.06}
+--- !u!1 &4022831395746920660 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2433814820266516510, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+  m_PrefabInstance: {fileID: 1591268718927255754}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6259160141203319069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4022831395746920660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f45bcdc15dfc468896baa065bdcbf5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tilika.Interaction.InteractableComponent
+  _componentId: 
+  _isSelectable: 0
+  _explodedOffset: {x: 0, y: 0.145, z: 0}
+--- !u!1 &4149461009784591435 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5800483807034159999, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+  m_PrefabInstance: {fileID: 1591268718927255754}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &2772370214074602840
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4149461009784591435}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.038, y: 0.0022500004, z: 0.025999997}
+  m_Center: {x: 0.016, y: 0.006175, z: -0.058}
+--- !u!114 &6291495315038510576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4149461009784591435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f45bcdc15dfc468896baa065bdcbf5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tilika.Interaction.InteractableComponent
+  _componentId: Processor
+  _isSelectable: 1
+  _explodedOffset: {x: 0, y: 0.075, z: -0.02}
+--- !u!1 &5253253475658205128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -2381810139940774142, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+  m_PrefabInstance: {fileID: 1591268718927255754}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &842608490099131808
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5253253475658205128}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.228, y: 0.0064749997, z: 0.08825}
+  m_Center: {x: 0, y: 0.0064375, z: 0.046875}
+--- !u!114 &2878500133762122940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5253253475658205128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f45bcdc15dfc468896baa065bdcbf5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tilika.Interaction.InteractableComponent
+  _componentId: Battery
+  _isSelectable: 1
+  _explodedOffset: {x: 0, y: 0.02, z: 0.05}
+--- !u!1 &8029511642460011256 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8753832416577626674, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+  m_PrefabInstance: {fileID: 1591268718927255754}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &7036757542214035298
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8029511642460011256}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.119, y: 0.0062000006, z: 0.058}
+  m_Center: {x: 0.0595, y: 0.0069000004, z: -0.07}
+--- !u!114 &9121306807341032700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8029511642460011256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f45bcdc15dfc468896baa065bdcbf5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tilika.Interaction.InteractableComponent
+  _componentId: Cooling
+  _isSelectable: 1
+  _explodedOffset: {x: 0, y: 0.11, z: -0.02}
+--- !u!1 &8205655675548889246 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7490904707210930260, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+  m_PrefabInstance: {fileID: 1591268718927255754}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &6049226490474845378
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8205655675548889246}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.072000004, y: 0.0026499997, z: 0.036250003}
+  m_Center: {x: -0.058000002, y: 0.006425, z: -0.064125}
+--- !u!114 &5388631621220065116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8205655675548889246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f45bcdc15dfc468896baa065bdcbf5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tilika.Interaction.InteractableComponent
+  _componentId: RAM
+  _isSelectable: 1
+  _explodedOffset: {x: -0.03, y: 0.075, z: -0.02}
+--- !u!1 &8212794214995847717 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -1734758133056900369, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+  m_PrefabInstance: {fileID: 1591268718927255754}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &7969488100936974149
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8212794214995847717}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.274, y: 0.0036999998, z: 0.0935}
+  m_Center: {x: 0.0029999986, y: 0.00505, z: -0.043250002}
+--- !u!114 &6862766266222739337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8212794214995847717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f45bcdc15dfc468896baa065bdcbf5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tilika.Interaction.InteractableComponent
+  _componentId: Mainboard
+  _isSelectable: 1
+  _explodedOffset: {x: 0, y: 0.03, z: -0.02}
+--- !u!1 &9046535535060322376 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7754796529979854978, guid: a08af5fac409a481d96e77206998f39e, type: 3}
+  m_PrefabInstance: {fileID: 1591268718927255754}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5811464543282901593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9046535535060322376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f45bcdc15dfc468896baa065bdcbf5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tilika.Interaction.InteractableComponent
+  _componentId: 
+  _isSelectable: 0
+  _explodedOffset: {x: 0, y: -0.035, z: 0}

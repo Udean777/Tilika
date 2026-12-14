@@ -23,6 +23,7 @@ namespace Tilika.Interaction
         private float _pressStartTime;
         private bool _trackingPress;
         private int _trackedFingerId = -1;
+        private float _suppressUntilTime;
 
         /// <summary>
         /// Fired when the user taps a selectable laptop component.
@@ -44,6 +45,13 @@ namespace Tilika.Interaction
 
         private void Update()
         {
+            if (Time.unscaledTime < _suppressUntilTime)
+            {
+                _trackingPress = false;
+                _trackedFingerId = -1;
+                return;
+            }
+
             if (_arCamera == null)
             {
                 _arCamera = Camera.main;
@@ -159,6 +167,16 @@ namespace Tilika.Interaction
                 _selectedComponent.SetHighlighted(true, _highlightMaterial);
                 OnComponentSelected?.Invoke(_selectedComponent);
             }
+        }
+
+        /// <summary>
+        /// Cancels any in-progress tap and ignores new taps briefly (e.g., right after placing an AR laptop).
+        /// </summary>
+        public void SuppressCurrentTap(float cooldownSeconds = 0.25f)
+        {
+            _trackingPress = false;
+            _trackedFingerId = -1;
+            _suppressUntilTime = Mathf.Max(_suppressUntilTime, Time.unscaledTime + Mathf.Max(0f, cooldownSeconds));
         }
 
         /// <summary>

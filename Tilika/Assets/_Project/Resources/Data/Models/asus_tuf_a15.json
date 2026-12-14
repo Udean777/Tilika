@@ -1,0 +1,228 @@
+{
+  "components": [
+    {
+      "id": "Processor",
+      "name": "Prosesor AMD Ryzen & GPU NVIDIA RTX (ASUS TUF Gaming A15)",
+      "category": "Pemrosesan Utama (CPU & dGPU)",
+      "function": "ASUS TUF Gaming A15 (FA507) menggabungkan prosesor mobile berperforma tinggi AMD Ryzen seri H/HS bersama chip grafis diskrit NVIDIA GeForce RTX (dGPU) beserta modul memori VRAM GDDR6 terpisah di atas motherboard untuk beban kerja gaming, rendering 3D, dan komputasi berat.",
+      "maintenance": [
+        "Gunakan profil kinerja Armoury Crate (Silent / Performance / Turbo) sesuai kebutuhan agar suhu kerja CPU dan GPU tetap terkendali.",
+        "Ganti thermal paste CPU dan dGPU (serta periksa kondisi thermal putty pada VRAM dan VRM) setiap 12–18 bulan sekali.",
+        "Pastikan sirkulasi udara bawah dan belakang selalu bebas hambatan dengan memakai laptop di permukaan rata atau cooling pad."
+      ],
+      "damageSymptoms": [
+        "Terjadi penurunan FPS drastis (thermal throttling) disertai suhu CPU/GPU menyentuh 95 °C lebih dalam hitungan menit.",
+        "Laptop tiba-tiba mati mendadak (hard shutdown) atau menampilkan artefak visual/layar biru saat menjalankan game atau beban grafis tinggi.",
+        "Chip grafis diskrit (dGPU) tidak terdeteksi di Device Manager atau driver grafis terus mengalami crash."
+      ],
+      "references": [
+        {
+          "title": "Spesifikasi Resmi ASUS TUF Gaming A15 (FA507)",
+          "type": "Artikel",
+          "url": "https://www.asus.com/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a15-2023/"
+        },
+        {
+          "title": "Cara Kerja Arsitektur GPU & Pemrosesan Grafis (Branch Education)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=h9Z4oGN89MU"
+        }
+      ]
+    },
+    {
+      "id": "RAM",
+      "name": "Dual-Slot Memori DDR5 SO-DIMM (TUF Gaming A15)",
+      "category": "Memori Sementara (2× SO-DIMM DDR5)",
+      "function": "Dua slot memori lepas-pasang DDR5 SO-DIMM (4800/5600 MHz) pada ASUS TUF Gaming A15 yang bekerja dalam konfigurasi dual-channel untuk menyediakan bandwidth memori tinggi bagi game modern, mesin virtual, dan penyuntingan video.",
+      "maintenance": [
+        "Selalu lepas konektor baterai 90Wh dari motherboard sebelum membuka pelindung RAM atau melepas/memasang keping DDR5 SO-DIMM.",
+        "Gunakan sepasang modul RAM dengan kecepatan (MHz) dan kapasitas yang serasi agar mode dual-channel bekerja optimal.",
+        "Pegang sisi tepi PCB RAM dan hindari menyentuh pin emas untuk mencegah kerusakan akibat listrik statis (ESD)."
+      ],
+      "damageSymptoms": [
+        "Muncul layar biru (BSOD) berkala seperti MEMORY_MANAGEMENT atau IRQL_NOT_LESS_OR_EQUAL saat membuka aplikasi berat.",
+        "Laptop menyala (lampu indikator keyboard hidup dan kipas berputar) tetapi layar tetap hitam dan gagal melewati proses POST.",
+        "Hanya satu keping RAM yang terbaca di Task Manager meskipun kedua slot SO-DIMM terisi penuh."
+      ],
+      "references": [
+        {
+          "title": "Apa Itu Memori DDR5 SO-DIMM & Cara Upgrade Laptop Gaming (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/memory/what-is-ram"
+        },
+        {
+          "title": "Disassembly & Opsi Upgrade ASUS TUF Gaming A15 FA507 (LaptopMedia)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=ARQRmUqD8nM"
+        }
+      ]
+    },
+    {
+      "id": "Storage",
+      "name": "Dual-Slot SSD M.2 2280 PCIe Gen 4 NVMe (TUF Gaming A15)",
+      "category": "Penyimpanan Permanen (2× M.2 NVMe)",
+      "function": "ASUS TUF Gaming A15 menyediakan dua slot SSD M.2 2280 PCIe Gen 4 x4 di sisi kiri dan kanan bawah motherboard, memungkinkan pemisahan drive sistem operasi dengan drive pustaka game atau proyek multimedia berkapasitas besar.",
+      "maintenance": [
+        "Sisakan minimal 15–20% ruang kosong pada drive sistem agar kinerja tulis dan algoritma wear-leveling SSD NVMe tetap sehat.",
+        "Pasang kembali baut dudukan M.2 secukupnya (jangan terlalu kencang) dan tambahkan thermal pad tipis bila diperlukan agar suhu SSD terkendali.",
+        "Pantau status kesehatan (SMART) dan lakukan backup rutin berkas proyek penting ke penyimpanan eksternal."
+      ],
+      "damageSymptoms": [
+        "Laptop langsung masuk ke UEFI BIOS dan tidak mendeteksi drive sistem operasi (No Bootable Device).",
+        "Waktu muat (loading) game dan penyalinan berkas besar melambat ekstrem disertai lonjakan penggunaan disk 100%.",
+        "Berkas game atau dokumen mendadak korup dan muncul peringatan I/O Device Error pada Windows."
+      ],
+      "references": [
+        {
+          "title": "Mengenal Teknologi SSD PCIe NVMe M.2 2280 (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/ssd/what-is-ssd"
+        },
+        {
+          "title": "Upgrade SSD NVMe ASUS TUF Gaming A15 FA507 (Techo AV)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=j6bR0n7FwWM"
+        }
+      ]
+    },
+    {
+      "id": "Battery",
+      "name": "Baterai 4-Cell Li-Ion 90Wh (TUF Gaming A15)",
+      "category": "Catu Daya Portabel (90Wh)",
+      "function": "Baterai 4-cell Lithium-Ion berkapasitas besar (hingga 90Wh) di separuh bagian depan sasis ASUS TUF Gaming A15 yang menyediakan daya portabel sekaligus mendukung pengisian cepat (fast charging) dan pengisian melalui port USB-C Power Delivery.",
+      "maintenance": [
+        "Aktifkan fitur Battery Health Charging (batas pengisian 80%) di aplikasi MyASUS jika laptop lebih sering dipakai sambil terhubung ke adaptor AC.",
+        "Hindari membiarkan baterai habis total hingga 0% berulang kali atau menyimpan laptop pada suhu ruang yang terlalu panas.",
+        "Gunakan adaptor daya bawaan ASUS berdaya sesuai (200W/240W) saat bermain game agar tidak membebani siklus pengosongan baterai."
+      ],
+      "damageSymptoms": [
+        "Persentase baterai anjlok mendadak atau laptop langsung mati begitu kabel adaptor dicabut.",
+        "Area palmrest atau touchpad terasa sedikit terangkat/menggelembung akibat pembengkakan sel baterai Li-Ion.",
+        "Status pengisian terus berhenti di angka tertentu atau indikator baterai berkedip merah tidak normal."
+      ],
+      "references": [
+        {
+          "title": "Panduan Perawatan Baterai & Battery Health Charging ASUS",
+          "type": "Artikel",
+          "url": "https://www.asus.com/support/faq/1015072/"
+        },
+        {
+          "title": "Cara Kerja Baterai Lithium-Ion Laptop (NASA Video)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=jgfceqwqUec"
+        }
+      ]
+    },
+    {
+      "id": "Mainboard",
+      "name": "Mainboard Gaming Multi-Phase VRM (TUF Gaming A15)",
+      "category": "Papan Sirkuit Utama (Motherboard)",
+      "function": "Papan sirkuit utama gelap berketahanan tinggi pada ASUS TUF Gaming A15 yang menyatukan CPU Ryzen, GPU RTX, sirkuit pengatur tegangan (VRM) multi-fasa, dua slot RAM DDR5, dua slot M.2 NVMe, kartu Wi-Fi 6 lepas-pasang, serta jalur port I/O gaming.",
+      "maintenance": [
+        "Gunakan stavolt atau pelindung lonjakan arus (surge protector) saat mengisi daya untuk melindungi jalur VRM dan IC daya dari fluktuasi listrik.",
+        "Bersihkan debu halus di permukaan motherboard secara berkala memakai kuas anti-statis dan udara bertekanan ringan.",
+        "Jauhkan minuman dan cairan dari area keyboard agar tidak merembes mengenai komponen SMD di papan utama."
+      ],
+      "damageSymptoms": [
+        "Laptop mati total (no power) tanpa respons lampu indikator sama sekali meski adaptor daya dipastikan normal.",
+        "Beberapa port I/O (USB, HDMI, atau LAN) atau modul Wi-Fi tidak berfungsi secara bersamaan.",
+        "Tercium bau komponen terbakar ringan atau laptop mati seketika begitu tombol daya ditekan."
+      ],
+      "references": [
+        {
+          "title": "Pusat Dukungan Teknis & Manual ASUS Official",
+          "type": "Artikel",
+          "url": "https://www.asus.com/support/"
+        },
+        {
+          "title": "Bongkar ASUS TUF Gaming A15 FA507 2023 (LaptopMedia)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=r6OkqWZiwBc"
+        }
+      ]
+    },
+    {
+      "id": "Cooling",
+      "name": "Dual Arc Flow Fans & 5 Heatpipe Tembaga (TUF Gaming A15)",
+      "category": "Sistem Pendingin Aktif (Dual-Fan)",
+      "function": "Sistem pendingin masif pada ASUS TUF Gaming A15 yang memakai sepasang kipas Arc Flow 84-bilah, 5 buah heatpipe tembaga menyilang yang menghubungkan CPU dan dGPU, serta 4 saluran pembuangan panas (2 belakang, 2 samping) lengkap dengan terowongan anti-debu.",
+      "maintenance": [
+        "Bersihkan bilah kedua kipas Arc Flow dan sirip keempat heatsink dari gumpalan debu setiap 6–12 bulan sekali.",
+        "Saat menyemprot udara bertekanan ke kipas, tahan bilah kipas dengan jari agar tidak berputar berlebihan dan merusak bearing.",
+        "Pastikan jarak bagian belakang dan samping laptop minimal 10 cm dari dinding agar pembuangan udara panas tidak memantul kembali."
+      ],
+      "damageSymptoms": [
+        "Terdengar suara berisik kasar, bergetar, atau berdecit dari salah satu kipas saat putaran RPM meningkat.",
+        "Hembusan udara dari keempat ventilasi terasa sangat lemah meski putaran kipas terdengar kencang (indikasi sirip heatsink tersumbat debu).",
+        "Salah satu kipas menunjukkan pembacaan 0 RPM pada Armoury Crate disertai lonjakan suhu sangat cepat."
+      ],
+      "references": [
+        {
+          "title": "Penjelasan Sistem Pendingin Laptop & Manajemen Termal (Wikipedia)",
+          "type": "Artikel",
+          "url": "https://en.wikipedia.org/wiki/Computer_cooling"
+        },
+        {
+          "title": "Cara Mengganti Thermal Paste Laptop ASUS TUF Gaming (Enbizi VF Indonesia)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=PvDZbG9HcZ4"
+        }
+      ]
+    },
+    {
+      "id": "LCD",
+      "name": "Layar 15,6\" IPS-Level 144Hz Anti-Glare (TUF Gaming A15)",
+      "category": "Perangkat Keluaran Visual (Display)",
+      "function": "Panel layar 15,6 inci beresolusi Full HD/QHD dengan refresh rate tinggi (144Hz/165Hz), dukungan Adaptive-Sync/G-Sync, dan lapisan anti-glare yang menampilkan pergerakan visual mulus pada ASUS TUF Gaming A15.",
+      "maintenance": [
+        "Buka dan tutup layar selalu dari bagian tengah atas bezel (area notch kamera) agar beban kedua engsel seimbang.",
+        "Bersihkan permukaan panel anti-glare menggunakan kain mikrofiber kering atau sedikit lembap dengan cairan pembersih layar khusus tanpa alkohol keras.",
+        "Jangan meletakkan benda berat di atas tutup laptop saat disimpan di dalam tas untuk mencegah tekanan pada panel LCD."
+      ],
+      "damageSymptoms": [
+        "Muncul garis vertikal/horizontal berwarna, layar berkedip (flickering) saat sudut engsel digerakkan, atau area tampilan menjadi putih kosong.",
+        "Terdapat bercak hitam (bleeding/retak dalam) atau dead pixel yang menetap di posisi tertentu pada layar.",
+        "Lampu latar (backlight) mati sehingga gambar hanya tampak sangat redup jika disorot cahaya senter."
+      ],
+      "references": [
+        {
+          "title": "Dukungan Pemecahan Masalah Layar Laptop ASUS",
+          "type": "Artikel",
+          "url": "https://www.asus.com/support/"
+        },
+        {
+          "title": "Cara Kerja Panel Layar LCD (History of Simple Things)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=RZacFDPW_34"
+        }
+      ]
+    },
+    {
+      "id": "KeyboardIO",
+      "name": "Keyboard Full-Size Numpad, WASD & Port I/O (TUF Gaming A15)",
+      "category": "Perangkat Masukan & Konektivitas",
+      "function": "Keyboard gaming ukuran penuh 15,6 inci lengkap dengan Numpad, 4 tombol pintas khusus, aksen tombol WASD transparan, touchpad presisi, serta port konektivitas lengkap (DC-in, RJ-45 LAN, HDMI 2.1, USB4 Type-C, USB-C 3.2 PD/DP, 2× USB-A, dan Audio Jack 3,5 mm).",
+      "maintenance": [
+        "Bersihkan sela tombol keyboard dari debu dan remah memakai kuas lembut atau mini blower secara rutin.",
+        "Colok dan cabut kabel HDMI, LAN, serta USB secara lurus tanpa menggoyang konektor agar solderan port di motherboard tidak longgar.",
+        "Gunakan alas meja bersih dan hindari menekan tombol WASD secara berlebihan saat bermain game kompetitif."
+      ],
+      "damageSymptoms": [
+        "Beberapa tombol keyboard tidak merespons atau mengetik berulang sendiri (key chatter / ghosting).",
+        "Koneksi kabel LAN, HDMI, atau USB mudah terputus-putus saat kabel tersenggol ringan.",
+        "Kursor touchpad melompat-lompat tidak terkendali atau tidak merespons sentuhan jari."
+      ],
+      "references": [
+        {
+          "title": "Dukungan Keyboard, Touchpad & Port I/O ASUS",
+          "type": "Artikel",
+          "url": "https://www.asus.com/support/"
+        },
+        {
+          "title": "Disassembly & Opsi Upgrade ASUS TUF Gaming A15 FA507 (LaptopMedia)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=ARQRmUqD8nM"
+        }
+      ]
+    }
+  ]
+}

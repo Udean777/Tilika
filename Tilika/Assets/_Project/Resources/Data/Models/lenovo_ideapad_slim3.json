@@ -1,0 +1,228 @@
+{
+  "components": [
+    {
+      "id": "Processor",
+      "name": "Prosesor Mobile Efisien x86 (Lenovo IdeaPad Slim 3 14\")",
+      "category": "Pemrosesan Utama (CPU)",
+      "function": "Prosesor mobile hemat daya (seri Intel Core Gen 12/13 atau AMD Ryzen 7000 series) dengan grafis terintegrasi pada Lenovo IdeaPad Slim 3 14\" Gen 8 yang dirancang untuk produktivitas harian, perkuliahan, pengolahan dokumen, dan multimedia.",
+      "maintenance": [
+        "Gunakan tombol pintas Fn + Q (Lenovo Intelligent Cooling) untuk berpindah antara mode Battery Saving, Auto, dan Performance sesuai kebutuhan.",
+        "Ganti thermal paste CPU dan bersihkan jalur udara setiap 1,5–2 tahun agar prosesor tidak cepat mengalami thermal throttling.",
+        "Hindari meletakkan laptop di atas kasur atau bantal agar ventilasi hisap udara di sisi bawah tetap terbuka."
+      ],
+      "damageSymptoms": [
+        "Performa terasa sangat lambat (lag berat) meski hanya membuka beberapa tab peramban akibat suhu prosesor melampaui batas wajar.",
+        "Laptop tiba-tiba mati sendiri atau restart berulang saat membuka aplikasi rapat daring atau kompilasi program.",
+        "Lampu tombol daya menyala sesaat lalu padam kembali tanpa menampilkan logo Lenovo."
+      ],
+      "references": [
+        {
+          "title": "Spesifikasi & Dokumentasi Resmi Lenovo IdeaPad Slim 3 14\" Gen 8",
+          "type": "Artikel",
+          "url": "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_3_14IAH8"
+        },
+        {
+          "title": "Penjelasan Bagian-Bagian Utama Laptop (Piolo Milby)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=GM3ZfWriEiM"
+        }
+      ]
+    },
+    {
+      "id": "RAM",
+      "name": "Memori LPDDR5 Tersolder Onboard (IdeaPad Slim 3 14\")",
+      "category": "Memori Sementara (Soldered LPDDR5)",
+      "function": "Pada Lenovo IdeaPad Slim 3 14\" Gen 8, chip memori LPDDR5 disolder langsung ke papan utama (tanpa slot SO-DIMM tambahan) guna menghasilkan bodi tipis 17,9 mm dan efisiensi konsumsi daya baterai yang lebih baik.",
+      "maintenance": [
+        "Kelola aplikasi latar belakang (startup apps) di Windows Task Manager agar kapasitas RAM onboard 8GB/16GB tetap lega dan responsif.",
+        "Hindari panas berlebih di area motherboard serta jangan membongkar pelindung EMI di sekitar chip RAM tanpa peralatan servis profesional.",
+        "Selalu lakukan pembaruan BIOS resmi melalui Lenovo Vantage untuk menjaga stabilitas manajemen memori sistem."
+      ],
+      "damageSymptoms": [
+        "Windows kerap menampilkan layar biru (BSOD) terkait manajemen memori secara acak saat multitasking.",
+        "Aplikasi perkantoran dan peramban sering menutup sendiri (force close) meski kapasitas penyimpanan masih longgar.",
+        "Laptop menyala (lampu indikator aktif) tetapi layar gelap total dan gagal menyelesaikan proses booting."
+      ],
+      "references": [
+        {
+          "title": "Memahami Perbedaan RAM LPDDR5 Onboard dan SO-DIMM (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/memory/what-is-ram"
+        },
+        {
+          "title": "Panduan Upgrade SSD & RAM Lenovo IdeaPad 3 14 (Brue Computing)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=fWYMRE34n3c"
+        }
+      ]
+    },
+    {
+      "id": "Storage",
+      "name": "SSD M.2 2242 PCIe NVMe Ringkas (IdeaPad Slim 3 14\")",
+      "category": "Penyimpanan Permanen (M.2 2242 NVMe)",
+      "function": "Satu slot penyimpanan SSD NVMe berukuran ringkas (M.2 2242, panjang 42 mm) pada Lenovo IdeaPad Slim 3 14\" yang menyimpan sistem operasi Windows, aplikasi, dan berkas pengguna serta dapat diganti (swap upgrade) hingga kapasitas lebih besar.",
+      "maintenance": [
+        "Sisakan minimal 15–20% kapasitas bebas pada partisi sistem agar kinerja tulis dan umur sel NAND SSD NVMe tetap awet.",
+        "Saat mengganti SSD M.2 2242, pastikan konektor baterai sudah dilepas terlebih dahulu dan gunakan thermal pad bawaan dengan benar.",
+        "Lakukan pencadangan berkala berkas penting ke cloud atau media eksternal serta periksa status SMART SSD."
+      ],
+      "damageSymptoms": [
+        "Muncul pesan 'Default Boot Device Missing or Boot Failed' saat laptop dinyalakan.",
+        "Proses booting Windows, pembukaan dokumen, atau penyalinan berkas menjadi sangat lambat dan sering macet.",
+        "Berkas sering rusak/korup atau muncul galat baca-tulis disk secara berkala."
+      ],
+      "references": [
+        {
+          "title": "Mengenal SSD M.2 NVMe & Faktor Bentuk 2242/2280 (Kingston)",
+          "type": "Artikel",
+          "url": "https://www.kingston.com/id/ssd/what-is-ssd"
+        },
+        {
+          "title": "Cara Upgrade RAM & SSD Lenovo IdeaPad Slim 3 (DCom-R)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=o4Dvrt_tqjE"
+        }
+      ]
+    },
+    {
+      "id": "Battery",
+      "name": "Baterai 3-Cell Li-Po 47Wh Rapid Charge (IdeaPad Slim 3 14\")",
+      "category": "Catu Daya Portabel (47Wh)",
+      "function": "Baterai Lithium-Polymer 3-cell 47Wh yang terpasang di sisi depan bawah sasis Lenovo IdeaPad Slim 3 14\", mendukung pengisian cepat Rapid Charge Boost serta pengisian daya fleksibel melalui adaptor bawaan maupun port USB-C Power Delivery.",
+      "maintenance": [
+        "Aktifkan fitur Conservation Mode di Lenovo Vantage (membatasi pengisian di kisaran 75–80%) saat laptop sering digunakan sambil tercolok listrik.",
+        "Hindari mengosongkan baterai hingga 0% berulang kali dan jangan meninggalkan laptop di dalam mobil panas.",
+        "Gunakan adaptor 65W asli Lenovo atau charger USB-C PD bersertifikasi dengan daya minimal setara."
+      ],
+      "damageSymptoms": [
+        "Daya tahan baterai menurun drastis dan persentase melonjak turun tiba-tiba saat tidak terhubung charger.",
+        "Bodi bagian bawah atau area touchpad terasa cembung/menggelembung akibat baterai kembung.",
+        "Baterai tidak mau mengisi daya (Plugged in, not charging) meski Conservation Mode tidak aktif."
+      ],
+      "references": [
+        {
+          "title": "Panduan Perawatan Baterai & Conservation Mode Lenovo Support",
+          "type": "Artikel",
+          "url": "https://support.lenovo.com/id/id/solutions/ht078208"
+        },
+        {
+          "title": "Cara Kerja Baterai Lithium-Ion Laptop (NASA Video)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=jgfceqwqUec"
+        }
+      ]
+    },
+    {
+      "id": "Mainboard",
+      "name": "Mainboard Ringkas & Daughterboard I/O (IdeaPad Slim 3 14\")",
+      "category": "Papan Sirkuit Utama (Motherboard)",
+      "function": "Papan sirkuit utama ringkas pada bagian atas sasis Lenovo IdeaPad Slim 3 14\" yang mengintegrasikan CPU, memori LPDDR5 onboard, slot SSD M.2 2242, kartu WLAN M.2 lepas-pasang, serta terhubung ke daughterboard I/O sisi kanan melalui kabel fleksibel.",
+      "maintenance": [
+        "Jauhkan gelas minuman dari meja kerja agar cairan tidak masuk ke celah keyboard dan menyebabkan korsleting pada jalur PCB.",
+        "Gunakan stopkontak dengan grounding baik saat mengisi daya untuk melindungi sirkuit daya (charging IC) di papan utama.",
+        "Bersihkan debu di dalam sasis secara berkala setiap 1 tahun memakai kuas anti-statis lembut."
+      ],
+      "damageSymptoms": [
+        "Laptop mati total tanpa nyala LED pengisian daya meski adaptor berfungsi normal pada perangkat lain.",
+        "Koneksi Wi-Fi/Bluetooth atau seluruh port di sisi kanan (USB-A dan SD Card Reader) gagal terdeteksi.",
+        "Laptop mati seketika setelah tombol daya ditekan atau komponen terasa panas tidak wajar saat mati."
+      ],
+      "references": [
+        {
+          "title": "Pusat Dukungan Resmi & Panduan Perangkat Keras Lenovo",
+          "type": "Artikel",
+          "url": "https://support.lenovo.com/id/id"
+        },
+        {
+          "title": "Panduan Upgrade SSD & RAM Lenovo IdeaPad 3 14 (Brue Computing)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=fWYMRE34n3c"
+        }
+      ]
+    },
+    {
+      "id": "Cooling",
+      "name": "Single Slim Fan & 1 Heatpipe Tembaga (IdeaPad Slim 3 14\")",
+      "category": "Sistem Pendingin Aktif (Single-Fan)",
+      "function": "Sistem pendingin ringkas terdiri dari satu kipas blower tipis dan satu pipa penghantar panas (heatpipe) tembaga yang memindahkan panas dari CPU menuju sirip heatsink di saluran pembuangan belakang dekat engsel layar.",
+      "maintenance": [
+        "Bersihkan kipas blower dan kisi-kisi sirip heatsink belakang dari debu setiap 6–12 bulan agar aliran udara tetap lancar.",
+        "Gunakan laptop pada permukaan keras dan rata agar celah hisap udara bawah tidak tersumbat.",
+        "Tahan baling-baling kipas saat menyemprotkan udara bertekanan agar motor kipas tidak berputar balik dan rusak."
+      ],
+      "damageSymptoms": [
+        "Kipas mengeluarkan bunyi dengung kasar, berderik, atau bergetar pada putaran rendah hingga tinggi.",
+        "Area keyboard bagian atas-kiri terasa sangat panas meski hanya dipakai untuk aktivitas ringan.",
+        "Kipas tidak berputar sama sekali ketika suhu prosesor meningkat, memicu penghentian paksa (thermal shutdown)."
+      ],
+      "references": [
+        {
+          "title": "Cara Kerja Sistem Pendingin Laptop (Wikipedia)",
+          "type": "Artikel",
+          "url": "https://en.wikipedia.org/wiki/Computer_cooling"
+        },
+        {
+          "title": "Tutorial Membersihkan Kipas & Ganti Thermal Paste Laptop (Hobby Teknik)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=8TLE8MF7gsM"
+        }
+      ]
+    },
+    {
+      "id": "LCD",
+      "name": "Layar 14\" FHD & Camera Notch Privacy Shutter (IdeaPad Slim 3)",
+      "category": "Perangkat Keluaran Visual (Display)",
+      "function": "Panel layar 14 inci Full HD (1920×1080) berlapis anti-glare dengan ciri khas tonjolan kamera (reverse notch) di tepi atas tutup layar yang dilengkapi penutup privasi fisik (Privacy Shutter) untuk keamanan webcam.",
+      "maintenance": [
+        "Buka tutup layar selalu dari bagian tengah atas (area notch kamera) supaya kedua sisi engsel menerima tekanan yang merata.",
+        "Bersihkan permukaan layar hanya dengan kain mikrofiber lembut tanpa menekan terlalu kuat pada panel LCD.",
+        "Pastikan tidak ada benda kecil seperti pulpen atau flashdisk tertinggal di atas keyboard saat menutup layar."
+      ],
+      "damageSymptoms": [
+        "Muncul garis vertikal/horizontal, layar berkedip ketika sudut layar diubah, atau warna tampilan tampak pudar/terbalik.",
+        "Terdapat noda hitam (tinta pecah) atau retakan halus akibat tekanan fisik di dalam tas.",
+        "Layar gelap total sementara tampilan masih muncul normal apabila dihubungkan ke monitor eksternal melalui HDMI."
+      ],
+      "references": [
+        {
+          "title": "Panduan Pemecahan Masalah Layar & Webcam Lenovo Support",
+          "type": "Artikel",
+          "url": "https://support.lenovo.com/id/id"
+        },
+        {
+          "title": "Cara Kerja Panel Layar LCD (History of Simple Things)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=RZacFDPW_34"
+        }
+      ]
+    },
+    {
+      "id": "KeyboardIO",
+      "name": "Keyboard Lenovo 14\", Speaker Atas & Port I/O (IdeaPad Slim 3)",
+      "category": "Perangkat Masukan & Konektivitas",
+      "function": "Keyboard chiclet 14 inci khas Lenovo tanpa numpad, kisi speaker menghadap ke atas (Dolby Audio), touchpad presisi terpusat, serta port lengkap: DC-in, 2× USB-A 3.2, HDMI 1.4, USB-C 3.2 (Data/PD/DP), pembaca kartu SD, dan Audio Jack 3,5 mm.",
+      "maintenance": [
+        "Bersihkan sela tuts keyboard dan kisi speaker bagian atas secara rutin dari debu menggunakan kuas halus.",
+        "Masukkan dan cabut konektor USB-C, HDMI, serta kartu SD dengan lurus agar pin di dalam port tidak bengkok.",
+        "Hindari mengetik terlalu keras dan jaga tangan tetap kering saat menggunakan touchpad."
+      ],
+      "damageSymptoms": [
+        "Sebagian tombol keyboard tidak berfungsi atau mengetik karakter secara acak saat ditekan.",
+        "Port USB-C, HDMI, atau SD Card Reader tidak mendeteksi perangkat eksternal atau koneksi sering putus.",
+        "Touchpad tidak merespons sentuhan atau klik fisik kiri/kanan terasa macet."
+      ],
+      "references": [
+        {
+          "title": "Dukungan Keyboard, Touchpad & Port Konektivitas Lenovo",
+          "type": "Artikel",
+          "url": "https://support.lenovo.com/id/id"
+        },
+        {
+          "title": "Cara Upgrade RAM & SSD Lenovo IdeaPad Slim 3 (DCom-R)",
+          "type": "Video",
+          "url": "https://www.youtube.com/watch?v=o4Dvrt_tqjE"
+        }
+      ]
+    }
+  ]
+}
