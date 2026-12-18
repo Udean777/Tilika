@@ -4,9 +4,9 @@ Dokumen ini menjelaskan arsitektur teknis aplikasi Unity AR Foundation agar peng
 
 ---
 
-## 1. Struktur Folder Proyek Unity (`Tilika/`)
+## 1. Struktur Folder Proyek Unity (`unity/`)
 ```text
-Tilika/
+unity/
 ├── Assets/
 │   ├── _Project/
 │   │   ├── Materials/          # Material standar & material highlight komponen

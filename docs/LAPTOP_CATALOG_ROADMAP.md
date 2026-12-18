@@ -34,7 +34,7 @@ Semua model 3D wajib mengikuti kontrak `AGENTS.md`:
 - **Karakteristik Internal:** Desain *fanless* (tanpa kipas, `Part_Cooling` berupa *heat spreader* / pelat grafit), Apple Silicon M4 SoC, Unified Memory tersolder, NAND Flash tersolder, baterai Li-Po multi-sel datar.
 
 ### #2 — Apple MacBook Pro M4 14" (`MacBookPro_M4_14`)
-- **Status:** Sudah ada (`Assets_Raw/MacBookPro_M4_14.blend` & `Tilika/Assets/_Project/Models/MacBookPro_M4_14.fbx`; terdaftar di `TilikaProjectBuilder.cs`).
+- **Status:** Sudah ada (`Assets_Raw/MacBookPro_M4_14.blend` & `unity/Assets/_Project/Models/MacBookPro_M4_14.fbx`; terdaftar di `TilikaProjectBuilder.cs`).
 - **Dimensi Referensi:** ~`0.3126 × 0.2212 × 0.0155 m` (bodi lebih tebal & tegas dibanding Air).
 - **Karakteristik Internal:**
   - `Part_Cooling`: Memiliki sistem pendingin aktif (kipas blower + *heatpipe* & sirip *heatsink* di tepi belakang), berbeda dari Air yang *fanless*.
@@ -43,7 +43,7 @@ Semua model 3D wajib mengikuti kontrak `AGENTS.md`:
   - `Part_KeyboardIO`: Keyboard hitam *recessed* + *trackpad* Force Touch besar + port lengkap (MagSafe 3, 3× Thunderbolt, HDMI, SD Card slot).
 
 ### #3 — ASUS Vivobook 14 (`AsusVivobook_14`)
-- **Status:** Sudah ada (`Assets_Raw/AsusVivobook_14.blend`, `Tilika/Assets/_Project/Models/AsusVivobook_14.fbx`, & `AsusVivobook_14.prefab`).
+- **Status:** Sudah ada (`Assets_Raw/AsusVivobook_14.blend`, `unity/Assets/_Project/Models/AsusVivobook_14.fbx`, & `AsusVivobook_14.prefab`).
 - **Dimensi Referensi:** ~`0.3249 × 0.2139 × 0.0179 m`.
 - **Karakteristik Internal:**
   - `Part_Cooling`: *Single fan* + 1 *heatpipe* tembaga menuju sisi belakang/samping.
@@ -53,7 +53,7 @@ Semua model 3D wajib mengikuti kontrak `AGENTS.md`:
   - `Case_Top` / `Case_Bottom`: Aksen desain khas ASUS Vivobook (logo/plakat kecil di tutup belakang, engsel *ErgoLift* / 180°).
 
 ### #4 — ASUS TUF Gaming A15 (`AsusTUF_A15`)
-- **Status:** Sudah ada (`Assets_Raw/AsusTUF_A15.blend`, `Tilika/Assets/_Project/Models/AsusTUF_A15.fbx`, `AsusTUF_A15.prefab`, & `Resources/Data/Models/asus_tuf_a15.json`).
+- **Status:** Sudah ada (`Assets_Raw/AsusTUF_A15.blend`, `unity/Assets/_Project/Models/AsusTUF_A15.fbx`, `AsusTUF_A15.prefab`, & `Resources/Data/Models/asus_tuf_a15.json`).
 - **Dimensi Referensi:** ~`0.354 × 0.251 × 0.0224 m` (bodi 15,6" lebih lebar dan tebal).
 - **Karakteristik Internal:**
   - `Part_Cooling`: Sistem pendingin masif **dual-fan** + beberapa *heatpipe* tembaga menyilang (CPU + dGPU RTX) + 4 ventilasi pembuangan panas.
@@ -63,7 +63,7 @@ Semua model 3D wajib mengikuti kontrak `AGENTS.md`:
   - `Part_KeyboardIO`: Keyboard *full-size* dengan *Numpad* dan aksen tombol WASD transparan/tegas.
 
 ### #5 — Lenovo IdeaPad Slim 3 14" (`LenovoIdeaPad_Slim3`)
-- **Status:** Sudah ada (`Assets_Raw/LenovoIdeaPad_Slim3.blend`, `Tilika/Assets/_Project/Models/LenovoIdeaPad_Slim3.fbx`, `LenovoIdeaPad_Slim3.prefab`, & `Resources/Data/Models/lenovo_ideapad_slim3.json`).
+- **Status:** Sudah ada (`Assets_Raw/LenovoIdeaPad_Slim3.blend`, `unity/Assets/_Project/Models/LenovoIdeaPad_Slim3.fbx`, `LenovoIdeaPad_Slim3.prefab`, & `Resources/Data/Models/lenovo_ideapad_slim3.json`).
 - **Dimensi Referensi:** ~`0.3243 × 0.2138 × 0.0179 m`.
 - **Karakteristik Internal:**
   - `Part_Cooling`: *Single fan* ringkas + 1 *heatpipe*.
@@ -72,7 +72,7 @@ Semua model 3D wajib mengikuti kontrak `AGENTS.md`:
   - `Case_Top`: Ciri khas *camera notch* menonjol tipis di bagian atas bezel layar + desain minimalis abu-abu (*Arctic Grey* / *Abyss Blue*).
 
 ### #6 — Lenovo ThinkPad T14 (`LenovoThinkPad_T14`)
-- **Status:** Sudah ada (`Assets_Raw/LenovoThinkPad_T14.blend`, `Tilika/Assets/_Project/Models/LenovoThinkPad_T14.fbx`, `LenovoThinkPad_T14.prefab`, & `Resources/Data/Models/lenovo_thinkpad_t14.json`).
+- **Status:** Sudah ada (`Assets_Raw/LenovoThinkPad_T14.blend`, `unity/Assets/_Project/Models/LenovoThinkPad_T14.fbx`, `LenovoThinkPad_T14.prefab`, & `Resources/Data/Models/lenovo_thinkpad_t14.json`).
 - **Dimensi Referensi:** ~`0.3159 × 0.2237 × 0.0177 m`.
 - **Karakteristik Internal:**
   - `Case_Top` & `Case_Bottom`: Warna hitam *matte* khas ThinkPad dengan rangka kokoh dan engsel logam ganda.
@@ -81,7 +81,7 @@ Semua model 3D wajib mengikuti kontrak `AGENTS.md`:
   - `Part_RAM` & `Part_Storage`: Slot SO-DIMM + M.2 2280 SSD yang mudah diakses.
 
 ### #7 — Acer Aspire Lite 14 (`AcerAspire_Lite14`)
-- **Status:** Sudah ada (`Assets_Raw/AcerAspire_Lite14.blend`, `Tilika/Assets/_Project/Models/AcerAspire_Lite14.fbx`, `AcerAspire_Lite14.prefab`, & `Resources/Data/Models/acer_aspire_lite14.json`).
+- **Status:** Sudah ada (`Assets_Raw/AcerAspire_Lite14.blend`, `unity/Assets/_Project/Models/AcerAspire_Lite14.fbx`, `AcerAspire_Lite14.prefab`, & `Resources/Data/Models/acer_aspire_lite14.json`).
 - **Dimensi Referensi:** ~`0.3133 × 0.218 × 0.0169 m`.
 - **Karakteristik Internal:**
   - `Part_Cooling`: Kipas tunggal ringkas + *heatpipe* tipis.
@@ -90,7 +90,7 @@ Semua model 3D wajib mengikuti kontrak `AGENTS.md`:
   - `Case_Top`: Desain silver/abu-abu bersih khas lini *entry-level* Acer modern.
 
 ### #8 — Acer Nitro V15 (`AcerNitro_V15`)
-- **Status:** Sudah ada (`Assets_Raw/AcerNitro_V15.blend`, `Tilika/Assets/_Project/Models/AcerNitro_V15.fbx`, `AcerNitro_V15.prefab`, & `Resources/Data/Models/acer_nitro_v15.json`).
+- **Status:** Sudah ada (`Assets_Raw/AcerNitro_V15.blend`, `unity/Assets/_Project/Models/AcerNitro_V15.fbx`, `AcerNitro_V15.prefab`, & `Resources/Data/Models/acer_nitro_v15.json`).
 - **Dimensi Referensi:** ~`0.3623 × 0.2398 × 0.0235 m` (bodi 15,6" gaming *entry-mid*).
 - **Karakteristik Internal:**
   - `Part_Cooling`: **Dual-fan** asimetris/simetris dengan *heatpipe* ganda menghubungkan CPU & GPU diskrit ke *heatsink* belakang.
@@ -106,4 +106,4 @@ Cukup berikan instruksi singkat seperti:
 - `"Buatkan laptop nomor #2 sesuai docs/LAPTOP_CATALOG_ROADMAP.md"`
 - `"Lanjutkan pembuatan model #3 dan daftarkan ke TilikaProjectBuilder"`
 
-Agent akan langsung membaca spesifikasi nomor tersebut, membuat model `.blend` di `Assets_Raw/`, mengekspor `.fbx` ke `Tilika/Assets/_Project/Models/`, mendaftarkannya ke `TilikaProjectBuilder.cs` (`LaptopCatalogSO`), serta memvalidasi scene di Unity.
+Agent akan langsung membaca spesifikasi nomor tersebut, membuat model `.blend` di `Assets_Raw/`, mengekspor `.fbx` ke `unity/Assets/_Project/Models/`, mendaftarkannya ke `TilikaProjectBuilder.cs` (`LaptopCatalogSO`), serta memvalidasi scene di Unity.

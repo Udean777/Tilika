@@ -1,52 +1,62 @@
 # Tilika — Aplikasi Android AR Pengenalan Komponen Laptop
 
-Proyek Tugas Akhir **"Pengembangan Aplikasi Android berbasis Augmented Reality untuk Pengenalan Komponen Laptop Menggunakan Metode MDLC"**  
-Peneliti: **Sajudin Ma'ruf** (NPM: `2314372028`)
+Proyek Tugas Akhir **"Pemanfaatan Augmented Reality untuk Pengenalan Komponen Laptop Berbasis Android Menggunakan Metode MDLC"**  
+Peneliti: **Sajudin Ma'ruf** (NPM: `2314372028`)  
+Mitra Penelitian: **PT Arah Baru Selayar**
 
 ---
 
 ## Ringkasan
-**Tilika** adalah aplikasi edukasi Android berbasis **Augmented Reality (AR) markerless** yang memungkinkan pengguna memvisualisasikan model 3D laptop beserta 8 komponen internalnya secara interaktif (rotasi 360°, *pinch-to-zoom*, *Exploded View*, *tap highlight*, serta modal informasi edukatif lengkap dengan tautan rujukan daring) dan mendukung mode **Scan Unit Mitra** (*AR Tracked Image*).
+**Tilika** adalah aplikasi edukasi Android luring (*100% offline*) berbasis **Augmented Reality (AR) markerless** yang memungkinkan pengguna memvisualisasikan **8 model laptop 3D** beserta **8 komponen internal standarnya** secara interaktif (rotasi 360°, *pinch-to-zoom*, *Exploded View*, *tap highlight*, tema terang/gelap, serta modal informasi edukatif lengkap dengan tab Fungsi, Rawat, Gejala, dan Rujukan daring). Aplikasi juga menyediakan mode **Scan Unit Mitra** (*AR Tracked Image*) khusus untuk unit studi terdaftar dari PT Arah Baru Selayar.
 
-> **Ruang Lingkup:** Aplikasi ini bersifat murni edukatif & deskriptif (tanpa backend server, tanpa SDK AR berbayar, dan tanpa sistem pakar diagnosis otomatis).
+> **Ruang Lingkup:** Aplikasi ini bersifat murni edukatif & deskriptif (tanpa backend server, tanpa SDK AR berbayar, tanpa target iOS, dan tanpa sistem pakar diagnosis otomatis).
 
 ---
 
 ## Stack Teknologi
 - **Game Engine:** Unity 6 (`6000.6.9f1`) + Universal Render Pipeline (URP)
-- **AR Framework:** Unity AR Foundation `6.6.2` + Google ARCore XR Plugin `6.6.2` (Android API 24+, ARM64, IL2CPP)
+- **AR Framework:** Unity AR Foundation + Google ARCore XR Plugin (Android API 26+, ARM64, IL2CPP)
 - **Input:** Unity New Input System (`EnhancedTouch`)
 - **3D Modeling:** Blender `5.3.0` (ekspor `.fbx` skala `1:1` meter)
+- **Branding:** Master vektor SVG (`Assets_Raw/Branding/`) dengan Android Adaptive Icon & Splash Screen
 
 ---
 
 ## Struktur Repositori
 ```text
 Tilika/
-├── AGENTS.md                   # Aturan pengembangan, standar kode, & kontrak aset 3D
-├── README.md                   # Panduan ringkas repositori ini
-├── Assets_Raw/                 # File sumber 3D Blender (.blend)
-├── Referensi/                  # Kumpulan jurnal & literatur referensi (PDF)
+├── AGENTS.md                        # Aturan pengembangan, standar kode, & kontrak aset 3D
+├── README.md                        # Panduan ringkas repositori ini
+├── Assets_Raw/                      # File sumber 3D Blender (.blend) & master vektor Branding (.svg)
+├── Referensi/                       # Kumpulan jurnal & literatur referensi (PDF)
 ├── docs/
-│   ├── PRD.md                  # Product Requirements Document (FR-01 s.d. FR-08)
-│   ├── ARCHITECTURE.md         # Spesifikasi arsitektur teknis Unity
-│   ├── COMPONENT_DATA_SPEC.md  # Skema JSON & daftar 8 komponen standar
-│   └── proposal/               # Dokumen Proposal TA (.docx, .pdf) & Presentasi Sempro (.pptx)
-└── Tilika/                     # Proyek Unity 6 utama
+│   ├── PRD.md                       # Product Requirements Document (FR-01 s.d. FR-08)
+│   ├── ARCHITECTURE.md              # Spesifikasi arsitektur teknis Unity
+│   ├── COMPONENT_DATA_SPEC.md       # Skema JSON & daftar 8 komponen standar
+│   ├── LAPTOP_CATALOG_ROADMAP.md    # Daftar & status 8 model laptop katalog
+│   ├── images/                      # Diagram MDLC, screenshot Blender, & hasil Black-Box Testing
+│   └── proposal/                    # Proposal TA (.pdf), Presentasi Sempro (.pptx), & Jurnal JNASTEK (.docx)
+└── unity/                           # Proyek Unity 6 utama
     └── Assets/_Project/
-        ├── Materials/          # Material URP/Lit & highlight komponen
-        ├── Models/             # Aset 3D final (.fbx)
-        ├── Prefabs/            # Prefab laptop & visualizer AR Plane
-        ├── Resources/Data/     # laptop_components.json (data edukatif lokal)
-        ├── Scenes/             # 01_MainMenu, 02_AR_Markerless, 03_AR_ScanMitra
-        ├── ScriptableObjects/  # LaptopCatalogSO & MitraReferenceLibrary
-        └── Scripts/            # Core/, Data/, AR/, Interaction/, UI/, Editor/
+        ├── Fonts/                   # Aset font TMP (Radio Canada Big, Red Hat Text, Source Code Pro)
+        ├── Materials/               # Material URP/Lit & highlight komponen
+        ├── Models/                  # 8 aset 3D laptop final (.fbx)
+        ├── Prefabs/                 # Prefab laptop & visualizer AR Plane
+        ├── Resources/Data/          # Data JSON lokal (fallback & per-model di Models/)
+        ├── Scenes/                  # 01_MainMenu, 02_AR_Markerless, 03_AR_ScanMitra
+        ├── ScriptableObjects/       # LaptopCatalogSO & MitraReferenceLibrary
+        ├── Scripts/                 # Core/, Data/, AR/, Interaction/, UI/, Editor/
+        └── Sprites/                 # Aset UI 9-slice, ikon, maskot, & Branding/
 ```
 
 ---
 
 ## Cara Menjalankan & Build
-1. Buka folder `Tilika/` menggunakan **Unity Hub** dengan **Unity `6000.6.9f1`** (Android Build Support + IL2CPP terpasang).
-2. Untuk uji cepat di Editor (XR Simulation): buka `Assets/_Project/Scenes/01_MainMenu.unity` lalu tekan **Play**.
-3. Untuk membangun ulang prefab, katalog, dan seluruh scene secara otomatis: klik menu **`Tilika > Build All Assets & Scenes`**.
-4. Untuk build Android `.apk`: `File > Build Profiles > Android > Build` (output default diarahkan ke `Tilika/Builds/`, yang otomatis diabaikan oleh `.gitignore`).
+1. Buka folder **`unity/`** menggunakan **Unity Hub** dengan **Unity `6000.6.9f1`** (Android Build Support + IL2CPP terpasang).
+2. Untuk uji cepat di Editor (XR Simulation): buka `unity/Assets/_Project/Scenes/01_MainMenu.unity` lalu tekan **Play**.
+3. Untuk membangun ulang prefab, katalog, ikon, dan seluruh scene secara otomatis: klik menu **`Tilika > Build All Assets & Scenes`**.
+4. Untuk build Android `.apk`: klik menu **`Tilika > Build Android APK`** (atau `File > Build Profiles > Android > Build`). Output tersimpan di `unity/Builds/Tilika_AR_Test.apk` (otomatis diabaikan oleh `.gitignore`).
+5. Untuk memasang APK ke perangkat Android nyata via `adb`:
+   ```bash
+   adb install -r unity/Builds/Tilika_AR_Test.apk
+   ```
