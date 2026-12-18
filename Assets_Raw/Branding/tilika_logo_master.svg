@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3AE3FF"/>
+      <stop offset="55%" stop-color="#17D4F3"/>
+      <stop offset="100%" stop-color="#0BBCE0"/>
+    </linearGradient>
+    <clipPath id="squircleClip">
+      <rect x="92" y="76" width="840" height="840" rx="210" ry="210"/>
+    </clipPath>
+  </defs>
+
+  <!-- Hard Neo-Brutalist Bottom Offset Shadow -->
+  <rect x="92" y="108" width="840" height="840" rx="210" ry="210" fill="#111315"/>
+
+  <!-- Main Electric Cyan Squircle -->
+  <rect x="92" y="76" width="840" height="840" rx="210" ry="210" fill="url(#cyanGrad)"/>
+
+  <!-- Subtle Technical Blueprint Grid inside Squircle -->
+  <g clip-path="url(#squircleClip)" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4">
+    <line x1="256" y1="76" x2="256" y2="916"/>
+    <line x1="512" y1="76" x2="512" y2="916"/>
+    <line x1="768" y1="76" x2="768" y2="916"/>
+    <line x1="92" y1="256" x2="932" y2="256"/>
+    <line x1="92" y1="512" x2="932" y2="512"/>
+    <line x1="92" y1="768" x2="932" y2="768"/>
+  </g>
+
+  <!-- Crisp Outer Ink Black Stroke -->
+  <rect x="92" y="76" width="840" height="840" rx="210" ry="210"
+        fill="none" stroke="#111315" stroke-width="32"/>
+
+  <!-- Core Tilika Emblem (slightly lifted to center optically in squircle) -->
+  <g transform="translate(512, 496) scale(1.06) translate(-512, -512)">
+    
+  <!-- Subtle AR Corner Scan Brackets -->
+  <g fill="none" stroke="#111315" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top-Left -->
+    <path d="M 232 326 L 232 260 Q 232 234 258 234 L 324 234"/>
+    <!-- Top-Right -->
+    <path d="M 700 234 L 766 234 Q 792 234 792 260 L 792 326"/>
+    <!-- Bottom-Left -->
+    <path d="M 232 706 L 232 764 Q 232 790 258 790 L 324 790"/>
+    <!-- Bottom-Right -->
+    <path d="M 700 790 L 766 790 Q 792 790 792 764 L 792 706"/>
+  </g>
+
+  <!-- Open Laptop Base & Screen (Neo-Brutalist crisp vector) -->
+  <!-- Laptop Hard Offset Shadow -->
+  <path d="M 274 624 L 750 624 Q 772 624 764 646 L 748 688 Q 740 706 718 706 L 306 706 Q 284 706 276 688 L 260 646 Q 252 624 274 624 Z"
+        fill="#111315" transform="translate(0, 14)"/>
+
+  <!-- Laptop Screen Outer Frame -->
+  <rect x="312" y="376" width="400" height="248" rx="28" ry="28"
+        fill="#FFFDF7" stroke="#111315" stroke-width="26" stroke-linejoin="round"/>
+
+  <!-- Screen Inner Blueprint Tint -->
+  <rect x="336" y="400" width="352" height="200" rx="14" ry="14"
+        fill="#E6FAFE"/>
+
+  <!-- Subtle AR Projection Cone Rising from Screen to Floating CPU -->
+  <polygon points="416,596 608,596 576,482 448,482" fill="#17D4F3" fill-opacity="0.28"/>
+
+
+  <!-- Laptop Keyboard Base Deck -->
+  <path d="M 272 616 L 752 616 Q 774 616 766 638 L 750 676 Q 742 694 720 694 L 304 694 Q 282 694 274 676 L 258 638 Q 250 616 272 616 Z"
+        fill="#FFFDF7" stroke="#111315" stroke-width="26" stroke-linejoin="round"/>
+
+  <!-- Trackpad Notch Accent -->
+  <rect x="462" y="638" width="100" height="20" rx="10" fill="#111315"/>
+
+  <!-- Floating Exploded-View AR Microchip (Popping out above screen) -->
+  <g transform="translate(0, -24)">
+    <!-- Chip Pins (Top, Bottom, Left, Right) -->
+    <g stroke="#111315" stroke-width="20" stroke-linecap="round">
+      <!-- Top pins -->
+      <line x1="478" y1="304" x2="478" y2="338"/>
+      <line x1="546" y1="304" x2="546" y2="338"/>
+      <!-- Bottom pins -->
+      <line x1="478" y1="494" x2="478" y2="528"/>
+      <line x1="546" y1="494" x2="546" y2="528"/>
+      <!-- Left pins -->
+      <line x1="400" y1="382" x2="434" y2="382"/>
+      <line x1="400" y1="450" x2="434" y2="450"/>
+      <!-- Right pins -->
+      <line x1="590" y1="382" x2="624" y2="382"/>
+      <line x1="590" y1="450" x2="624" y2="450"/>
+    </g>
+
+    <!-- Chip Hard Neo-Brutal Shadow -->
+    <rect x="430" y="346" width="164" height="164" rx="28" ry="28" fill="#111315"/>
+
+    <!-- Chip Main Body (Pop Yellow #FDE02F) -->
+    <rect x="430" y="334" width="164" height="164" rx="28" ry="28"
+          fill="#FDE02F" stroke="#111315" stroke-width="24" stroke-linejoin="round"/>
+
+    <!-- Chip Top Specular Highlight -->
+    <path d="M 458 358 L 566 358" stroke="#FFF6A8" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Inner Silicon Die -->
+    <rect x="474" y="378" width="76" height="76" rx="14" ry="14" fill="#111315"/>
+    <!-- Electric Cyan Core Inside Die -->
+    <rect x="496" y="400" width="32" height="32" rx="6" ry="6" fill="#17D4F3"/>
+  </g>
+
+  </g>
+</svg>

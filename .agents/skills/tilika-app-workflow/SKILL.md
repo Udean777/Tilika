@@ -17,20 +17,20 @@ All paths are relative to the repository root (`/Users/sajudinmaruf/Documents/My
 | Area | Exact Path |
 | :--- | :--- |
 | **Raw 3D Models (Blender 5.3.0)** | `Assets_Raw/*.blend` (e.g., `Assets_Raw/MacBookAir_M4_13.blend`) |
-| **Exported FBX Models** | `Tilika/Assets/_Project/Models/*.fbx` |
-| **Materials** | `Tilika/Assets/_Project/Materials/` (`Mat_ComponentHighlight.mat`, `Mat_ARPlane.mat`, model subfolders) |
-| **Laptop Prefabs** | `Tilika/Assets/_Project/Prefabs/Laptops/*.prefab` |
-| **AR Plane Prefab** | `Tilika/Assets/_Project/Prefabs/UI/ARPlaneVisualizer.prefab` |
-| **Component JSON Data** | `Tilika/Assets/_Project/Resources/Data/laptop_components.json` (fallback) & `Models/<laptopId>.json` (per-model) |
-| **ScriptableObjects & Mitra Lib** | `Tilika/Assets/_Project/ScriptableObjects/` (`LaptopCatalogSO.asset`, `MitraReferenceLibrary.asset`) |
-| **C# Scripts — Core** | `Tilika/Assets/_Project/Scripts/Core/` (`AppSceneManager.cs`, `SelectedLaptopContext.cs`) |
-| **C# Scripts — Data** | `Tilika/Assets/_Project/Scripts/Data/` (`ComponentModels.cs`, `ComponentRepository.cs`, `LaptopCatalogSO.cs`) |
-| **C# Scripts — AR** | `Tilika/Assets/_Project/Scripts/AR/` (`PlanePlacementController.cs`, `ObjectTransformGesture.cs`, `MitraScanController.cs`) |
-| **C# Scripts — Interaction** | `Tilika/Assets/_Project/Scripts/Interaction/` (`InteractableComponent.cs`, `ExplodedViewController.cs`, `ComponentRaycaster.cs`) |
-| **C# Scripts — UI** | `Tilika/Assets/_Project/Scripts/UI/` (`MainMenuController.cs`, `LaptopCatalogUI.cs`, `ARHudController.cs`, `ComponentInfoModal.cs`) |
-| **Editor Scene/Asset Builder** | `Tilika/Assets/_Project/Scripts/Editor/TilikaProjectBuilder.cs` |
-| **Unity Scenes (Build Order 0..2)** | `Tilika/Assets/_Project/Scenes/01_MainMenu.unity`, `02_AR_Markerless.unity`, `03_AR_ScanMitra.unity` |
-| **Android APK Output** | `Tilika/Builds/Tilika_AR_Test.apk` (gitignored) |
+| **Exported FBX Models** | `unity/Assets/_Project/Models/*.fbx` |
+| **Materials** | `unity/Assets/_Project/Materials/` (`Mat_ComponentHighlight.mat`, `Mat_ARPlane.mat`, model subfolders) |
+| **Laptop Prefabs** | `unity/Assets/_Project/Prefabs/Laptops/*.prefab` |
+| **AR Plane Prefab** | `unity/Assets/_Project/Prefabs/UI/ARPlaneVisualizer.prefab` |
+| **Component JSON Data** | `unity/Assets/_Project/Resources/Data/laptop_components.json` (fallback) & `Models/<laptopId>.json` (per-model) |
+| **ScriptableObjects & Mitra Lib** | `unity/Assets/_Project/ScriptableObjects/` (`LaptopCatalogSO.asset`, `MitraReferenceLibrary.asset`) |
+| **C# Scripts — Core** | `unity/Assets/_Project/Scripts/Core/` (`AppSceneManager.cs`, `SelectedLaptopContext.cs`) |
+| **C# Scripts — Data** | `unity/Assets/_Project/Scripts/Data/` (`ComponentModels.cs`, `ComponentRepository.cs`, `LaptopCatalogSO.cs`) |
+| **C# Scripts — AR** | `unity/Assets/_Project/Scripts/AR/` (`PlanePlacementController.cs`, `ObjectTransformGesture.cs`, `MitraScanController.cs`) |
+| **C# Scripts — Interaction** | `unity/Assets/_Project/Scripts/Interaction/` (`InteractableComponent.cs`, `ExplodedViewController.cs`, `ComponentRaycaster.cs`) |
+| **C# Scripts — UI** | `unity/Assets/_Project/Scripts/UI/` (`MainMenuController.cs`, `LaptopCatalogUI.cs`, `ARHudController.cs`, `ComponentInfoModal.cs`) |
+| **Editor Scene/Asset Builder** | `unity/Assets/_Project/Scripts/Editor/TilikaProjectBuilder.cs` |
+| **Unity Scenes (Build Order 0..2)** | `unity/Assets/_Project/Scenes/01_MainMenu.unity`, `02_AR_Markerless.unity`, `03_AR_ScanMitra.unity` |
+| **Android APK Output** | `unity/Builds/Tilika_AR_Test.apk` (gitignored) |
 | **Project Docs** | `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/COMPONENT_DATA_SPEC.md`, `docs/LAPTOP_CATALOG_ROADMAP.md` |
 
 ## 2. End-to-End Execution Flow
@@ -42,14 +42,14 @@ All paths are relative to the repository root (`/Users/sajudinmaruf/Documents/My
    - Scale `1 unit = 1 meter`, `-Y` forward (`+Z` Unity), `+Z` up (`+Y` Unity), Apply Transform (`scale=1`, `rot=0`).
    - Use true rounded slabs (`XY`/`XZ`) for body/lid corners, open-intake hollow rings for blower fans (so blades are visible), and zero overlap between battery/BMS/mainboard/cooling/cases.
    - Exact 10 meshes: `Case_Top`, `Case_Bottom`, `Part_Processor`, `Part_RAM`, `Part_Storage`, `Part_Battery`, `Part_Mainboard`, `Part_Cooling`, `Part_LCD`, `Part_KeyboardIO`.
-4. **Save & Visual Audit:** Remove all cameras/lights before saving `.blend` (`Assets_Raw/`) and exporting `.fbx` (`Tilika/Assets/_Project/Models/`). Then render in-memory EEVEE previews (**front 3/4**, **top-down internal** with top/keyboard/LCD hidden, and **exploded**) and inspect them before moving to Unity.
+4. **Save & Visual Audit:** Remove all cameras/lights before saving `.blend` (`Assets_Raw/`) and exporting `.fbx` (`unity/Assets/_Project/Models/`). Then render in-memory EEVEE previews (**front 3/4**, **top-down internal** with top/keyboard/LCD hidden, and **exploded**) and inspect them before moving to Unity.
 
 ### Step B — Per-Model Data & Catalog Registration
-1. Create a dedicated per-model JSON file at `Tilika/Assets/_Project/Resources/Data/Models/<laptop_id>.json` (matching `ComponentModels.cs` & `docs/COMPONENT_DATA_SPEC.md`: 8 components, ≥3 maintenance, ≥3 damageSymptoms, ≥2 verified official/YouTube references tailored to that exact laptop's hardware).
+1. Create a dedicated per-model JSON file at `unity/Assets/_Project/Resources/Data/Models/<laptop_id>.json` (matching `ComponentModels.cs` & `docs/COMPONENT_DATA_SPEC.md`: 8 components, ≥3 maintenance, ≥3 damageSymptoms, ≥2 verified official/YouTube references tailored to that exact laptop's hardware).
 2. Register the new laptop entry in `TilikaProjectBuilder.cs` (`RegisteredLaptops`) and update `docs/LAPTOP_CATALOG_ROADMAP.md`.
 
 ### Step C — C# Edits, Prefab Parity & Automated Scene Wiring
-1. Edit modular scripts in `Tilika/Assets/_Project/Scripts/{Core,Data,AR,Interaction,UI,Editor}/`.
+1. Edit modular scripts in `unity/Assets/_Project/Scripts/{Core,Data,AR,Interaction,UI,Editor}/`.
 2. In Unity (via `unityMCP`):
    - Call `refresh_unity` (`compile: "request"`, `mode: "force"`) to import the new `.fbx` and compile scripts.
    - Run `Tilika.Editor.TilikaProjectBuilder.BuildAll()` via `execute_code` (handles `ExtractModelMaterialsIfNeeded`, prefab creation, `ExplodedViewController`, `10× InteractableComponent`, `7× BoxCollider + 1× MeshCollider`, `LaptopCatalogSO`, 3 scenes, and `ValidateJsonData()` for fallback + every registered model).
@@ -57,7 +57,7 @@ All paths are relative to the repository root (`/Users/sajudinmaruf/Documents/My
 
 ### Step D — Compile Check & Android APK Build
 1. Check `read_console` via `unityMCP` for 0 compile errors (ignore harmless `[NoSubscription]` logs from `generators.ai.unity.com`).
-2. Build Android APK to `Tilika/Builds/Tilika_AR_Test.apk` (`API 24+`, `IL2CPP`, `ARM64`, package `com.tilika.arlaptop`).
+2. Build Android APK to `unity/Builds/Tilika_AR_Test.apk` (`API 24+`, `IL2CPP`, `ARM64`, package `com.tilika.arlaptop`).
 3. Deploy/verify via Unity's bundled `adb` (`/Applications/Unity/Hub/Editor/*/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb`). On MediaTek/Infinix devices showing only MTP (`0x2008`), toggle MTP/PTP or use Wireless Debugging (`adb pair` / `adb connect`).
 
 ## 3. Critical Project Gotchas (Verified)

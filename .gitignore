@@ -31,15 +31,43 @@ Desktop.ini
 *.crash.txt
 
 # =========================
-# Android Builds & Signing
+# Android Builds, Media & Signing Secrets
 # =========================
 *.apk
 *.aab
 *.keystore
 *.jks
+*.pem
+*.p12
+keystore.properties
+local.properties
 *_BackUpThisFolder_ButDontShipItWithYourGame/
 *_BurstDebugInformation_DoNotShip/
-/Builds/
+Builds/
+*.mp4
+*.mov
+*.mkv
+
+# =========================
+# Unity Generated & IDE Project Files
+# =========================
+.utmp/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.log
+
+# =========================
+# Office / Document Lock & Temp Files
+# =========================
+~$*.docx
+~$*.doc
+~$*.xlsx
+~$*.pptx
+.~lock.*
 
 # =========================
 # Python / Tooling / Env
@@ -49,7 +77,8 @@ __pycache__/
 .venv/
 venv/
 .env
-.env.local
+.env.*
+!.env.example
 
 # =========================
 # Private Thesis / Defense Notes
