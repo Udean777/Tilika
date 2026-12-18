@@ -58,8 +58,8 @@ jobs:
             BUILD_NUMBER="${{ github.run_number }}"
           fi
 
-          if [[ -z "${UNITY_LICENSE:-}" && ( -z "${UNITY_EMAIL:-}" || -z "${UNITY_PASSWORD:-}" || -z "${UNITY_SERIAL:-}" ) ]]; then
-            echo "Missing Unity license secret! Set UNITY_LICENSE (Personal .ulf) or UNITY_EMAIL + UNITY_PASSWORD + UNITY_SERIAL." >&2
+          if [[ -z "${UNITY_LICENSE:-}" && ( -z "${UNITY_SERIAL:-}" || -z "${UNITY_EMAIL:-}" || -z "${UNITY_PASSWORD:-}" ) ]]; then
+            echo "Missing Unity license secrets! Set UNITY_LICENSE (Personal .ulf) or UNITY_SERIAL + UNITY_EMAIL + UNITY_PASSWORD (Pro/Plus)." >&2
             exit 1
           fi
 
